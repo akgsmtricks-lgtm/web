@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Capabilities & Design Services — ApexMech</title>
+    <title>Engineering Capabilities, 3D Scanning & 3D Printing — ApexMech</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -35,6 +35,46 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         .font-heading { font-family: 'Space Grotesk', sans-serif; }
+        
+        .comparison-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            user-select: none;
+        }
+        .comparison-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #38bdf8;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            background: #0284c7;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+            pointer-events: none;
+            cursor: ew-resize;
+        }
+        .engineering-grid {
+            background-color: #071630;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
     </style>
 </head>
 <body class="bg-[#fcfdfd] text-slate-800 antialiased selection:bg-amber-600 selection:text-white pt-28">
@@ -42,12 +82,12 @@
     <!-- Top Status Bar -->
     <div class="bg-navyPrimary border-b border-navySecondary text-slate-300 text-[11px] font-mono py-1.5 px-6 fixed top-0 left-0 right-0 z-50 flex justify-between items-center backdrop-blur-md">
         <div class="flex items-center space-x-4">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>CAD LAB DISPATCH ONLINE</span>
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>METROLOGY & ADDITIVE LAB ONLINE</span>
             <span class="hidden sm:inline text-slate-400">| HYDERABAD DESIGN CENTER</span>
-            <span class="hidden md:inline text-slate-400">| ASME Y14.5M & ISO 9001</span>
+            <span class="hidden md:inline text-slate-400">| AUTOMOTIVE ENGINE SCANNING &bull; ASME Y14.5M &bull; ISO 9001</span>
         </div>
         <div class="flex items-center space-x-6">
-            <span class="text-amber-400 font-semibold tracking-wide hidden sm:inline">OFFICE: +91 8019785587</span>
+            <span class="text-amber-400 font-semibold tracking-wide hidden sm:inline">RAPID DISPATCH: +91 8019785587</span>
         </div>
     </div>
 
@@ -58,142 +98,676 @@
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base shadow-md">A</div>
                 <div class="flex flex-col">
                     <span class="text-xl font-bold tracking-tight text-white font-heading">APEX<span class="text-amber-500">MECH</span></span>
-                    <span class="text-[9px] uppercase tracking-widest text-slate-400 font-mono">Engineering Design Studio</span>
+                    <span class="text-[9px] uppercase tracking-widest text-slate-400 font-mono">Engineering & 3D Scanning Lab</span>
                 </div>
             </a>
             <div class="hidden lg:flex items-center space-x-7 text-[13px] font-medium text-slate-200">
                 <a href="index.html" class="hover:text-amber-400 transition">Home</a>
                 <a href="why-choose-us.html" class="hover:text-amber-400 transition">Why Choose Us</a>
-                <a href="services.html" class="text-amber-400 font-semibold">Design Capabilities</a>
+                <a href="services.html" class="text-amber-400 font-semibold">Capabilities & Services</a>
                 <a href="about.html" class="hover:text-amber-400 transition">About Us</a>
                 <a href="contact.html" class="hover:text-amber-400 transition">Contact</a>
-                <a href="index.html#inquiry" class="px-5 py-2.5 text-xs font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-500 transition shadow-md shadow-amber-600/30">Get Free Estimate</a>
+                <a href="#quick-estimator" class="px-5 py-2.5 text-xs font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-500 transition shadow-md shadow-amber-600/30">Get Instant Estimate</a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-6 py-14 space-y-20">
+    <main class="max-w-7xl mx-auto px-6 py-14 space-y-24">
         
         <!-- Header Hero -->
         <div class="text-center max-w-3xl mx-auto space-y-4">
-            <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-widest block">Comprehensive Engineering Delivery</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/90 border border-blue-300 text-blue-900 text-[11px] font-mono font-semibold uppercase tracking-wider">
+                Industrial Metrology &bull; Engine Block Reverse Engineering &bull; 3D Modeling
+            </div>
             <h1 class="text-4xl sm:text-5xl font-bold font-heading text-slate-900 tracking-tight">
-                Our Core <span class="text-amber-600">Design Capabilities</span>
+                Optical <span class="text-blue-600">3D Scanning</span> to Parametric <span class="text-amber-600">CAD Models</span>
             </h1>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                From precision 2D fabrication blueprints to complex 3D parametric assemblies and finite element stress simulations, ApexMech delivers production-ready engineering packages formatted directly for shop-floor execution.
+                We capture physical castings, powertrain housings, and complex engine blocks using optical laser metrology, translating unstructured scan data into clean parametric 3D CAD solids in SolidWorks, Creo, and native STEP formats.
             </p>
         </div>
 
-        <!-- 6 Main Service Pillars -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Service 1: 3D Parametric CAD -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">01</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">3D Parametric Solid Modeling</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Complete part and assembly modeling in native SolidWorks, Inventor, and Creo environments with editable feature trees, interference checks, and kinematic clearance analysis.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; Complex Surface & Solid Modeling</li>
-                        <li>&bull; Multi-Body Sheet Metal Enclosures</li>
-                        <li>&bull; Dynamic Motion & Kinematic Checks</li>
-                    </ul>
+        <!-- REAL ENGINE SCANNING TO CAD 3D MODEL SYSTEM VIEW -->
+        <div class="bg-gradient-to-br from-[#050e1d] to-[#0b1c38] rounded-3xl p-6 sm:p-10 text-white shadow-2xl border border-slate-700">
+            <div class="max-w-3xl mb-6">
+                <div class="flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-widest">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span> Reverse Engineering Pipeline
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-heading font-bold mt-1">Real Engine 3D Scanning vs. Reconstructed CAD System Model</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2">
+                    Drag the divider to compare the <strong>physical automotive engine block being scanned with a laser scanner</strong> against the <strong>native parametric 3D solid model reconstructed inside the CAD system</strong>.
+                </p>
+            </div>
+
+            <!-- Comparison Frame -->
+            <div class="relative comparison-container h-[420px] sm:h-[480px] w-full max-w-5xl mx-auto border border-slate-700 bg-[#020611] shadow-2xl" id="compareContainer">
+                
+                <!-- RIGHT VIEWPORT: 3D PARAMETRIC ENGINE MODEL IN CAD SYSTEM -->
+                <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-[#071322] select-none overflow-hidden">
+                    <svg viewBox="0 0 850 480" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="cadCylinderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="30%" stop-color="#0284c7"/>
+                                <stop offset="70%" stop-color="#0369a1"/>
+                                <stop offset="100%" stop-color="#075985"/>
+                            </linearGradient>
+                            <linearGradient id="engineBlockMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#475569"/>
+                                <stop offset="40%" stop-color="#334155"/>
+                                <stop offset="80%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- CAD Viewport Background Grid -->
+                        <rect width="850" height="480" fill="#091424"/>
+                        <g stroke="#1e3a5f" stroke-width="0.8" opacity="0.45">
+                            <line x1="0" y1="60" x2="850" y2="60"/><line x1="0" y1="120" x2="850" y2="120"/>
+                            <line x1="0" y1="180" x2="850" y2="180"/><line x1="0" y1="240" x2="850" y2="240"/>
+                            <line x1="0" y1="300" x2="850" y2="300"/><line x1="0" y1="360" x2="850" y2="360"/>
+                            <line x1="0" y1="420" x2="850" y2="420"/>
+                            <line x1="100" y1="0" x2="100" y2="480"/><line x1="200" y1="0" x2="200" y2="480"/>
+                            <line x1="300" y1="0" x2="300" y2="480"/><line x1="400" y1="0" x2="400" y2="480"/>
+                            <line x1="500" y1="0" x2="500" y2="480"/><line x1="600" y1="0" x2="600" y2="480"/>
+                            <line x1="700" y1="0" x2="700" y2="480"/><line x1="800" y1="0" x2="800" y2="480"/>
+                        </g>
+
+                        <!-- CAD Software Workspace UI (Top & Left Tools) -->
+                        <rect x="0" y="0" width="850" height="32" fill="#040b15" stroke="#1e293b" stroke-width="1"/>
+                        <text x="20" y="21" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">SOLIDWORKS &bull; V6_ENGINE_BLOCK_RECONSTRUCT.SLDPRT [ISOMETRIC VIEW]</text>
+                        <circle cx="820" cy="16" r="4" fill="#10b981"/>
+                        <circle cx="802" cy="16" r="4" fill="#f59e0b"/>
+                        <circle cx="784" cy="16" r="4" fill="#ef4444"/>
+
+                        <!-- CAD Feature Tree Window Panel on Left -->
+                        <rect x="15" y="45" width="180" height="230" rx="6" fill="#06101d" stroke="#1e3a5f" stroke-width="1.2" opacity="0.95"/>
+                        <text x="25" y="65" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold" fill="#38bdf8">FEATURE TREE</text>
+                        <text x="25" y="85" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">&bull; Origin (0,0,0)</text>
+                        <text x="25" y="105" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">&bull; Datum_Plane_Deck</text>
+                        <text x="25" y="125" font-family="Inter, sans-serif" font-size="9" fill="#38bdf8">&bull; Crankcase_Extrude</text>
+                        <text x="25" y="145" font-family="Inter, sans-serif" font-size="9" fill="#38bdf8">&bull; Bore_1_Cut_Extrude</text>
+                        <text x="25" y="165" font-family="Inter, sans-serif" font-size="9" fill="#38bdf8">&bull; Bore_2_Cut_Extrude</text>
+                        <text x="25" y="185" font-family="Inter, sans-serif" font-size="9" fill="#38bdf8">&bull; Bore_3_Cut_Extrude</text>
+                        <text x="25" y="205" font-family="Inter, sans-serif" font-size="9" fill="#f59e0b">&bull; Oil_Gallery_Revolve</text>
+                        <text x="25" y="225" font-family="Inter, sans-serif" font-size="9" fill="#a7f3d0">&bull; GD&T_True_Position</text>
+                        <text x="25" y="245" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">&bull; Fillet_Deck_R3.5</text>
+
+                        <!-- RECONSTRUCTED 3D CAD ENGINE BLOCK (V-Configuration / In-Line Block) -->
+                        <g transform="translate(230, 85)">
+                            <!-- Engine Block Main Cast Solid Extrusion -->
+                            <path d="M120 180 L290 80 L520 80 L350 180 Z" fill="url(#cadCylinderGrad)" stroke="#7dd3fc" stroke-width="2"/>
+                            <path d="M120 180 L120 330 L350 330 L350 180 Z" fill="url(#engineBlockMetal)" stroke="#64748b" stroke-width="2"/>
+                            <path d="M350 180 L520 80 L520 230 L350 330 Z" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+
+                            <!-- Cylinder Bores (Honed Precision Bores Extruded into Block) -->
+                            <!-- Cylinder Bore 1 -->
+                            <ellipse cx="210" cy="140" rx="38" ry="20" fill="#040b15" stroke="#38bdf8" stroke-width="2.5"/>
+                            <ellipse cx="210" cy="180" rx="38" ry="20" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <path d="M172 140 L172 180 M248 140 L248 180" stroke="#0284c7" stroke-width="1.5"/>
+
+                            <!-- Cylinder Bore 2 -->
+                            <ellipse cx="320" cy="140" rx="38" ry="20" fill="#040b15" stroke="#38bdf8" stroke-width="2.5"/>
+                            <ellipse cx="320" cy="180" rx="38" ry="20" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <path d="M282 140 L282 180 M358 140 L358 180" stroke="#0284c7" stroke-width="1.5"/>
+
+                            <!-- Cylinder Bore 3 -->
+                            <ellipse cx="430" cy="140" rx="38" ry="20" fill="#040b15" stroke="#38bdf8" stroke-width="2.5"/>
+                            <ellipse cx="430" cy="180" rx="38" ry="20" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3"/>
+                            <path d="M392 140 L392 180 M468 140 L468 180" stroke="#0284c7" stroke-width="1.5"/>
+
+                            <!-- Water Jacket / Coolant Channels & Bolt Holes on Deck -->
+                            <circle cx="160" cy="115" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="265" cy="115" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="375" cy="115" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="480" cy="115" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            
+                            <circle cx="160" cy="165" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="265" cy="165" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="375" cy="165" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+                            <circle cx="480" cy="165" r="5" fill="#0284c7" stroke="#7dd3fc" stroke-width="1"/>
+
+                            <!-- Front Timing Cover Flange & Crankshaft Journal Bore -->
+                            <ellipse cx="235" cy="270" rx="55" ry="30" fill="#040b15" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="235" cy="270" r="18" fill="#071322" stroke="#7dd3fc" stroke-width="1.5"/>
+
+                            <!-- GD&T Callouts / Bore Diameter Dimension Overlay -->
+                            <line x1="320" y1="140" x2="380" y2="50" stroke="#f59e0b" stroke-width="1.5"/>
+                            <circle cx="320" cy="140" r="3" fill="#f59e0b"/>
+                            <line x1="380" y1="50" x2="520" y2="50" stroke="#f59e0b" stroke-width="1.5"/>
+                            <text x="390" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold" fill="#f59e0b">⌀ 85.000 &plusmn;0.012 mm</text>
+                            
+                            <!-- True Position Frame -->
+                            <rect x="390" y="58" width="125" height="18" fill="#08182b" stroke="#f59e0b" stroke-width="1"/>
+                            <text x="398" y="71" font-family="JetBrains Mono, monospace" font-size="9" fill="#f8fafc">⌖ | ⌀ 0.015 Ⓜ | A | B | C</text>
+                        </g>
+
+                        <!-- System Triad Orientation Axis in Corner -->
+                        <g transform="translate(790, 420)">
+                            <line x1="0" y1="0" x2="0" y2="-30" stroke="#22c55e" stroke-width="2.5"/>
+                            <line x1="0" y1="0" x2="30" y2="0" stroke="#ef4444" stroke-width="2.5"/>
+                            <line x1="0" y1="0" x2="-20" y2="20" stroke="#3b82f6" stroke-width="2.5"/>
+                            <text x="33" y="3" font-family="JetBrains Mono, monospace" font-size="9" fill="#ef4444" font-weight="bold">X</text>
+                            <text x="-4" y="-34" font-family="JetBrains Mono, monospace" font-size="9" fill="#22c55e" font-weight="bold">Y</text>
+                            <text x="-30" y="27" font-family="JetBrains Mono, monospace" font-size="9" fill="#3b82f6" font-weight="bold">Z</text>
+                        </g>
+                    </svg>
+
+                    <!-- Status Badge -->
+                    <div class="absolute bottom-4 right-4 bg-navyPrimary/95 border border-emerald-500/70 px-4 py-2 rounded-lg text-xs font-mono text-emerald-400 font-bold backdrop-blur-md flex items-center gap-2 shadow-xl">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> 3D PARAMETRIC SOLID MODEL IN CAD
+                    </div>
+                </div>
+
+                <!-- LEFT OVERLAY: REAL ENGINE SCANNING WITH LASER & TRACKING RIG -->
+                <div class="comparison-overlay" id="compareOverlay">
+                    <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-[#030711] select-none overflow-hidden" id="compareOverlayInner">
+                        <svg viewBox="0 0 850 480" class="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="rigSpotlight" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="70%" stop-color="#0b1320"/>
+                                    <stop offset="100%" stop-color="#020611"/>
+                                </radialGradient>
+                                <linearGradient id="realCastIron" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#334155"/>
+                                    <stop offset="30%" stop-color="#1e293b"/>
+                                    <stop offset="70%" stop-color="#0f172a"/>
+                                    <stop offset="100%" stop-color="#020617"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Dark Workshop Floor & Stand Background -->
+                            <rect width="850" height="480" fill="#040813"/>
+                            
+                            <!-- Inspection Workstation Platform -->
+                            <ellipse cx="440" cy="400" rx="340" ry="60" fill="url(#rigSpotlight)" stroke="#334155" stroke-width="2"/>
+                            
+                            <!-- Heavy Duty Engine Stand Mounting Frame -->
+                            <path d="M180 400 L240 340 L640 340 L700 400 Z" fill="#0a101d" stroke="#1e293b" stroke-width="2"/>
+
+                            <!-- PHYSICAL ENGINE BLOCK ON STAND (With Cast Texture & Machined Face) -->
+                            <g transform="translate(230, 85)">
+                                <!-- Engine Cast Iron Core -->
+                                <path d="M120 180 L290 80 L520 80 L350 180 Z" fill="url(#realCastIron)" stroke="#475569" stroke-width="2"/>
+                                <path d="M120 180 L120 330 L350 330 L350 180 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                                <path d="M350 180 L520 80 L520 230 L350 330 Z" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+
+                                <!-- Cylinder Bores on Deck Surface -->
+                                <ellipse cx="210" cy="140" rx="38" ry="20" fill="#020617" stroke="#475569" stroke-width="2"/>
+                                <ellipse cx="320" cy="140" rx="38" ry="20" fill="#020617" stroke="#475569" stroke-width="2"/>
+                                <ellipse cx="430" cy="140" rx="38" ry="20" fill="#020617" stroke="#475569" stroke-width="2"/>
+
+                                <!-- Crank Journal Bore -->
+                                <ellipse cx="235" cy="270" rx="55" ry="30" fill="#020617" stroke="#334155" stroke-width="2"/>
+
+                                <!-- Real Retro-Reflective Optical Scanning Target Dots (Sticky Markers) -->
+                                <g fill="#fef08a" stroke="#000" stroke-width="1.2">
+                                    <circle cx="140" cy="120" r="3.5"/><circle cx="180" cy="100" r="3.5"/><circle cx="270" cy="100" r="3.5"/>
+                                    <circle cx="370" cy="95" r="3.5"/><circle cx="480" cy="95" r="3.5"/><circle cx="505" cy="140" r="3.5"/>
+                                    <circle cx="140" cy="220" r="3.5"/><circle cx="200" cy="230" r="3.5"/><circle cx="280" cy="230" r="3.5"/>
+                                    <circle cx="140" cy="300" r="3.5"/><circle cx="330" cy="290" r="3.5"/><circle cx="340" cy="210" r="3.5"/>
+                                    <circle cx="420" cy="210" r="3.5"/><circle cx="470" cy="270" r="3.5"/><circle cx="500" cy="190" r="3.5"/>
+                                </g>
+                            </g>
+
+                            <!-- BLUE METROLOGY LASER CROSS LINES (Projected across the Engine) -->
+                            <g stroke="#00f0ff" stroke-width="2" filter="drop-shadow(0 0 10px #00f0ff)">
+                                <!-- Laser Fan Projection from Handheld Scanner -->
+                                <line x1="380" y1="50" x2="280" y2="280" opacity="0.9"/>
+                                <line x1="380" y1="50" x2="350" y2="270" opacity="0.9"/>
+                                <line x1="380" y1="50" x2="430" y2="260" opacity="0.9"/>
+                                <line x1="380" y1="50" x2="520" y2="250" opacity="0.9"/>
+                                <line x1="380" y1="50" x2="600" y2="230" opacity="0.9"/>
+                                
+                                <!-- Laser Cross Grid on Engine Surface -->
+                                <path d="M300 240 Q450 210 620 180" stroke-width="2.5"/>
+                                <path d="M320 270 Q460 240 640 210" stroke-width="2"/>
+                                <path d="M340 300 Q480 270 660 240" stroke-width="1.5"/>
+                            </g>
+
+                            <!-- OPERATOR HAND HOLDING INDUSTRIAL 3D SCANNER HEAD -->
+                            <g transform="translate(300, 10)">
+                                <!-- Hand & Arm in Workshop Coat -->
+                                <path d="M20 0 C40 30, 70 45, 90 50 L140 50 C160 45, 180 20, 190 0 Z" fill="#1e293b" opacity="0.5"/>
+                                
+                                <!-- Scanner Ergonomic Handle & Enclosure -->
+                                <rect x="50" y="30" width="130" height="60" rx="12" fill="#090e17" stroke="#475569" stroke-width="2"/>
+                                
+                                <!-- Optical Scanner Lenses & Laser Aperture -->
+                                <circle cx="75" cy="55" r="8" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+                                <circle cx="155" cy="55" r="8" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+                                <rect x="95" y="48" width="40" height="15" rx="3" fill="#000" stroke="#00f0ff" stroke-width="1.5"/>
+                                
+                                <!-- Laser Status LEDs -->
+                                <circle cx="70" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                                <circle cx="85" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                                <circle cx="100" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                                <circle cx="115" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                                <circle cx="130" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                                <circle cx="145" cy="78" r="2.5" fill="#00f0ff" filter="drop-shadow(0 0 4px #00f0ff)"/>
+                            </g>
+
+                            <!-- Real-Time Scanner Telemetry HUD -->
+                            <g font-family="JetBrains Mono, monospace" font-size="10" fill="#38bdf8">
+                                <rect x="25" y="45" width="235" height="80" rx="8" fill="#030914" stroke="#0284c7" stroke-width="1.5" opacity="0.95"/>
+                                <text x="38" y="65" font-weight="bold" fill="#00f0ff">HARDWARE: METRA-SCAN 3D</text>
+                                <text x="38" y="82" fill="#f8fafc">SUBJECT: AUTOMOTIVE V6 ENGINE BLOCK</text>
+                                <text x="38" y="98" fill="#34d399">ACCURACY: 0.020 mm &bull; 1,800,000 PTS/SEC</text>
+                                <text x="38" y="114" fill="#f59e0b">STATUS: 15 TRACKING TARGETS LOCKED</text>
+                            </g>
+                        </svg>
+
+                        <!-- Status Badge -->
+                        <div class="absolute bottom-4 left-4 bg-navyPrimary/95 border border-cyan-500/80 px-4 py-2 rounded-lg text-xs font-mono text-cyan-400 font-bold backdrop-blur-md flex items-center gap-2 shadow-xl">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span> REAL ENGINE SCANNING IN PROGRESS
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Control -->
+                <input type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30" id="compareSlider" aria-label="Engine scanning to CAD comparison slider">
+                <div class="slider-handle z-20" id="sliderHandle">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+                    </svg>
                 </div>
             </div>
 
-            <!-- Service 2: 2D Drafting & Blueprints -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">02</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">Production 2D Drafting & GD&T</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Unambiguous workshop manufacturing drawings with comprehensive geometric dimensioning and tolerancing conforming strictly to ASME Y14.5M and ISO 2768 standards.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; ASME Y14.5 Feature Control Frames</li>
-                        <li>&bull; Comprehensive Bill of Materials (BOM)</li>
-                        <li>&bull; Weldment & Shop Cut Schedules</li>
-                    </ul>
+            <div class="flex justify-between items-center max-w-5xl mx-auto mt-4 px-2 text-slate-400 font-mono text-xs">
+                <span class="text-cyan-400 font-semibold">&larr; Slide to view Real Engine Laser Scanning</span>
+                <span class="text-emerald-400 font-semibold">Slide to view Reconstructed CAD System Model &rarr;</span>
+            </div>
+        </div>
+
+        <!-- 6 Main Core Service Pillars with Relevant Images & Fallbacks -->
+        <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900">Featured Service Capabilities</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Every project includes full IP protection, signed NDAs, and production-ready source files.</p>
+                </div>
+                <div class="flex items-center gap-2 font-mono text-xs text-amber-600 font-semibold">
+                    <span>ASME Y14.5M</span> &bull; <span>ISO 2768</span> &bull; <span>STEP / STL / DXF</span>
                 </div>
             </div>
 
-            <!-- Service 3: Reverse Engineering -->
-            <div id="reverse-engineering" class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">03</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">Scan-to-CAD Reverse Engineering</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Digitization of physical parts and worn components from optical laser scan point clouds into fully parametric STEP, IGES, and native solid formats with metrology deviation heatmaps.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; Laser Point Cloud Surface Reconstruction</li>
-                        <li>&bull; Metrology Tolerance Verification</li>
-                        <li>&bull; Worn Part Reconstruction & Upgrades</li>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1: 3D Laser Scanning & Metrology -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-amber-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80" 
+                             alt="High-Precision Metrology 3D Scanning and Optical Laser Inspection" 
+                             onerror="this.style.display='none'; document.getElementById('fb-scan').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-scan" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-amber-500 mb-2 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-4v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0a8 8 0 11-16 0 8 8 0 0116 0z" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">3D LASER METROLOGY SCANNER</span>
+                            <span class="text-amber-400 font-mono text-[10px] mt-1">&plusmn;0.020mm Volumetric Resolution</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            METROLOGY GRADE
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            Accuracy &plusmn;0.02 mm
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-amber-600 transition">
+                                High-Precision 3D Scanning
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Handheld blue-laser and optical CMM scanning for complex cast surfaces, automotive engine blocks, transmission cases, and heavy machinery without surface damage.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Blue Laser Cross-Line Metrology</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> On-Site Engine Scanning in Hyderabad</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Color Deviation Heatmap Reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 2: Industrial 3D Printing & Additive Manufacturing -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-blue-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80" 
+                             alt="Industrial 3D Printing Extruder in Operation with Filament Deposition" 
+                             onerror="this.style.display='none'; document.getElementById('fb-print').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-print" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-blue-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">ADDITIVE MANUFACTURING LAB</span>
+                            <span class="text-blue-400 font-mono text-[10px] mt-1">SLA &bull; SLS &bull; Carbon Fiber Nylon</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-blue-400 border border-blue-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            ADDITIVE MFG
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            FDM / SLA / SLS / Carbon Nylon
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-blue-600 transition">
+                                Rapid 3D Printing & Prototyping
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Fast-turnaround functional prototyping in engineering polymers (Nylon PA12, PETG, ABS, Tough Resin) with threaded brass heat-set inserts for real assembly testing.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-blue-500 font-bold">&check;</span> 24 to 48-Hour Rapid Dispatch</li>
+                            <li class="flex items-center gap-1.5"><span class="text-blue-500 font-bold">&check;</span> High-Strength Carbon Fiber Reinforcement</li>
+                            <li class="flex items-center gap-1.5"><span class="text-blue-500 font-bold">&check;</span> Precision Snap-Fit & Housing Tolerancing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 3: Reverse Engineering (Scan-to-CAD) -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-amber-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80" 
+                             alt="Reverse Engineering with Digital Calipers and Precision Measurements" 
+                             onerror="this.style.display='none'; document.getElementById('fb-rev').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-rev" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-amber-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">REVERSE ENGINEERING LAB</span>
+                            <span class="text-amber-400 font-mono text-[10px] mt-1">Caliper Metrology + Clean STEP Solids</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            SCAN-TO-CAD
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            Parametric STEP / IGES
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-amber-600 transition">
+                                Scan-to-CAD Reverse Engineering
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Complete reconstruction of obsolete, broken, or undocumented mechanical components into fully parametric native SolidWorks / STEP files with restored factory tolerances.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Clean Parametric Solid Feature Trees</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Wear Pattern Elimination & Redesign</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Ready for CNC Machining & Casting</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 4: 3D Parametric CAD Solid Modeling -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-amber-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" 
+                             alt="3D Parametric CAD Assembly Modeling in SolidWorks and Creo" 
+                             onerror="this.style.display='none'; document.getElementById('fb-cad').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-cad" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-amber-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">PARAMETRIC 3D CAD STUDIO</span>
+                            <span class="text-amber-400 font-mono text-[10px] mt-1">SolidWorks &bull; Inventor &bull; Creo</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            SOLIDWORKS & CREO
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            Assembly Modeling
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-amber-600 transition">
+                                3D Parametric Solid Modeling
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Native SolidWorks assembly modeling with kinematic interference detection, exploded view sequences, and configured sheet-metal flat patterns ready for CNC laser cutting.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Multi-Body Sheet Metal Enclosures</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Interference & Clearance Kinematic Checks</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Complex Surfacing & Plastic Molds</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 5: 2D Production Drafting & GD&T Blueprints -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-amber-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" 
+                             alt="ASME Y14.5M 2D Production Blueprint and Drafting Documentation" 
+                             onerror="this.style.display='none'; document.getElementById('fb-draft').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-draft" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-amber-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">2D WORKSHOP BLUEPRINTS</span>
+                            <span class="text-amber-400 font-mono text-[10px] mt-1">ASME Y14.5 &bull; ISO 7200 &bull; ISO 2768</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            ASME Y14.5M BLUEPRINTS
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            GD&T & Fit Classes
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-amber-600 transition">
+                                Production 2D Drafting & GD&T
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Unambiguous workshop fabrication blueprints featuring ASME Y14.5 Feature Control Frames, fit classes (H7/g6, H7/p6), weld symbols, and automated Bill of Materials (BOM).
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Geometric Dimensioning & Tolerancing (GD&T)</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Weldment & Cut-Length Schedules</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> ISO 7200 Formatted Title Blocks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Service 6: Special Purpose Machines (SPM) & Automation -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-amber-500 transition group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" 
+                             alt="Special Purpose Machinery SPM Packaging Lines and Conveyor Automation" 
+                             onerror="this.style.display='none'; document.getElementById('fb-spm').classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        
+                        <div id="fb-spm" class="hidden absolute inset-0 engineering-grid flex flex-col items-center justify-center p-4 text-center">
+                            <svg class="w-12 h-12 text-amber-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="text-white font-mono text-xs font-bold">SPM & INDUSTRIAL AUTOMATION</span>
+                            <span class="text-amber-400 font-mono text-[10px] mt-1">Conveyors &bull; Packaging Lines &bull; Skids</span>
+                        </div>
+
+                        <span class="absolute top-3 left-3 bg-navyPrimary/90 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md backdrop-blur-md">
+                            MACHINERY & AUTOMATION
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/75 text-white text-[10px] font-mono px-2 py-0.5 rounded backdrop-blur-sm">
+                            Turnkey GA Packages
+                        </span>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold font-heading text-slate-900 group-hover:text-amber-600 transition">
+                                SPM & Conveyor Automation Design
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mechanical engineering architecture for packaging lines, multi-station conveyors, pneumatic pick-and-place fixtures, and custom industrial baseframes.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-3 border-t border-slate-100">
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> General Arrangement (GA) Assemblies</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Motor Torque & Pneumatic Sizing</li>
+                            <li class="flex items-center gap-1.5"><span class="text-amber-500 font-bold">&check;</span> Structural Skid Fabrication Drawings</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Technical Specification Matrix -->
+        <div class="bg-surfaceMuted border border-slate-200 rounded-3xl p-8 sm:p-12 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-widest">Hardware & Precision Standards</span>
+                <h3 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900">Lab Technical Specifications</h3>
+                <p class="text-xs sm:text-sm text-slate-600">Strict quality assurance parameters adhered to across all digital deliverables and manufactured parts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Box 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="text-amber-600 font-mono font-bold text-sm uppercase">3D Laser & Optical Scanning</div>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex justify-between border-b pb-1"><span>Single Point Accuracy:</span> <span class="font-mono font-bold text-slate-800">Up to 0.020 mm</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Volumetric Accuracy:</span> <span class="font-mono font-bold text-slate-800">0.020 mm + 0.040 mm/m</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Light Source:</span> <span class="font-mono font-bold text-slate-800">Dual Blue Laser / Structured</span></li>
+                        <li class="flex justify-between"><span>Output Deliverables:</span> <span class="font-mono font-bold text-slate-800">.STL, .OBJ, .PLY, .STEP</span></li>
+                    </ul>
+                </div>
+                <!-- Box 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="text-blue-600 font-mono font-bold text-sm uppercase">Additive 3D Printing</div>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex justify-between border-b pb-1"><span>Layer Resolution:</span> <span class="font-mono font-bold text-slate-800">25 to 200 microns</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Build Envelope:</span> <span class="font-mono font-bold text-slate-800">Up to 400 &times; 400 &times; 450 mm</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Materials:</span> <span class="font-mono font-bold text-slate-800">PLA+, PETG, PA-CF, Tough Resin</span></li>
+                        <li class="flex justify-between"><span>Post-Processing:</span> <span class="font-mono font-bold text-slate-800">Vapor Smooth, Heat-Set Inserts</span></li>
+                    </ul>
+                </div>
+                <!-- Box 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="text-emerald-600 font-mono font-bold text-sm uppercase">Parametric CAD & Standards</div>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li class="flex justify-between border-b pb-1"><span>Drafting Standard:</span> <span class="font-mono font-bold text-slate-800">ASME Y14.5M-2018</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Machining Tolerances:</span> <span class="font-mono font-bold text-slate-800">ISO 2768-mK / IS 2102</span></li>
+                        <li class="flex justify-between border-b pb-1"><span>Software Suites:</span> <span class="font-mono font-bold text-slate-800">SolidWorks, AutoCAD, Creo</span></li>
+                        <li class="flex justify-between"><span>Native Formats:</span> <span class="font-mono font-bold text-slate-800">SLDPRT, SLDASM, DWG, PDF</span></li>
                     </ul>
                 </div>
             </div>
+        </div>
 
-            <!-- Service 4: Structural FEA & CFD -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">04</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">FEA & Thermal Simulation</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Validating part strength, factor of safety, and thermal distribution before committing capital to tooling. Structural, modal, and heat transfer verification.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; Static Stress & Von Mises Analysis</li>
-                        <li>&bull; Modal Vibration & Dynamic Deflection</li>
-                        <li>&bull; Thermal Heat Dissipation in Skids</li>
-                    </ul>
-                </div>
+        <!-- Interactive Cost & Lead-Time Estimator for Clients -->
+        <div id="quick-estimator" class="bg-white border-2 border-slate-200 rounded-3xl p-8 sm:p-12 shadow-xl space-y-8">
+            <div class="max-w-2xl space-y-2">
+                <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-widest">Budgetary Planning Tool</span>
+                <h3 class="text-2xl sm:text-3xl font-heading font-bold text-slate-900">Interactive Project Estimator</h3>
+                <p class="text-xs sm:text-sm text-slate-600">Select your project parameters below to get instant preliminary estimates for budgeting.</p>
             </div>
 
-            <!-- Service 5: Legacy CAD Conversion -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">05</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">Legacy Drawing Migration</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Converting scanned PDFs, tiff files, and hand-drawn engineering sketches into modern, parametric 3D solid models with organized layers and standard drawing blocks.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; PDF & TIFF to Parametric 3D Solid</li>
-                        <li>&bull; 2D DWG/DXF Standardization</li>
-                        <li>&bull; ISO 7200 Title Block Clean-up</li>
-                    </ul>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-2 space-y-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-2">1. Select Primary Service</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="setService('scanning', 3500)" id="btn-scan" class="calc-btn p-3.5 border-2 border-amber-600 bg-amber-50 text-slate-900 rounded-xl text-xs font-semibold text-left transition">
+                                3D Laser Scanning
+                                <span class="block text-[11px] font-normal text-slate-500 mt-1">High-accuracy cloud capture</span>
+                            </button>
+                            <button type="button" onclick="setService('printing', 1200)" id="btn-print" class="calc-btn p-3.5 border border-slate-200 hover:border-slate-400 rounded-xl text-xs font-semibold text-left transition">
+                                3D Rapid Printing
+                                <span class="block text-[11px] font-normal text-slate-500 mt-1">Functional physical parts</span>
+                            </button>
+                            <button type="button" onclick="setService('reverse', 4500)" id="btn-rev" class="calc-btn p-3.5 border border-slate-200 hover:border-slate-400 rounded-xl text-xs font-semibold text-left transition">
+                                Scan-to-CAD + GD&T
+                                <span class="block text-[11px] font-normal text-slate-500 mt-1">Full STEP & shop blueprints</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-bold uppercase text-slate-700 tracking-wider">2. Component Scale / Complexity</label>
+                            <span id="complexityLabel" class="text-xs font-mono font-bold text-amber-600">Medium Part (100 - 300 mm)</span>
+                        </div>
+                        <input type="range" id="compSlider" min="1" max="3" value="2" class="w-full accent-amber-600 cursor-pointer" oninput="updateEstimate()">
+                        <div class="flex justify-between text-[11px] text-slate-400 font-mono mt-1">
+                            <span>Small (&lt; 100mm)</span>
+                            <span>Medium (100 - 300mm)</span>
+                            <span>Large Engine / Assembly (&gt; 300mm)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-2">3. Quantity / Number of Components</label>
+                        <div class="flex items-center gap-4">
+                            <input type="number" id="qtyInput" value="1" min="1" max="50" class="w-24 p-2.5 border border-slate-300 rounded-lg text-sm font-mono text-center font-bold" onchange="updateEstimate()">
+                            <span class="text-xs text-slate-500">Components / Assemblies for processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Price Card -->
+                <div class="bg-navyPrimary text-white rounded-2xl p-6 border border-navySecondary shadow-lg space-y-6">
+                    <div class="border-b border-slate-700 pb-4">
+                        <span class="text-slate-400 text-xs font-mono">Estimated Engineering Fee</span>
+                        <div class="text-3xl font-heading font-bold text-amber-400 mt-1" id="estPrice">&#8377; 7,000*</div>
+                        <span class="text-[11px] text-slate-400 block mt-1">*Indicative budgetary price ex-GST</span>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Turnaround Time:</span>
+                            <span class="font-mono text-white font-bold" id="estTime">24 - 48 Hours</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Deliverables Included:</span>
+                            <span class="font-mono text-white font-bold">Native CAD + STEP + PDF</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Non-Disclosure Agreement:</span>
+                            <span class="font-mono text-emerald-400 font-bold">Standard 100% IP Protection</span>
+                        </div>
+                    </div>
+
+                    <a href="index.html#inquiry" class="block text-center w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs uppercase tracking-wider rounded-lg transition shadow-md">
+                        Lock In This Estimate &rarr;
+                    </a>
                 </div>
             </div>
-
-            <!-- Service 6: Special Purpose Machines -->
-            <div id="modeling" class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-mono font-bold text-lg">06</div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900">Special Machine (SPM) Design</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Design and structural engineering for automated conveyors, packaging lines, pneumatic transfer fixtures, and customized industrial machinery skids.
-                    </p>
-                    <ul class="text-xs font-mono text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-                        <li>&bull; General Arrangement (GA) Drawing Packages</li>
-                        <li>&bull; Pneumatic & Motor Drive Routing</li>
-                        <li>&bull; Fabrication Weldments & Baseframes</li>
-                    </ul>
-                </div>
-            </div>
-
         </div>
 
         <!-- Banner Strip -->
-        <div class="p-8 sm:p-12 rounded-3xl bg-navyPrimary text-white flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
-                <h3 class="text-2xl font-bold font-heading">Have a specific design requirement or 2D batch backlog?</h3>
-                <p class="text-slate-300 text-sm mt-1">Our Hyderabad design desk responds with transparent schedules and quotes in under 24 hours.</p>
+        <div class="p-8 sm:p-12 rounded-3xl bg-navyPrimary text-white flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800">
+            <div class="space-y-1">
+                <h3 class="text-2xl font-bold font-heading">Have scan files, hand sketches, or physical engine parts to reverse engineer?</h3>
+                <p class="text-slate-300 text-xs sm:text-sm">Send your STEP, STL, or photo references for same-day engineering feasibility feedback.</p>
             </div>
             <a href="index.html#inquiry" class="shrink-0 px-8 py-3.5 rounded-lg bg-amber-600 text-white font-semibold text-xs uppercase tracking-wider hover:bg-amber-500 transition shadow-lg shadow-amber-600/30">
-                Request Free Project Quote &rarr;
+                Submit File for Review &rarr;
             </a>
         </div>
 
@@ -201,10 +775,79 @@
 
     <!-- Footer -->
     <footer class="bg-[#030914] text-slate-400 text-xs py-12 border-t border-slate-800 text-center">
-        <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-7xl mx-auto px-6 space-y-2">
             <p>&copy; 2026 ApexMech Engineering Solutions. All rights reserved. Madhapur, Hyderabad, India.</p>
+            <p class="text-[11px] text-slate-500">SolidWorks, AutoCAD & Creo are registered trademarks of their respective owners. Design lab adhering to ASME Y14.5M & ISO standards.</p>
         </div>
     </footer>
+
+    <!-- Interactive Scripts for Slider and Calculator -->
+    <script>
+        const slider = document.getElementById('compareSlider');
+        const overlay = document.getElementById('compareOverlay');
+        const handle = document.getElementById('sliderHandle');
+        const container = document.getElementById('compareContainer');
+        const overlayInner = document.getElementById('compareOverlayInner');
+
+        function syncSlider() {
+            if (overlayInner && container) {
+                overlayInner.style.width = container.offsetWidth + 'px';
+            }
+        }
+        window.addEventListener('resize', syncSlider);
+        syncSlider();
+
+        slider.addEventListener('input', function(e) {
+            const val = e.target.value;
+            overlay.style.width = val + '%';
+            handle.style.left = val + '%';
+        });
+
+        // Instant Cost Estimator Logic
+        let baseRate = 3500;
+        let complexityMult = 2.0;
+
+        function setService(type, rate) {
+            baseRate = rate;
+            document.querySelectorAll('.calc-btn').forEach(btn => {
+                btn.classList.remove('border-amber-600', 'bg-amber-50', 'border-2');
+                btn.classList.add('border', 'border-slate-200');
+            });
+
+            if (type === 'scanning') {
+                document.getElementById('btn-scan').classList.add('border-amber-600', 'bg-amber-50', 'border-2');
+            } else if (type === 'printing') {
+                document.getElementById('btn-print').classList.add('border-amber-600', 'bg-amber-50', 'border-2');
+            } else {
+                document.getElementById('btn-rev').classList.add('border-amber-600', 'bg-amber-50', 'border-2');
+            }
+            updateEstimate();
+        }
+
+        function updateEstimate() {
+            const sliderVal = document.getElementById('compSlider').value;
+            const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+            const label = document.getElementById('complexityLabel');
+            const timeEl = document.getElementById('estTime');
+
+            if (sliderVal == 1) {
+                complexityMult = 1.0;
+                label.innerText = 'Small Part (< 100 mm)';
+                timeEl.innerText = 'Same-Day / 24 Hours';
+            } else if (sliderVal == 2) {
+                complexityMult = 2.0;
+                label.innerText = 'Medium Part (100 - 300 mm)';
+                timeEl.innerText = '24 - 48 Hours';
+            } else {
+                complexityMult = 3.5;
+                label.innerText = 'Large Engine / Assembly (> 300 mm)';
+                timeEl.innerText = '3 - 5 Working Days';
+            }
+
+            const total = Math.round(baseRate * complexityMult * qty);
+            document.getElementById('estPrice').innerHTML = '&#8377; ' + total.toLocaleString('en-IN') + '*';
+        }
+    </script>
 
 </body>
 </html>

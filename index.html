@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ApexMech — Industrial Engineering Design, CAD & Manufacturing Solutions</title>
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -20,7 +22,35 @@
             }
         }
     </script>
+    
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js and OrbitControls CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- GSAP CDN for smooth transitions -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cad-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+        }
+        #hero-canvas-container::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 8, 17, 0.85) 100%);
+        }
+    </style>
 </head>
 <body class="bg-[#fcfdfd] text-slate-800 antialiased selection:bg-amber-600 selection:text-white">
 
@@ -114,30 +144,68 @@
         </div>
     </header>
 
-    <!-- 1. HERO SECTION -->
-    <section class="relative min-h-[90vh] pt-40 pb-24 flex items-center justify-center overflow-hidden bg-slate-900">
-        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=2000&q=85" 
-             alt="Engineers evaluating 3D parametric CAD assembly" 
-             class="absolute inset-0 w-full h-full object-cover object-center opacity-45">
-        <div class="absolute inset-0 bg-gradient-to-t from-navyPrimary/95 via-navyPrimary/65 to-navyPrimary/85"></div>
+    <!-- 1. HERO SECTION: 3D ANIMATION & OUR SERVICES SEQUENCE -->
+    <section class="relative w-full h-[90vh] min-h-[620px] pt-24 bg-[#050811] text-white overflow-hidden select-none flex flex-col justify-between">
+        <!-- Subtle Ambient CAD Grid -->
+        <div class="absolute inset-0 cad-grid pointer-events-none z-0"></div>
 
-        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-300 text-xs font-mono font-medium mb-6 backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Engineering Design Studio &bull; ASME Y14.5M Standards</span>
+        <!-- 3D Canvas -->
+        <div id="hero-canvas-container" class="absolute inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Top Controls Overlay -->
+        <div class="relative z-20 w-full px-6 sm:px-10 pt-4 flex items-center justify-end pointer-events-none">
+            <button id="togglePlayBtn" title="Play / Pause Rotation" class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-slate-900/60 border border-slate-700/60 hover:border-cyan-400 text-slate-300 hover:text-cyan-400 text-xs backdrop-blur-md transition-all flex items-center gap-2">
+                <i id="playIcon" class="fa-solid fa-pause text-[11px]"></i>
+                <span id="playLabel" class="text-[11px] font-semibold">Auto Cycle</span>
+            </button>
+        </div>
+
+        <!-- Clean 2D Drafting Outline (Stage 6) -->
+        <div id="blueprint2DOverlay" class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center hidden opacity-0 transition-opacity duration-700">
+            <svg class="w-[82%] max-w-4xl h-auto text-cyan-400/80 drop-shadow-[0_0_12px_rgba(0,240,255,0.35)]" viewBox="0 0 900 420" fill="none" stroke="currentColor">
+                <line x1="80" y1="210" x2="820" y2="210" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
+                <line x1="280" y1="50" x2="280" y2="370" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
+                <line x1="620" y1="50" x2="620" y2="370" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
+                <rect x="140" y="160" width="80" height="100" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.03)"/>
+                <rect x="220" y="120" width="110" height="180" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.04)"/>
+                <rect x="330" y="90" width="60" height="240" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.05)"/>
+                <circle cx="620" cy="210" r="120" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.02)"/>
+                <circle cx="620" cy="210" r="95" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6"/>
+                <circle cx="620" cy="210" r="50" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="620" cy="210" r="22" stroke="#00e5ff" stroke-width="1.5"/>
+                <circle cx="620" cy="115" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="702" cy="162" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="702" cy="258" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="620" cy="305" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="538" cy="258" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="538" cy="162" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <!-- Dynamic "Our Services" Headline -->
+        <main class="relative z-20 w-full px-6 sm:px-12 pointer-events-none flex flex-col items-start justify-center">
+            <div id="serviceBadge" class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-md shadow-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                <span>Our Services</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold font-heading text-white tracking-tight leading-tight mb-6">
-                Comprehensive <span class="bg-gradient-to-r from-amber-400 via-amber-200 to-white bg-clip-text text-transparent">Mechanical CAD & Product Design</span> Solutions
+            <h1 id="serviceTitle" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] max-w-3xl transition-opacity duration-500">
+                New Product Design & R&D
             </h1>
-            
-            <p class="text-sm sm:text-base md:text-lg text-slate-200 max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
-                Supporting precision manufacturing teams with production-ready 3D parametric models, shop-floor fabrication drafting, structural FEA validations, and automated PLM workflows built for zero-defect assembly.
-            </p>
+        </main>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#inquiry" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-amber-600 text-white font-semibold text-sm hover:bg-amber-500 transition shadow-lg shadow-amber-600/30 text-center">Initiate Your Project &rarr;</a>
-                <a href="#overview" class="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-slate-400 text-white font-semibold text-sm hover:bg-white/10 transition text-center backdrop-blur-sm">Review Capabilities</a>
+        <!-- Bottom Navigation: Simple Dots & Clean Next/Prev arrows -->
+        <div class="relative z-20 w-full px-6 sm:px-12 py-7 flex items-center justify-between pointer-events-none">
+            <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/50 backdrop-blur-md px-4 py-2 rounded-full border border-slate-800/60" id="dotsContainer">
+            </div>
+
+            <div class="pointer-events-auto flex items-center space-x-2 bg-slate-950/50 backdrop-blur-md p-1.5 rounded-full border border-slate-800/60">
+                <button id="prevBtn" title="Previous Service" class="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button id="nextBtn" title="Next Service" class="w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition-all shadow-lg shadow-cyan-500/20 font-bold">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -511,6 +579,721 @@
         </div>
     </footer>
 
+    <!-- Three.js 3D Interactive Animation Script -->
+    <script>
+        const SERVICES = [
+            {
+                title: "New Product Design & R&D",
+                camPos: { x: 6.8, y: 4.2, z: 7.2 },
+                camTarget: { x: 0, y: 0, z: 0 }
+            },
+            {
+                title: "Strength & Load Testing (Analysis)",
+                camPos: { x: 6.5, y: 3.8, z: 7.5 },
+                camTarget: { x: 0, y: 0, z: 0 }
+            },
+            {
+                title: "CNC Machining & Parts Making",
+                camPos: { x: 7.0, y: 4.8, z: 6.0 },
+                camTarget: { x: 0, y: 0.2, z: 0 }
+            },
+            {
+                title: "3D Scanning & Reverse Engineering",
+                camPos: { x: 6.2, y: 4.2, z: 6.8 },
+                camTarget: { x: 0, y: 0.4, z: 0 }
+            },
+            {
+                title: "Quality & CMM Inspection",
+                camPos: { x: 5.2, y: 3.5, z: 6.5 },
+                camTarget: { x: 0, y: 0.6, z: 0 }
+            },
+            {
+                title: "2D Drafting & Machine Drawings",
+                camPos: { x: 0.0, y: 0.0, z: 8.8 },
+                camTarget: { x: 0, y: 0, z: 0 }
+            },
+            {
+                title: "3D Assembly & Exploded Views",
+                camPos: { x: 7.8, y: 4.0, z: 8.8 },
+                camTarget: { x: 0, y: 0, z: 0 }
+            }
+        ];
+
+        let scene, camera, renderer, controls;
+        let clock = new THREE.Clock();
+        let currentStageIndex = 0;
+        let autoCycleEnabled = true;
+        let cycleDuration = 6.5;
+        let cycleTime = 0;
+
+        const conceptGroup = new THREE.Group();
+        const feaGroup = new THREE.Group();
+        const manufacturingGroup = new THREE.Group();
+        const scanningGroup = new THREE.Group();
+        const cmmGroup = new THREE.Group();
+        const drafting2DGroup = new THREE.Group();
+        const explodedAssemblyGroup = new THREE.Group();
+
+        let conceptLatticeMesh, conceptNodes = [];
+        let feaMeshes = [];
+        let cncToolHolder, cncWorkpiece, cncSparksParticleSys, cncSparkPositions, cncSparkVels;
+        let scanLaserPlane, scanPointCloud;
+        let cmmProbeArm, cmmRubySphere, cmmPulseRing;
+        let draftingWireAssembly;
+        let assemblyParts = [];
+
+        let metalMaster, darkSteel, brassMat, cyanGlowMat;
+
+        function initHero3D() {
+            const container = document.getElementById('hero-canvas-container');
+            if (!container) return;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x050811);
+            scene.fog = new THREE.FogExp2(0x050811, 0.028);
+
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(SERVICES[0].camPos.x, SERVICES[0].camPos.y, SERVICES[0].camPos.z);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.35;
+            container.appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxDistance = 22;
+            controls.minDistance = 3.5;
+            controls.target.set(0, 0, 0);
+
+            setupLighting();
+            buildAllStages();
+            initUI();
+
+            window.addEventListener('resize', onHeroWindowResize);
+            animate();
+        }
+
+        function setupLighting() {
+            const ambientLight = new THREE.AmbientLight(0x0e1c2e, 1.4);
+            scene.add(ambientLight);
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
+            keyLight.position.set(10, 16, 10);
+            scene.add(keyLight);
+
+            const cyanRim = new THREE.DirectionalLight(0x00f0ff, 2.5);
+            cyanRim.position.set(-12, -4, -10);
+            scene.add(cyanRim);
+
+            const warmFill = new THREE.DirectionalLight(0xff9944, 1.3);
+            warmFill.position.set(-8, 10, -5);
+            scene.add(warmFill);
+
+            const underGlow = new THREE.PointLight(0x0066ff, 2.2, 18);
+            underGlow.position.set(0, -3, 0);
+            scene.add(underGlow);
+        }
+
+        function buildAllStages() {
+            metalMaster = new THREE.MeshStandardMaterial({ color: 0xdde6f0, metalness: 0.94, roughness: 0.22 });
+            darkSteel = new THREE.MeshStandardMaterial({ color: 0x222a36, metalness: 0.88, roughness: 0.35 });
+            brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a034, metalness: 0.92, roughness: 0.25 });
+            cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.35 });
+
+            const groundGrid = new THREE.GridHelper(26, 26, 0x00f0ff, 0x152238);
+            groundGrid.position.y = -3.2;
+            groundGrid.material.opacity = 0.25;
+            groundGrid.material.transparent = true;
+            scene.add(groundGrid);
+
+            buildStage1_Concept();
+            scene.add(conceptGroup);
+
+            buildStage2_FEA();
+            scene.add(feaGroup);
+
+            buildStage3_Manufacturing();
+            scene.add(manufacturingGroup);
+
+            buildStage4_Scanning();
+            scene.add(scanningGroup);
+
+            buildStage5_CMM();
+            scene.add(cmmGroup);
+
+            buildStage6_Drafting2D();
+            scene.add(drafting2DGroup);
+
+            buildStage7_ExplodedAssembly();
+            scene.add(explodedAssemblyGroup);
+
+            updateStageVisibility(0);
+        }
+
+        function buildStage1_Concept() {
+            const topoGeo = new THREE.TorusKnotGeometry(1.5, 0.38, 120, 18, 2, 3);
+            const topoMat = new THREE.MeshStandardMaterial({
+                color: 0xa855f7,
+                wireframe: true,
+                emissive: 0x581c87,
+                emissiveIntensity: 0.45
+            });
+            conceptLatticeMesh = new THREE.Mesh(topoGeo, topoMat);
+            conceptGroup.add(conceptLatticeMesh);
+
+            const positions = [
+                new THREE.Vector3(1.8, 1.2, 0),
+                new THREE.Vector3(-1.8, -1.0, 1.2),
+                new THREE.Vector3(0, 2.1, -1.2),
+                new THREE.Vector3(-1.2, 1.4, -1.0)
+            ];
+            positions.forEach((pos) => {
+                const node = new THREE.Group();
+                node.position.copy(pos);
+                const sphere = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.12, 16, 16),
+                    new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+                );
+                node.add(sphere);
+                const halo = new THREE.Mesh(
+                    new THREE.RingGeometry(0.18, 0.22, 24),
+                    new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide })
+                );
+                node.add(halo);
+                conceptGroup.add(node);
+                conceptNodes.push({ group: node, basePos: pos.clone() });
+            });
+
+            const ring1 = new THREE.Mesh(new THREE.RingGeometry(2.8, 2.84, 64), cyanGlowMat);
+            conceptGroup.add(ring1);
+        }
+
+        function buildStage2_FEA() {
+            const segmentsR = 36;
+            const segmentsH = 36;
+            const feaGeo = new THREE.CylinderGeometry(1.7, 1.7, 5.5, segmentsR, segmentsH);
+            feaGeo.rotateX(Math.PI / 2);
+
+            const pos = feaGeo.attributes.position;
+            const count = pos.count;
+            const colors = new Float32Array(count * 3);
+
+            for (let i = 0; i < count; i++) {
+                const y = pos.getY(i);
+                const z = pos.getZ(i);
+
+                let stress = Math.sin((z + 2.75) / 5.5 * Math.PI) * 0.75 + (y * 0.15);
+                stress = Math.max(0, Math.min(1, stress));
+
+                const color = new THREE.Color();
+                color.setHSL((1.0 - stress) * 0.68, 1.0, 0.5);
+
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+            feaGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const feaMat = new THREE.MeshStandardMaterial({
+                vertexColors: true,
+                roughness: 0.35,
+                metalness: 0.2
+            });
+            const feaMesh = new THREE.Mesh(feaGeo, feaMat);
+            feaGroup.add(feaMesh);
+            feaMeshes.push(feaMesh);
+
+            for (let a = 0; a < 4; a++) {
+                const ang = (a / 4) * Math.PI * 2;
+                const arrow = new THREE.ArrowHelper(
+                    new THREE.Vector3(-Math.sin(ang), Math.cos(ang), 0),
+                    new THREE.Vector3(Math.cos(ang) * 2.3, Math.sin(ang) * 2.3, 2.0),
+                    0.85,
+                    0xef4444,
+                    0.2,
+                    0.15
+                );
+                feaGroup.add(arrow);
+            }
+        }
+
+        function buildStage3_Manufacturing() {
+            const wpGroup = new THREE.Group();
+            const rawCylGeo = new THREE.CylinderGeometry(1.5, 1.5, 6.2, 48);
+            rawCylGeo.rotateX(Math.PI / 2);
+            cncWorkpiece = new THREE.Mesh(rawCylGeo, metalMaster);
+            wpGroup.add(cncWorkpiece);
+
+            const chuckGeo = new THREE.CylinderGeometry(2.3, 2.3, 1.0, 36);
+            chuckGeo.rotateX(Math.PI / 2);
+            const chuck = new THREE.Mesh(chuckGeo, darkSteel);
+            chuck.position.z = -3.4;
+            wpGroup.add(chuck);
+
+            manufacturingGroup.add(wpGroup);
+
+            cncToolHolder = new THREE.Group();
+            cncToolHolder.position.set(1.55, 0, 0.5);
+
+            const shank = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 0.4), darkSteel);
+            shank.position.x = 0.6;
+            cncToolHolder.add(shank);
+
+            const insertGeo = new THREE.ConeGeometry(0.18, 0.3, 3);
+            insertGeo.rotateZ(Math.PI / 2);
+            const insert = new THREE.Mesh(insertGeo, brassMat);
+            cncToolHolder.add(insert);
+
+            manufacturingGroup.add(cncToolHolder);
+
+            const sparkCount = 70;
+            const sparkGeo = new THREE.BufferGeometry();
+            cncSparkPositions = new Float32Array(sparkCount * 3);
+            cncSparkVels = [];
+
+            for (let s = 0; s < sparkCount; s++) {
+                cncSparkPositions[s * 3] = 1.55;
+                cncSparkPositions[s * 3 + 1] = 0;
+                cncSparkPositions[s * 3 + 2] = 0.5;
+                cncSparkVels.push({
+                    x: 0.5 + Math.random() * 1.5,
+                    y: (Math.random() - 0.5) * 1.5,
+                    z: (Math.random() - 0.5) * 1.2
+                });
+            }
+            sparkGeo.setAttribute('position', new THREE.BufferAttribute(cncSparkPositions, 3));
+
+            const sparkMat = new THREE.PointsMaterial({
+                color: 0xffaa22,
+                size: 0.08,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending
+            });
+            cncSparksParticleSys = new THREE.Points(sparkGeo, sparkMat);
+            manufacturingGroup.add(cncSparksParticleSys);
+        }
+
+        function buildStage4_Scanning() {
+            const particleCount = 28000;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const colorInside = new THREE.Color(0x00f0ff);
+            const colorScanEdge = new THREE.Color(0x10b981);
+
+            let idx = 0;
+            for (let i = 0; i < particleCount; i++) {
+                const theta = Math.random() * Math.PI * 2;
+                const z = (Math.random() - 0.5) * 6.5;
+                let r = 1.0 + Math.sin(z * 2.5) * 0.5;
+                if (Math.abs(z) < 1.0) r += 0.8;
+                r += (Math.random() - 0.5) * 0.08;
+
+                positions[idx] = Math.cos(theta) * r;
+                positions[idx + 1] = Math.sin(theta) * r;
+                positions[idx + 2] = z;
+
+                const mixedColor = colorInside.clone().lerp(colorScanEdge, Math.random() * 0.6);
+                colors[idx] = mixedColor.r;
+                colors[idx + 1] = mixedColor.g;
+                colors[idx + 2] = mixedColor.b;
+                idx += 3;
+            }
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            scanPointCloud = new THREE.Points(geometry, new THREE.PointsMaterial({
+                size: 0.038,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending
+            }));
+            scanningGroup.add(scanPointCloud);
+
+            const laserGeo = new THREE.PlaneGeometry(5.5, 5.5);
+            scanLaserPlane = new THREE.Mesh(laserGeo, new THREE.MeshBasicMaterial({
+                color: 0x00f0ff,
+                transparent: true,
+                opacity: 0.38,
+                side: THREE.DoubleSide
+            }));
+            scanLaserPlane.rotation.y = Math.PI / 2;
+            scanningGroup.add(scanLaserPlane);
+        }
+
+        function buildStage5_CMM() {
+            const inspectedPart = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 3.5, 48), metalMaster);
+            body.rotation.x = Math.PI / 2;
+            inspectedPart.add(body);
+
+            const step = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.6, 48), darkSteel);
+            step.rotation.x = Math.PI / 2;
+            step.position.z = 0.5;
+            inspectedPart.add(step);
+            cmmGroup.add(inspectedPart);
+
+            cmmProbeArm = new THREE.Group();
+            cmmProbeArm.position.set(0, 3.2, 0.5);
+
+            const quill = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 2.5, 24), darkSteel);
+            cmmProbeArm.add(quill);
+
+            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 16), metalMaster);
+            stem.position.y = -1.5;
+            cmmProbeArm.add(stem);
+
+            const rubyGeo = new THREE.SphereGeometry(0.18, 32, 32);
+            cmmRubySphere = new THREE.Mesh(rubyGeo, new THREE.MeshStandardMaterial({
+                color: 0xef4444,
+                roughness: 0.1,
+                metalness: 0.1,
+                emissive: 0xaa1111,
+                emissiveIntensity: 0.4
+            }));
+            cmmRubySphere.position.y = -2.1;
+            cmmProbeArm.add(cmmRubySphere);
+
+            cmmGroup.add(cmmProbeArm);
+
+            const ringGeo = new THREE.RingGeometry(0.2, 0.35, 32);
+            cmmPulseRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
+                color: 0xef4444,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.85
+            }));
+            cmmPulseRing.rotation.x = Math.PI / 2;
+            cmmPulseRing.position.set(0, 2.3, 0.5);
+            cmmGroup.add(cmmPulseRing);
+
+            const granite = new THREE.Mesh(
+                new THREE.BoxGeometry(7, 0.3, 7),
+                new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.4 })
+            );
+            granite.position.y = -2.6;
+            cmmGroup.add(granite);
+        }
+
+        function buildStage6_Drafting2D() {
+            draftingWireAssembly = new THREE.Group();
+
+            const wireThickMat = new THREE.MeshBasicMaterial({
+                color: 0x00f0ff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const shaftWire = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 4.8, 36, 12), wireThickMat);
+            shaftWire.rotation.z = Math.PI / 2;
+            shaftWire.position.set(-1.8, 0, 0);
+            draftingWireAssembly.add(shaftWire);
+
+            const collarWire = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1.2, 36, 6), wireThickMat);
+            collarWire.rotation.z = Math.PI / 2;
+            collarWire.position.set(-1.8, 0, 0);
+            draftingWireAssembly.add(collarWire);
+
+            const endViewWire = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.2, 36, 2), wireThickMat);
+            endViewWire.rotation.z = Math.PI / 2;
+            endViewWire.position.set(2.2, 0, 0);
+            draftingWireAssembly.add(endViewWire);
+
+            const sheetGrid = new THREE.GridHelper(10, 20, 0x00f0ff, 0x0a2a44);
+            sheetGrid.rotation.x = Math.PI / 2;
+            sheetGrid.position.set(0, 0, -1.2);
+            drafting2DGroup.add(sheetGrid);
+
+            drafting2DGroup.add(draftingWireAssembly);
+        }
+
+        function buildStage7_ExplodedAssembly() {
+            const shaft = new THREE.Group();
+            const mainAxleGeo = new THREE.CylinderGeometry(0.32, 0.32, 7.5, 48);
+            mainAxleGeo.rotateX(Math.PI / 2);
+            shaft.add(new THREE.Mesh(mainAxleGeo, metalMaster));
+            registerAssemblyPart(shaft, 0, 1.0);
+
+            const frontFlange = new THREE.Group();
+            frontFlange.position.z = 2.8;
+            const flangeGeo = new THREE.CylinderGeometry(2.1, 2.1, 0.3, 64);
+            flangeGeo.rotateX(Math.PI / 2);
+            frontFlange.add(new THREE.Mesh(flangeGeo, metalMaster));
+            registerAssemblyPart(frontFlange, 3.8, 1.0);
+
+            const bearingGroup = new THREE.Group();
+            bearingGroup.position.z = 1.9;
+            const oRace = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.35, 48, 1, true), darkSteel);
+            oRace.rotation.x = Math.PI / 2;
+            bearingGroup.add(oRace);
+            for (let i = 0; i < 12; i++) {
+                const a = (i / 12) * Math.PI * 2;
+                const ball = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), metalMaster);
+                ball.position.set(Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0);
+                bearingGroup.add(ball);
+            }
+            registerAssemblyPart(bearingGroup, 2.4, -1.2);
+
+            const gearGroup = new THREE.Group();
+            gearGroup.position.z = 0.9;
+            const gearGeo = new THREE.CylinderGeometry(2.3, 2.3, 0.7, 64);
+            gearGeo.rotateX(Math.PI / 2);
+            gearGroup.add(new THREE.Mesh(gearGeo, metalMaster));
+            registerAssemblyPart(gearGroup, 1.2, 1.4);
+
+            const rearGroup = new THREE.Group();
+            rearGroup.position.z = -2.5;
+            const bellGeo = new THREE.CylinderGeometry(2.2, 1.5, 0.8, 64);
+            bellGeo.rotateX(Math.PI / 2);
+            rearGroup.add(new THREE.Mesh(bellGeo, metalMaster));
+            registerAssemblyPart(rearGroup, -3.2, 1.0);
+        }
+
+        function registerAssemblyPart(group, axisOffset, rotSpeed) {
+            explodedAssemblyGroup.add(group);
+            assemblyParts.push({
+                group: group,
+                baseZ: group.position.z,
+                axisOffset: axisOffset,
+                rotSpeed: rotSpeed
+            });
+        }
+
+        function updateStageVisibility(stageIdx) {
+            const groups = [
+                conceptGroup,
+                feaGroup,
+                manufacturingGroup,
+                scanningGroup,
+                cmmGroup,
+                drafting2DGroup,
+                explodedAssemblyGroup
+            ];
+
+            groups.forEach((grp, idx) => {
+                if (idx === stageIdx) {
+                    grp.visible = true;
+                    gsap.to(grp.scale, { x: 1, y: 1, z: 1, duration: 0.6, ease: "power2.out" });
+                } else {
+                    grp.visible = false;
+                    grp.scale.set(0.8, 0.8, 0.8);
+                }
+            });
+
+            const bpOverlay = document.getElementById('blueprint2DOverlay');
+            if (stageIdx === 5) {
+                bpOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    bpOverlay.classList.remove('opacity-0');
+                    bpOverlay.classList.add('opacity-100');
+                }, 30);
+            } else {
+                bpOverlay.classList.remove('opacity-100');
+                bpOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    if (currentStageIndex !== 5) bpOverlay.classList.add('hidden');
+                }, 500);
+            }
+
+            const targetCam = SERVICES[stageIdx].camPos;
+            const targetLook = SERVICES[stageIdx].camTarget;
+
+            gsap.to(camera.position, {
+                x: targetCam.x,
+                y: targetCam.y,
+                z: targetCam.z,
+                duration: 1.2,
+                ease: "power2.inOut"
+            });
+
+            gsap.to(controls.target, {
+                x: targetLook.x,
+                y: targetLook.y,
+                z: targetLook.z,
+                duration: 1.2,
+                ease: "power2.inOut",
+                onUpdate: () => controls.update()
+            });
+
+            const titleEl = document.getElementById('serviceTitle');
+            if (titleEl) {
+                titleEl.classList.add('opacity-0');
+                setTimeout(() => {
+                    titleEl.textContent = SERVICES[stageIdx].title;
+                    titleEl.classList.remove('opacity-0');
+                }, 250);
+            }
+
+            updateDotsUI();
+        }
+
+        function switchStage(newIndex) {
+            currentStageIndex = (newIndex + SERVICES.length) % SERVICES.length;
+            cycleTime = 0;
+            updateStageVisibility(currentStageIndex);
+        }
+
+        function initUI() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            SERVICES.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.title = `Go to ${SERVICES[idx].title}`;
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${
+                    idx === 0 ? 'bg-cyan-400 w-6' : 'bg-slate-600 hover:bg-slate-400'
+                }`;
+                dot.addEventListener('click', () => switchStage(idx));
+                dotsContainer.appendChild(dot);
+            });
+
+            document.getElementById('prevBtn')?.addEventListener('click', () => switchStage(currentStageIndex - 1));
+            document.getElementById('nextBtn')?.addEventListener('click', () => switchStage(currentStageIndex + 1));
+
+            document.getElementById('togglePlayBtn')?.addEventListener('click', () => {
+                autoCycleEnabled = !autoCycleEnabled;
+                const icon = document.getElementById('playIcon');
+                const label = document.getElementById('playLabel');
+                if (autoCycleEnabled) {
+                    if (icon) icon.className = 'fa-solid fa-pause text-[11px]';
+                    if (label) label.textContent = 'Auto Cycle';
+                } else {
+                    if (icon) icon.className = 'fa-solid fa-play text-[11px]';
+                    if (label) label.textContent = 'Paused';
+                }
+            });
+        }
+
+        function updateDotsUI() {
+            const container = document.getElementById('dotsContainer');
+            if (!container) return;
+            const dots = container.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === currentStageIndex) {
+                    dots[i].className = 'w-6 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50 transition-all duration-300';
+                } else {
+                    dots[i].className = 'w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-300';
+                }
+            }
+        }
+
+        function applyAssemblyExplosion(factor) {
+            assemblyParts.forEach(p => {
+                p.group.position.z = p.baseZ + (p.axisOffset * factor);
+            });
+        }
+
+        function onHeroWindowResize() {
+            const container = document.getElementById('hero-canvas-container');
+            if (!container || !camera || !renderer) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const delta = clock.getDelta();
+            const elapsed = clock.getElapsedTime();
+
+            if (autoCycleEnabled) {
+                cycleTime += delta;
+                if (cycleTime >= cycleDuration) {
+                    switchStage(currentStageIndex + 1);
+                }
+            }
+
+            switch (currentStageIndex) {
+                case 0: // New Product Design & R&D
+                    if (conceptLatticeMesh) {
+                        conceptLatticeMesh.rotation.y += 0.01;
+                        conceptLatticeMesh.rotation.z = Math.sin(elapsed * 0.5) * 0.2;
+                    }
+                    conceptNodes.forEach((node, i) => {
+                        node.group.position.y = node.basePos.y + Math.sin(elapsed * 3.0 + i) * 0.1;
+                    });
+                    break;
+
+                case 1: // Strength & Load Testing (Analysis)
+                    const stressPulse = 1.0 + Math.sin(elapsed * 2.8) * 0.07;
+                    feaMeshes.forEach(m => {
+                        m.scale.set(stressPulse, stressPulse, 1.0);
+                        m.rotation.z += 0.005;
+                    });
+                    break;
+
+                case 2: // CNC Machining & Parts Making
+                    if (cncWorkpiece) cncWorkpiece.rotation.z += 0.08;
+                    if (cncToolHolder) cncToolHolder.position.z = Math.sin(elapsed * 1.5) * 2.2;
+
+                    if (cncSparksParticleSys) {
+                        const p = cncSparkPositions;
+                        for (let s = 0; s < 70; s++) {
+                            p[s * 3] += cncSparkVels[s].x * 0.04;
+                            p[s * 3 + 1] += cncSparkVels[s].y * 0.04;
+                            p[s * 3 + 2] += cncSparkVels[s].z * 0.04;
+                            cncSparkVels[s].y -= 0.02;
+
+                            if (p[s * 3] > 3.0 || p[s * 3 + 1] < -2.0) {
+                                p[s * 3] = cncToolHolder.position.x;
+                                p[s * 3 + 1] = cncToolHolder.position.y;
+                                p[s * 3 + 2] = cncToolHolder.position.z;
+                                cncSparkVels[s].y = (Math.random() - 0.2) * 1.8;
+                                cncSparkVels[s].x = 0.5 + Math.random() * 1.8;
+                                cncSparkVels[s].z = (Math.random() - 0.5) * 1.2;
+                            }
+                        }
+                        cncSparksParticleSys.geometry.attributes.position.needsUpdate = true;
+                    }
+                    break;
+
+                case 3: // 3D Scanning & Reverse Engineering
+                    if (scanLaserPlane) scanLaserPlane.position.z = Math.sin(elapsed * 2.0) * 3.0;
+                    if (scanPointCloud) scanPointCloud.rotation.z += 0.006;
+                    break;
+
+                case 4: // Quality & CMM Inspection
+                    const probeCycle = Math.sin(elapsed * 3.6);
+                    if (cmmProbeArm) cmmProbeArm.position.y = 2.4 + probeCycle * 0.45;
+                    if (cmmPulseRing) {
+                        const isTouching = probeCycle < -0.8;
+                        cmmPulseRing.scale.setScalar(isTouching ? 1.0 + Math.sin(elapsed * 16) * 0.3 : 0.01);
+                        cmmPulseRing.material.opacity = isTouching ? 0.9 : 0.0;
+                    }
+                    break;
+
+                case 5: // 2D Drafting & Machine Drawings
+                    if (draftingWireAssembly) {
+                        draftingWireAssembly.rotation.y = Math.sin(elapsed * 0.8) * 0.15;
+                    }
+                    break;
+
+                case 6: // 3D Assembly & Exploded Views
+                    const sinFactor = (Math.sin(elapsed * 1.2) + 1) / 2;
+                    applyAssemblyExplosion(sinFactor);
+                    assemblyParts.forEach(p => {
+                        p.group.rotation.z += 0.012 * p.rotSpeed;
+                    });
+                    break;
+            }
+
+            if (controls) controls.update();
+            if (renderer && scene && camera) renderer.render(scene, camera);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initHero3D();
+        });
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
