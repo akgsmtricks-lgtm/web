@@ -11,6 +11,11 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace']
+                    },
                     colors: {
                         navyPrimary: '#071630',
                         navySecondary: '#0d2249',
@@ -30,244 +35,249 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <!-- GSAP CDN for smooth transitions -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <!-- Google Fonts -->
+    <!-- Professional Engineering Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.015em;
+        }
+        .font-mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
         .cad-grid {
-            background-size: 40px 40px;
+            background-size: 44px 44px;
             background-image: 
-                linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+        }
+        .hero-radial-backdrop {
+            background: radial-gradient(circle at 60% 45%, #0c1c38 0%, #060d1c 55%, #03060d 100%);
         }
         #hero-canvas-container::after {
             content: "";
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(5, 8, 17, 0.85) 100%);
+            background: radial-gradient(circle at 55% 50%, transparent 48%, rgba(3, 6, 13, 0.88) 100%);
         }
     </style>
 </head>
 <body class="bg-[#fcfdfd] text-slate-800 antialiased selection:bg-amber-600 selection:text-white">
 
-    <!-- Automated Festival Card -->
-    <div id="festival-banner" class="hidden fixed bottom-6 right-6 z-50 max-w-sm w-[92%] rounded-2xl border border-amber-500/40 shadow-2xl overflow-hidden transition-all duration-300">
-        <div id="festival-bg" class="absolute inset-0 bg-gradient-to-br from-[#1a1208] via-[#0d1e38] to-[#040812] z-0"></div>
-        <canvas id="festival-anim-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-70"></canvas>
-        <div class="relative z-20 p-5 backdrop-blur-md bg-navyPrimary/80 text-white">
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <span id="festival-icon" class="text-3xl animate-bounce">🪔</span>
-                    <div>
-                        <span id="festival-tag" class="text-[10px] font-mono text-amber-400 uppercase tracking-widest block font-bold">Festive Greetings</span>
-                        <h4 id="festival-title" class="text-base font-bold text-white font-heading">Happy Diwali!</h4>
-                    </div>
-                </div>
-                <button onclick="dismissFestivalBanner()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition" aria-label="Dismiss Greeting">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <p id="festival-message" class="text-xs text-slate-200 mt-2.5 leading-relaxed">
-                Team ApexMech wishes you, your family, and your technical workforce prosperous success and celebratory warmth.
-            </p>
-            <div class="mt-3 pt-3 border-t border-white/10 flex justify-between items-center text-[10px] font-mono text-slate-400">
-                <span>ApexMech Design Lab</span>
-                <span id="festival-badge" class="text-amber-400 font-semibold uppercase tracking-wider">Season's Greetings</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Telemetry Status Bar -->
-    <div class="bg-navyPrimary border-b border-navySecondary text-slate-300 text-[11px] font-mono py-1.5 px-6 fixed top-0 left-0 right-0 z-50 flex justify-between items-center backdrop-blur-md">
-        <div class="flex items-center space-x-4">
-            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>ENGINEERING CAD LAB ACTIVE</span>
-            <span class="hidden sm:inline text-slate-400">| HUB: MADHAPUR, HYDERABAD</span>
-            <span class="hidden md:inline text-slate-400">| ASME Y14.5M STANDARD CONFORMANCE</span>
-        </div>
-        <div class="flex items-center space-x-6">
-            <span class="text-amber-400 font-semibold tracking-wide hidden sm:inline">OFFICE: +91 8019785587</span>
-        </div>
-    </div>
-
     <!-- Header Navigation Bar -->
-    <header class="fixed top-[32px] left-0 right-0 z-40 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary shadow-md">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary shadow-md">
         <div class="max-w-[1540px] mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-3">
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base shadow-md">A</div>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base shadow-md font-heading">A</div>
                 <div class="flex flex-col">
                     <span class="text-xl font-bold tracking-tight text-white font-heading">APEX<span class="text-amber-500">MECH</span></span>
                     <span class="text-[9px] uppercase tracking-widest text-slate-400 font-mono">Engineering Design Studio</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav Menu -->
-            <nav class="hidden xl:flex items-center space-x-1 2xl:space-x-3 text-[13px] font-medium text-slate-200">
-                <a href="index.html" class="px-2.5 py-2 text-amber-400 font-semibold">Home</a>
-                <a href="about.html" class="px-2.5 py-2 hover:text-amber-400 transition">About Us</a>
-                <a href="services.html" class="px-2.5 py-2 hover:text-amber-400 transition">Services</a>
-                <a href="why-choose-us.html" class="px-2.5 py-2 hover:text-amber-400 transition">Why Choose Us</a>
-                <a href="industries.html" class="px-2.5 py-2 hover:text-amber-400 transition">Industries</a>
-                <a href="projects.html" class="px-2.5 py-2 hover:text-amber-400 transition">Projects</a>
-                <a href="solutions.html" class="px-2.5 py-2 hover:text-amber-400 transition">Solutions</a>
-                <a href="training.html" class="px-2.5 py-2 text-amber-300 hover:text-amber-200 transition font-medium">CAD Academy</a>
-                <a href="careers.html" class="px-2.5 py-2 hover:text-amber-400 transition">Careers</a>
-                <a href="contact.html" class="px-2.5 py-2 hover:text-amber-400 transition">Contact</a>
+            <!-- Desktop Nav Menu (Clean, Consolidated Engineering Links) -->
+            <nav class="hidden lg:flex items-center space-x-2 xl:space-x-4 text-[13px] font-medium text-slate-200">
+                <a href="index.html" class="px-3 py-2 text-amber-400 font-semibold">Home</a>
+                <a href="about.html" class="px-3 py-2 hover:text-amber-400 transition">About Us</a>
+                <a href="services.html" class="px-3 py-2 hover:text-amber-400 transition">Services</a>
+                <a href="industries.html" class="px-3 py-2 hover:text-amber-400 transition">Industries</a>
+                <a href="projects.html" class="px-3 py-2 hover:text-amber-400 transition">Projects</a>
+                <a href="training.html" class="px-3 py-2 text-amber-300 hover:text-amber-200 transition">CAD Academy</a>
+                <a href="contact.html" class="px-3 py-2 hover:text-amber-400 transition">Contact</a>
             </nav>
 
             <div class="flex items-center gap-3">
-                <a href="#inquiry" class="hidden sm:inline-flex px-4 py-2.5 text-xs font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-500 transition shadow-md shadow-amber-600/30">Get Free Estimate</a>
-                <button id="menu-btn" class="xl:hidden text-slate-200 hover:text-white p-2 rounded-lg bg-navySecondary border border-slate-700" aria-label="Toggle navigation menu">
+                <button id="menu-btn" class="lg:hidden text-slate-200 hover:text-white p-2 rounded-lg bg-navySecondary border border-slate-700" aria-label="Toggle navigation menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden xl:hidden bg-navyPrimary border-b border-navySecondary px-6 py-5 space-y-2 max-h-[85vh] overflow-y-auto">
+        <!-- Mobile Drawer (Working JS Toggle Included) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navyPrimary border-b border-navySecondary px-6 py-5 space-y-2 max-h-[85vh] overflow-y-auto">
             <a href="index.html" class="block text-amber-400 font-medium py-1.5">Home</a>
             <a href="about.html" class="block text-slate-200 hover:text-white py-1.5">About Us</a>
             <a href="services.html" class="block text-slate-200 hover:text-white py-1.5">Services</a>
-            <a href="why-choose-us.html" class="block text-slate-200 hover:text-white py-1.5">Why Choose Us</a>
             <a href="industries.html" class="block text-slate-200 hover:text-white py-1.5">Industries</a>
             <a href="projects.html" class="block text-slate-200 hover:text-white py-1.5">Projects</a>
-            <a href="solutions.html" class="block text-slate-200 hover:text-white py-1.5">Solutions</a>
             <a href="training.html" class="block text-amber-300 font-medium py-1.5">CAD Academy</a>
-            <a href="careers.html" class="block text-slate-200 hover:text-white py-1.5">Careers</a>
             <a href="contact.html" class="block text-slate-200 hover:text-white py-1.5">Contact Us</a>
-            <div class="pt-3">
-                <a href="#inquiry" class="block text-center w-full py-2.5 rounded-lg bg-amber-600 text-white font-semibold text-xs">Request Free Project Quote</a>
-            </div>
         </div>
     </header>
 
-    <!-- 1. HERO SECTION: 3D ANIMATION & OUR SERVICES SEQUENCE -->
-    <section class="relative w-full h-[90vh] min-h-[620px] pt-24 bg-[#050811] text-white overflow-hidden select-none flex flex-col justify-between">
-        <!-- Subtle Ambient CAD Grid -->
+    <!-- 1. HERO SECTION: REALISTIC 3D INDUSTRIAL MACHINES & SERVICES SEQUENCE -->
+    <section class="relative w-full h-[92vh] min-h-[640px] pt-20 hero-radial-backdrop text-white overflow-hidden select-none flex flex-col justify-between">
         <div class="absolute inset-0 cad-grid pointer-events-none z-0"></div>
+        <div class="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-[420px] h-[420px] rounded-full bg-amber-500/10 blur-[110px] pointer-events-none z-0"></div>
 
         <!-- 3D Canvas -->
         <div id="hero-canvas-container" class="absolute inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
 
-        <!-- Top Controls Overlay -->
-        <div class="relative z-20 w-full px-6 sm:px-10 pt-4 flex items-center justify-end pointer-events-none">
-            <button id="togglePlayBtn" title="Play / Pause Rotation" class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-slate-900/60 border border-slate-700/60 hover:border-cyan-400 text-slate-300 hover:text-cyan-400 text-xs backdrop-blur-md transition-all flex items-center gap-2">
-                <i id="playIcon" class="fa-solid fa-pause text-[11px]"></i>
-                <span id="playLabel" class="text-[11px] font-semibold">Auto Cycle</span>
-            </button>
-        </div>
+        <!-- Top Spacer -->
+        <div class="relative z-20 w-full px-6 sm:px-10 pt-4 pointer-events-none"></div>
 
-        <!-- Clean 2D Drafting Outline (Stage 6) -->
-        <div id="blueprint2DOverlay" class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center hidden opacity-0 transition-opacity duration-700">
-            <svg class="w-[82%] max-w-4xl h-auto text-cyan-400/80 drop-shadow-[0_0_12px_rgba(0,240,255,0.35)]" viewBox="0 0 900 420" fill="none" stroke="currentColor">
-                <line x1="80" y1="210" x2="820" y2="210" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
-                <line x1="280" y1="50" x2="280" y2="370" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
-                <line x1="620" y1="50" x2="620" y2="370" stroke="#00e5ff" stroke-width="1" stroke-dasharray="14 6 3 6" opacity="0.4"/>
-                <rect x="140" y="160" width="80" height="100" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.03)"/>
-                <rect x="220" y="120" width="110" height="180" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.04)"/>
-                <rect x="330" y="90" width="60" height="240" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.05)"/>
-                <circle cx="620" cy="210" r="120" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.02)"/>
-                <circle cx="620" cy="210" r="95" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.6"/>
-                <circle cx="620" cy="210" r="50" stroke="#00f0ff" stroke-width="2"/>
-                <circle cx="620" cy="210" r="22" stroke="#00e5ff" stroke-width="1.5"/>
-                <circle cx="620" cy="115" r="7" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="702" cy="162" r="7" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="702" cy="258" r="7" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="620" cy="305" r="7" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="538" cy="258" r="7" stroke="#38bdf8" stroke-width="1.5"/>
-                <circle cx="538" cy="162" r="7" stroke="#38bdf8" stroke-width="1.5"/>
+        <!-- Precision 2D Orthographic Engineering Drawing Sheet (Stage 6: 2D Drafting) -->
+        <div id="blueprint2DOverlay" class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center hidden opacity-0 transition-opacity duration-700 pt-16">
+            <svg class="w-[88%] max-w-5xl h-auto drop-shadow-[0_0_18px_rgba(0,240,255,0.35)]" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="960" height="460" fill="#061428" fill-opacity="0.82" stroke="#38bdf8" stroke-width="2.5"/>
+                <rect x="30" y="30" width="940" height="440" stroke="#00f0ff" stroke-width="1" opacity="0.6"/>
+                
+                <!-- Title Block -->
+                <rect x="650" y="370" width="320" height="100" fill="#091d3a" stroke="#38bdf8" stroke-width="1.5"/>
+                <line x1="650" y1="395" x2="970" y2="395" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="650" y1="420" x2="970" y2="420" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="650" y1="445" x2="970" y2="445" stroke="#38bdf8" stroke-width="1"/>
+                <line x1="780" y1="370" x2="780" y2="470" stroke="#38bdf8" stroke-width="1"/>
+                <text x="660" y="387" fill="#f59e0b" font-family="monospace" font-size="11" font-weight="bold">TITLE: DRIVE SHAFT FLANGE</text>
+                <text x="660" y="412" fill="#94a3b8" font-family="monospace" font-size="10">MATERIAL: EN24 STEEL</text>
+                <text x="790" y="412" fill="#38bdf8" font-family="monospace" font-size="10">SCALE: 1:1</text>
+                <text x="660" y="437" fill="#94a3b8" font-family="monospace" font-size="10">TOL: IS 2102-MEDIUM</text>
+                <text x="790" y="437" fill="#38bdf8" font-family="monospace" font-size="10">UNITS: MM</text>
+                <text x="660" y="462" fill="#e2e8f0" font-family="monospace" font-size="10">APEXMECH CAD STUDIO</text>
+                <text x="790" y="462" fill="#f59e0b" font-family="monospace" font-size="10">SHEET 1 OF 1</text>
+
+                <!-- VIEW A: FRONT ORTHOGRAPHIC SECTIONAL VIEW -->
+                <text x="230" y="65" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SECTION VIEW A-A</text>
+                <line x1="70" y1="220" x2="450" y2="220" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="18 5 3 5"/>
+                
+                <rect x="110" y="185" width="90" height="70" fill="#0ea5e9" fill-opacity="0.1" stroke="#00f0ff" stroke-width="2.2"/>
+                <rect x="125" y="185" width="60" height="12" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <rect x="200" y="155" width="110" height="130" fill="#0ea5e9" fill-opacity="0.14" stroke="#00f0ff" stroke-width="2.2"/>
+                <rect x="310" y="105" width="45" height="230" fill="#0ea5e9" fill-opacity="0.18" stroke="#00f0ff" stroke-width="2.4"/>
+                <line x1="310" y1="125" x2="330" y2="105" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+                <line x1="310" y1="145" x2="350" y2="105" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+                <line x1="310" y1="165" x2="355" y2="120" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+                <line x1="310" y1="295" x2="355" y2="250" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+                <line x1="310" y1="315" x2="355" y2="270" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+                <line x1="315" y1="335" x2="355" y2="295" stroke="#38bdf8" stroke-width="1" opacity="0.7"/>
+
+                <line x1="110" y1="202" x2="355" y2="202" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="6 4"/>
+                <line x1="110" y1="238" x2="355" y2="238" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="6 4"/>
+
+                <line x1="110" y1="260" x2="110" y2="395" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="200" y1="290" x2="200" y2="365" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="355" y1="340" x2="355" y2="395" stroke="#94a3b8" stroke-width="1"/>
+                <line x1="110" y1="355" x2="200" y2="355" stroke="#f59e0b" stroke-width="1.3"/>
+                <text x="155" y="348" fill="#f59e0b" font-family="monospace" font-size="11" text-anchor="middle">90.00</text>
+                <line x1="110" y1="385" x2="355" y2="385" stroke="#f59e0b" stroke-width="1.3"/>
+                <text x="232" y="378" fill="#f59e0b" font-family="monospace" font-size="11" text-anchor="middle">245.00 ±0.05</text>
+
+                <rect x="380" y="95" width="110" height="24" fill="#061428" stroke="#00f0ff" stroke-width="1.3"/>
+                <line x1="406" y1="95" x2="406" y2="119" stroke="#00f0ff" stroke-width="1.3"/>
+                <line x1="455" y1="95" x2="455" y2="119" stroke="#00f0ff" stroke-width="1.3"/>
+                <text x="393" y="111" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">⊥</text>
+                <text x="430" y="111" fill="#ffffff" font-family="monospace" font-size="11" text-anchor="middle">0.02</text>
+                <text x="472" y="111" fill="#f59e0b" font-family="monospace" font-size="11" text-anchor="middle">A</text>
+                <line x1="355" y1="115" x2="380" y2="107" stroke="#00f0ff" stroke-width="1.2"/>
+
+                <!-- VIEW B: RIGHT SIDE FLANGE BOLT-CIRCLE VIEW -->
+                <text x="720" y="65" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">RIGHT VIEW (6x Ø12 HOLES)</text>
+                <line x1="575" y1="210" x2="865" y2="210" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="16 5 3 5"/>
+                <line x1="720" y1="78" x2="720" y2="345" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="16 5 3 5"/>
+
+                <circle cx="720" cy="210" r="115" fill="#0ea5e9" fill-opacity="0.06" stroke="#00f0ff" stroke-width="2.4"/>
+                <circle cx="720" cy="210" r="88" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="8 4"/>
+                <circle cx="720" cy="210" r="55" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="720" cy="210" r="24" stroke="#38bdf8" stroke-width="1.8"/>
+
+                <circle cx="720" cy="122" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="796" cy="166" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="796" cy="254" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="720" cy="298" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="644" cy="254" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+                <circle cx="644" cy="166" r="8.5" fill="#061428" stroke="#00f0ff" stroke-width="2"/>
+
+                <line x1="802" y1="128" x2="855" y2="88" stroke="#00f0ff" stroke-width="1.3"/>
+                <line x1="855" y1="88" x2="950" y2="88" stroke="#00f0ff" stroke-width="1.3"/>
+                <text x="860" y="82" fill="#00f0ff" font-family="monospace" font-size="11" font-weight="bold">Ø230.0 H7</text>
             </svg>
         </div>
 
         <!-- Dynamic "Our Services" Headline -->
         <main class="relative z-20 w-full px-6 sm:px-12 pointer-events-none flex flex-col items-start justify-center">
-            <div id="serviceBadge" class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3 backdrop-blur-md shadow-md">
-                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <div id="serviceBadge" class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-300 text-xs font-mono font-semibold tracking-wider uppercase mb-3.5 backdrop-blur-md shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                 <span>Our Services</span>
             </div>
 
-            <h1 id="serviceTitle" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] max-w-3xl transition-opacity duration-500">
-                New Product Design & R&D
+            <h1 id="serviceTitle" class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-3xl transition-opacity duration-500 font-heading">
+                Concept to Reality &amp; R&amp;D
             </h1>
+            <p id="serviceSubtitle" class="text-sm sm:text-base text-slate-300/90 mt-3 max-w-xl font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] transition-opacity duration-500">
+                Converting rough concept sketches and 3D CAD assemblies into shop-floor ready machined prototypes.
+            </p>
         </main>
 
-        <!-- Bottom Navigation: Simple Dots & Clean Next/Prev arrows -->
-        <div class="relative z-20 w-full px-6 sm:px-12 py-7 flex items-center justify-between pointer-events-none">
-            <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/50 backdrop-blur-md px-4 py-2 rounded-full border border-slate-800/60" id="dotsContainer">
-            </div>
-
-            <div class="pointer-events-auto flex items-center space-x-2 bg-slate-950/50 backdrop-blur-md p-1.5 rounded-full border border-slate-800/60">
-                <button id="prevBtn" title="Previous Service" class="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition-all">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <button id="nextBtn" title="Next Service" class="w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 flex items-center justify-center transition-all shadow-lg shadow-cyan-500/20 font-bold">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
+        <!-- Bottom Navigation: Clean Indicator Dots Only (Arrows & Explode Buttons Removed) -->
+        <div class="relative z-20 w-full px-6 sm:px-12 py-7 flex items-center justify-start pointer-events-none">
+            <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/65 backdrop-blur-md px-4 py-2.5 rounded-full border border-slate-700/70 shadow-lg" id="dotsContainer">
             </div>
         </div>
     </section>
 
-    <!-- 2. SCALABLE SOLUTIONS + 500+ METRICS -->
+    <!-- 2. ENGINEERING OVERVIEW & TECHNICAL BENCHMARKS -->
     <section id="overview" class="py-20 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-8 space-y-6">
+            <div class="lg:col-span-8 space-y-5">
                 <div>
-                    <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-widest block">Proven Delivery Standard</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 leading-tight mt-1">
-                        High-Precision Mechanical Drafting & <span class="text-amber-600">Product Development</span>
+                    <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Engineering Delivery Approach</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 leading-tight mt-1.5">
+                        Precision Mechanical Drafting &amp; <span class="text-amber-600">Product Development</span>
                     </h2>
-                    <p class="text-base text-slate-600 font-medium mt-2">Optimizing part geometry, tooling feasibility, and material choice before cutting metal.</p>
+                    <p class="text-base text-slate-700 font-medium mt-2">
+                        Validating part geometry, tooling feasibility, and raw material selection before machining begins.
+                    </p>
                 </div>
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    ApexMech operates as an integrated mechanical design house for production plants, equipment builders, fabricators, and automotive suppliers across India and international markets. Our engineers take full ownership of complex mechanical projects, moving from rough concepts, legacy 2D blueprints, or physical parts directly to validated SolidWorks and Inventor CAD assemblies.
+                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    ApexMech functions as an extended mechanical design studio for manufacturing units, Special Purpose Machine (SPM) builders, sheet-metal fabricators, and OEM suppliers across India and overseas markets. Our engineers handle complete mechanical assignments—taking initial hand sketches, legacy 2D drawings, or physical sample parts directly into verified SolidWorks and Autodesk Inventor 3D assemblies.
                 </p>
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    By strictly implementing Design for Manufacturing and Assembly (DFM/DFA) rules, our drafting team eliminates on-site assembly interferences, ensures correct sheet metal K-factors, and prepares unambiguous GD&T blueprints that machinists can immediately execute.
+                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    By applying practical Design for Manufacturing and Assembly (DFM/DFA) checks at the modelling stage, we prevent shop-floor fitment issues, apply accurate sheet-metal bend allowances, and release clear GD&amp;T production drawings ready for CNC machining and fabrication.
                 </p>
             </div>
 
-            <!-- Metrics Matrix with 500+ Delivered Jobs -->
+            <!-- Authentic Engineering Standards Matrix -->
             <div class="lg:col-span-4 bg-surfaceMuted border border-slate-200 rounded-2xl p-6 shadow-sm">
-                <div class="grid grid-cols-3 gap-4 text-center border-b border-slate-200 pb-6 mb-6">
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="500">500+</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">Jobs Delivered</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="35" data-percent="true">35%</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">Cycle Time Cut</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="99.2" data-percent="true">99.2%</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">First-Pass QA</div>
-                    </div>
+                <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">Technical Benchmarks</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 </div>
-                <div class="grid grid-cols-3 gap-4 text-center">
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="32">32+</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">CAD Engineers</div>
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">IS 2102 / ISO</div>
+                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Tolerance Standards</div>
                     </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="8">8+</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">Years Active</div>
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">DFM / DFA</div>
+                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Shop-Floor Checked</div>
                     </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navyPrimary font-heading" data-target="40">40+</div>
-                        <div class="text-[11px] font-semibold text-slate-500 mt-1 uppercase">Repeat Clients</div>
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">3D to 2D</div>
+                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Full BOM &amp; Detailing</div>
+                    </div>
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">100% NDA</div>
+                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">IP &amp; Data Security</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. CORE DESIGN CAPABILITIES -->
+    <!-- 3. CORE DESIGN CAPABILITIES (Without Dead/Redundant CTA Buttons) -->
     <section class="py-24 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <p class="text-xs font-mono font-bold text-slate-500 uppercase tracking-widest">Core Disciplines</p>
+                <p class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest">Core Disciplines</p>
                 <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-2">
                     Our Primary <span class="text-amber-600">Engineering Workflows</span>
                 </h2>
@@ -275,261 +285,215 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div>
-                        <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-slate-100">
-                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Mechanical engineering CAD blueprint" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Parametric CAD & Blueprint Detailing</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Creation of native feature-tree 3D models, shop-floor fabrication packages, exploded views, and complete bills of materials (BOM) strictly formatted to international drafting benchmarks.
-                        </p>
+                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
+                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
+                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parametric 3D CAD Model and 2D Orthographic Production Drawing">
+                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
+                            <rect x="24" y="34" width="130" height="112" rx="4" fill="#0b1f3f" stroke="#38bdf8" stroke-width="1.5"/>
+                            <line x1="36" y1="90" x2="142" y2="90" stroke="#f59e0b" stroke-width="1" stroke-dasharray="8 3 2 3"/>
+                            <rect x="46" y="68" width="38" height="44" fill="#0ea5e9" fill-opacity="0.15" stroke="#00f0ff" stroke-width="1.6"/>
+                            <rect x="84" y="54" width="44" height="72" fill="#0ea5e9" fill-opacity="0.22" stroke="#00f0ff" stroke-width="1.6"/>
+                            <line x1="46" y1="126" x2="128" y2="126" stroke="#f59e0b" stroke-width="1.2"/>
+                            <text x="87" y="138" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">Ø82.0 ±0.02</text>
+                            <path d="M166 90H194M188 84L194 90L188 96" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polygon points="220,126 275,148 334,122 279,100" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
+                            <polygon points="220,112 275,134 334,108 279,86" fill="#0f294e" stroke="#00f0ff" stroke-width="1.8"/>
+                            <polygon points="220,112 220,126 275,148 275,134" fill="#0a1c38" stroke="#38bdf8" stroke-width="1.5"/>
+                            <polygon points="275,134 275,148 334,122 334,108" fill="#132f57" stroke="#38bdf8" stroke-width="1.5"/>
+                            <ellipse cx="277" cy="70" rx="22" ry="12" fill="#0d2249" stroke="#f59e0b" stroke-width="2"/>
+                            <path d="M255 70V104C255 111 299 111 299 104V70" fill="#153563" fill-opacity="0.85" stroke="#00f0ff" stroke-width="1.8"/>
+                            <ellipse cx="277" cy="70" rx="10" ry="5.5" fill="#071630" stroke="#f59e0b" stroke-width="1.5"/>
+                        </svg>
+                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-amber-400 text-[10px] font-mono px-2.5 py-1 rounded border border-amber-500/40">2D/3D CAD &amp; GD&amp;T</span>
                     </div>
-                    <a href="services.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-lg hover:bg-amber-600 hover:text-white transition w-fit">
-                        <span>Explore Blueprint Services</span><span>&rarr;</span>
-                    </a>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Parametric CAD &amp; Production Detailing</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Clean feature-tree 3D models, shop-floor fabrication drawings, exploded assembly views, and complete Bills of Materials (BOM) formatted to IS 2102 and ISO drafting standards.
+                    </p>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div>
-                        <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-slate-100">
-                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="High precision mechanical prototype" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Reverse Engineering & Prototyping</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Converting optical laser scan point-clouds and damaged components back into functional, parametric solids with metrology tolerance reports and rapid 3D print assets.
-                        </p>
+                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
+                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
+                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press Tool Die Design, 3D Laser Scanning and Rapid Prototyping">
+                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
+                            <rect x="26" y="34" width="110" height="16" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
+                            <rect x="64" y="50" width="34" height="32" fill="#d97706" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.6"/>
+                            <line x1="38" y1="50" x2="38" y2="128" stroke="#e2e8f0" stroke-width="3"/>
+                            <line x1="124" y1="50" x2="124" y2="128" stroke="#e2e8f0" stroke-width="3"/>
+                            <path d="M56 84V104H106V84" stroke="#f59e0b" stroke-width="2.5"/>
+                            <rect x="26" y="128" width="110" height="18" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
+                            <rect x="210" y="28" width="90" height="16" rx="3" fill="#0f294e" stroke="#38bdf8" stroke-width="1.6"/>
+                            <polygon points="255,44 205,126 305,126" fill="url(#scanGrad)" opacity="0.35"/>
+                            <defs>
+                                <linearGradient id="scanGrad" x1="255" y1="44" x2="255" y2="126" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#00f0ff"/>
+                                    <stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="255" cy="112" r="26" fill="#0d2249" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
+                            <circle cx="255" cy="112" r="10" fill="#071630" stroke="#00f0ff" stroke-width="1.8"/>
+                            <line x1="196" y1="138" x2="314" y2="138" stroke="#38bdf8" stroke-width="2"/>
+                        </svg>
+                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-cyan-400 text-[10px] font-mono px-2.5 py-1 rounded border border-cyan-500/40">TOOLING, SCAN &amp; 3D PRINT</span>
                     </div>
-                    <a href="services.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-lg hover:bg-amber-600 hover:text-white transition w-fit">
-                        <span>Explore Scan-to-CAD</span><span>&rarr;</span>
-                    </a>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Tool Design, 3D Scanning &amp; Printing</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Custom jigs, welding fixtures, press tools, laser scan-to-CAD conversion of worn spares, and 3D printed functional prototypes verified against dimensional tolerances.
+                    </p>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div>
-                        <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-slate-100">
-                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Mechanical engineering design collaboration" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-                        </div>
-                        <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Dedicated CAD Team Engagement</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                            Directly scale your in-house engineering team with our experienced Hyderabad CAD draftsmen to eliminate drawing bottlenecks during large machinery rollouts.
-                        </p>
+                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
+                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
+                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC Milling Spindle and Dedicated Mechanical CAD Engineering Support">
+                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
+                            <rect x="148" y="20" width="64" height="34" rx="4" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.8"/>
+                            <polygon points="164,54 196,54 190,74 170,74" fill="#64748b" stroke="#e2e8f0" stroke-width="1.4"/>
+                            <rect x="174" y="74" width="12" height="34" fill="#f59e0b" stroke="#fef08a" stroke-width="1.2"/>
+                            <line x1="174" y1="82" x2="186" y2="88" stroke="#071630" stroke-width="1.5"/>
+                            <line x1="174" y1="92" x2="186" y2="98" stroke="#071630" stroke-width="1.5"/>
+                            <circle cx="164" cy="106" r="2" fill="#f59e0b"/>
+                            <circle cx="196" cy="104" r="2" fill="#38bdf8"/>
+                            <circle cx="158" cy="98" r="1.5" fill="#fef08a"/>
+                            <rect x="115" y="108" width="130" height="22" rx="2" fill="#0f294e" stroke="#00f0ff" stroke-width="1.8"/>
+                            <rect x="140" y="108" width="80" height="7" fill="#38bdf8" fill-opacity="0.35"/>
+                            <rect x="92" y="130" width="176" height="16" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
+                            <text x="180" y="162" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">G01 X120.0 Y45.0 F850 // DFM OK</text>
+                        </svg>
+                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-emerald-400 text-[10px] font-mono px-2.5 py-1 rounded border border-emerald-500/40">CNC &amp; DEDICATED CAD</span>
                     </div>
-                    <a href="why-choose-us.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-lg hover:bg-amber-600 hover:text-white transition w-fit">
-                        <span>Review Team Model</span><span>&rarr;</span>
-                    </a>
+                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">CNC Support &amp; Dedicated CAD Desk</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Extend your in-house engineering bandwidth with our experienced CAD designers to clear drawing backlogs smoothly during new machine development and plant expansions.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. KEY SECTORS WE SUPPORT (Vector Animated Visuals) -->
+    <!-- 4. KEY SECTORS WE SUPPORT (Upgraded with Detailed Engineering Applications & Copyright-Free Logos) -->
     <section id="sectors" class="py-24 bg-white border-t border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-mono font-bold text-amber-600 uppercase tracking-widest block">Domain Versatility</span>
+                <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Domain Versatility</span>
                 <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-1">Key Sectors <span class="text-amber-600">We Support</span></h2>
-                <p class="text-sm text-slate-500 mt-2">Specialized drafting, parametric 3D CAD modeling, and structural design tailored to critical industry benchmarks.</p>
+                <p class="text-sm text-slate-500 mt-2">Specialised mechanical CAD modelling, SPM design, and production detailing tailored to core industrial requirements.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                <!-- 1. MANUFACTURING -->
-                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex flex-col justify-between">
-                    <div class="h-52 w-full overflow-hidden bg-[#071224] relative flex items-center justify-center border-b border-slate-800">
-                        <svg class="w-full h-full max-h-48 p-2" viewBox="0 0 200 160" fill="none">
-                            <g class="anim-gear">
-                                <circle cx="85" cy="85" r="44" stroke="#d97706" stroke-width="2.5" fill="#0d1f3d"/>
-                                <circle cx="85" cy="85" r="30" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 2"/>
-                                <circle cx="85" cy="85" r="14" fill="#071224" stroke="#d97706" stroke-width="2"/>
-                                <line x1="85" y1="36" x2="85" y2="44" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                                <line x1="85" y1="126" x2="85" y2="134" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                                <line x1="36" y1="85" x2="44" y2="85" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                                <line x1="126" y1="85" x2="134" y2="85" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                            </g>
-                            <g class="anim-gear-rev">
-                                <circle cx="145" cy="55" r="22" stroke="#38bdf8" stroke-width="2" fill="#132b54"/>
-                                <line x1="145" y1="29" x2="145" y2="34" stroke="#38bdf8" stroke-width="3"/>
-                                <line x1="145" y1="76" x2="145" y2="81" stroke="#38bdf8" stroke-width="3"/>
-                            </g>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. MANUFACTURING & SPM -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manufacturing Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M50 20V26M50 74V80M20 50H26M74 50H80M28.8 28.8L33 33M67 67L71.2 71.2M71.2 28.8L67 33M33 67L28.8 71.2" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="50" cy="50" r="22" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="9" fill="#071224" stroke="#f59e0b" stroke-width="3"/>
                         </svg>
                     </div>
-                    <div class="p-4 bg-white text-center">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Manufacturing</h4>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Manufacturing &amp; SPM</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Special Purpose Machines, conveyor lines, heavy weldment frames, and shop-floor fabrication drawings.</p>
                     </div>
                 </div>
 
-                <!-- 2. AEROSPACE -->
-                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex flex-col justify-between">
-                    <div class="h-52 w-full overflow-hidden bg-[#071224] relative flex items-center justify-center border-b border-slate-800">
-                        <svg class="w-full h-full max-h-48 p-2" viewBox="0 0 200 160" fill="none">
-                            <path class="anim-flow" d="M 10 38 Q 60 30 110 38 T 190 38" stroke="#0284c7" stroke-width="1.2" fill="none"/>
-                            <path class="anim-flow" d="M 10 52 Q 60 44 110 52 T 190 52" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-                            <g class="anim-aero">
-                                <path d="M 22 85 C 45 81 90 79 125 79 C 155 79 178 82 188 85 C 178 88 155 91 125 91 C 90 91 45 89 22 85 Z" fill="#132b54" stroke="#38bdf8" stroke-width="2"/>
-                                <polygon points="90,81 142,28 158,30 114,81" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2"/>
-                                <rect x="105" y="93" width="36" height="18" rx="5" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.8"/>
-                            </g>
+                <!-- 2. AEROSPACE & DEFENCE -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aerospace Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M22 65C32 36 68 36 78 65" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <polygon points="50,18 68,68 50,58 32,68" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+                            <line x1="50" y1="22" x2="50" y2="58" stroke="#38bdf8" stroke-width="2"/>
                         </svg>
                     </div>
-                    <div class="p-4 bg-white text-center">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Aerospace</h4>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Aerospace &amp; Defence</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">High-tolerance precision machined components, ground support fixtures, and ISO/ASME GD&amp;T detailing.</p>
                     </div>
                 </div>
 
-                <!-- 3. AUTOMOBILE -->
-                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex flex-col justify-between">
-                    <div class="h-52 w-full overflow-hidden bg-[#071224] relative flex items-center justify-center border-b border-slate-800">
-                        <svg class="w-full h-full max-h-48 p-2" viewBox="0 0 200 160" fill="none">
-                            <path d="M 25 108 L 45 108 L 52 94 L 80 94 L 92 108 L 138 108 L 146 94 L 174 94 L 180 108 L 185 108 L 185 88 L 165 80 L 125 72 L 75 72 L 45 80 L 25 85 Z" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2"/>
-                            <rect x="15" y="126" width="170" height="6" rx="2" fill="#1e3a6a"/>
-                            <g class="anim-robot">
-                                <rect x="140" y="28" width="18" height="10" rx="2" fill="#f59e0b"/>
-                                <line x1="148" y1="38" x2="128" y2="56" stroke="#f59e0b" stroke-width="3"/>
-                                <line x1="128" y1="56" x2="108" y2="72" stroke="#f59e0b" stroke-width="3"/>
-                                <line x1="108" y1="72" x2="98" y2="78" stroke="#ff0055" stroke-width="2.5"/>
-                            </g>
-                            <circle cx="98" cy="78" r="3.5" fill="#fef08a" class="anim-beam"/>
+                <!-- 3. AUTOMOBILE & EV -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automobile Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M20 56H80L73 41C71 37 67 35 62 35H38C33 35 29 37 27 41L20 56Z" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                            <circle cx="33" cy="60" r="8" fill="#071224" stroke="#f59e0b" stroke-width="3"/>
+                            <circle cx="67" cy="60" r="8" fill="#071224" stroke="#f59e0b" stroke-width="3"/>
+                            <line x1="41" y1="60" x2="59" y2="60" stroke="#38bdf8" stroke-width="2.5"/>
                         </svg>
                     </div>
-                    <div class="p-4 bg-white text-center">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Automobile</h4>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Automobile &amp; EV</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">BIW welding jigs, inspection gauges, press tools, sheet-metal brackets, and powertrain sub-assemblies.</p>
                     </div>
                 </div>
 
                 <!-- 4. OIL AND GAS -->
-                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex flex-col justify-between">
-                    <div class="h-52 w-full overflow-hidden bg-[#071224] relative flex items-center justify-center border-b border-slate-800">
-                        <svg class="w-full h-full max-h-48 p-2" viewBox="0 0 200 160" fill="none">
-                            <rect x="20" y="85" width="160" height="20" rx="3" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2"/>
-                            <line x1="22" y1="95" x2="178" y2="95" stroke="#38bdf8" stroke-width="2" class="anim-flow"/>
-                            <rect x="35" y="80" width="8" height="30" rx="1.5" fill="#f59e0b"/>
-                            <rect x="155" y="80" width="8" height="30" rx="1.5" fill="#f59e0b"/>
-                            <rect x="85" y="35" width="18" height="50" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2"/>
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oil and Gas Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M50 22C50 22 34 41 34 52C34 60.8 41.2 68 50 68C58.8 68 66 60.8 66 52C66 41 50 22 50 22Z" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M24 75H76" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+                            <rect x="30" y="70" width="6" height="10" rx="1" fill="#38bdf8"/>
+                            <rect x="64" y="70" width="6" height="10" rx="1" fill="#38bdf8"/>
                         </svg>
                     </div>
-                    <div class="p-4 bg-white text-center">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Oil and Gas</h4>
-                    </div>
-                </div>
-
-                <!-- 5. PHARMA -->
-                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex flex-col justify-between">
-                    <div class="h-52 w-full overflow-hidden bg-[#071224] relative flex items-center justify-center border-b border-slate-800">
-                        <svg class="w-full h-full max-h-48 p-2" viewBox="0 0 200 160" fill="none">
-                            <rect x="15" y="95" width="170" height="10" rx="3" fill="#132b54" stroke="#38bdf8" stroke-width="1.8"/>
-                            <g class="anim-conveyor">
-                                <rect x="30" y="70" width="10" height="24" rx="2" fill="#38bdf8" fill-opacity="0.6" stroke="#38bdf8" stroke-width="1.2"/>
-                                <rect x="52" y="70" width="10" height="24" rx="2" fill="#38bdf8" fill-opacity="0.6" stroke="#38bdf8" stroke-width="1.2"/>
-                                <rect x="74" y="70" width="10" height="24" rx="2" fill="#38bdf8" fill-opacity="0.6" stroke="#38bdf8" stroke-width="1.2"/>
-                            </g>
-                            <rect x="94" y="32" width="38" height="26" rx="4" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2"/>
-                            <line x1="113" y1="78" x2="113" y2="95" stroke="#ff0055" stroke-width="2" class="anim-beam"/>
-                        </svg>
-                    </div>
-                    <div class="p-4 bg-white text-center">
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Pharma</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. PROJECT INQUIRY SECTION -->
-    <section id="inquiry" class="py-24 bg-gradient-to-b from-[#061226] via-navyPrimary to-[#040b17] text-white relative">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-5 space-y-8">
                     <div>
-                        <span class="text-amber-400 text-xs font-mono font-bold uppercase tracking-widest block mb-2">Engineering Project Desk</span>
-                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-heading text-white tracking-tight leading-tight">
-                            Request a <span class="text-amber-500">Design Quote</span>
-                        </h2>
-                        <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-                            Submit your part dimensions, hand sketches, or native CAD files. Our senior mechanical design team evaluates tolerances, manufacturing constraints, and delivers a transparent proposal within 24 hours.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4 text-xs">
-                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navySecondary/60 border border-slate-700/60">
-                            <span class="text-amber-400 text-lg">🛡️</span>
-                            <div>
-                                <h4 class="font-bold text-white uppercase tracking-wider font-mono">100% NDA Protected</h4>
-                                <p class="text-slate-400 mt-0.5">Strict non-disclosure agreements safeguard all proprietary 3D CAD files and technical IP.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-navySecondary/60 border border-slate-700/60">
-                            <span class="text-amber-400 text-lg">📐</span>
-                            <div>
-                                <h4 class="font-bold text-white uppercase tracking-wider font-mono">First-Time-Right DFM</h4>
-                                <p class="text-slate-400 mt-0.5">Every assembly drawing is verified for GD&T, tool access, and standard stock sizes before dispatch.</p>
-                            </div>
-                        </div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Oil &amp; Gas</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Process piping skids, pressure vessel nozzles, industrial valves, flanges, and structural steel supports.</p>
                     </div>
                 </div>
 
-                <div class="lg:col-span-7">
-                    <form id="project-form" class="bg-navySecondary/95 backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-slate-700/80 shadow-2xl space-y-6">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="form-name" class="block text-xs font-semibold text-slate-300 uppercase font-mono mb-2">Your Full Name</label>
-                                <input type="text" id="form-name" placeholder="Rajesh Kumar" required class="w-full bg-[#051126] border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500 transition">
-                            </div>
-                            <div>
-                                <label for="form-email" class="block text-xs font-semibold text-slate-300 uppercase font-mono mb-2">Corporate Email</label>
-                                <input type="email" id="form-email" placeholder="rajesh@company.in" required class="w-full bg-[#051126] border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500 transition">
-                            </div>
-                        </div>
+                <!-- 5. PHARMA & PACKAGING -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pharma Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M50 36V64M36 50H64" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Pharma &amp; Packaging</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Automated bottle filling, capping, labelling lines, SS316 hygienic enclosures, and cleanroom machinery.</p>
+                    </div>
+                </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="form-service" class="block text-xs font-semibold text-slate-300 uppercase font-mono mb-2">Required Capability</label>
-                                <select id="form-service" class="w-full bg-[#051126] border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500 transition">
-                                    <option>Parametric 3D Solid Modeling (SolidWorks / Inventor)</option>
-                                    <option>Production 2D Drafting & Detailing (AutoCAD)</option>
-                                    <option>Legacy PDF / Blueprint Conversion to 3D CAD</option>
-                                    <option>Reverse Engineering from 3D Laser Scans</option>
-                                    <option>Finite Element Stress & Thermal Simulation (FEA)</option>
-                                    <option>Sheet Metal Enclosure & Skid Fabrication Detailing</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="form-urgency" class="block text-xs font-semibold text-slate-300 uppercase font-mono mb-2">Project Urgency</label>
-                                <select id="form-urgency" class="w-full bg-[#051126] border border-slate-700 rounded-xl px-4 py-3 text-white text-sm font-mono focus:outline-none focus:border-amber-500 transition">
-                                    <option>Standard Schedule (1 to 2 Weeks)</option>
-                                    <option>Express Prototype (&lt; 72 Hours)</option>
-                                    <option>Long-Term Dedicated Engineer Desk</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="form-message" class="block text-xs font-semibold text-slate-300 uppercase font-mono mb-2">Project Parameters & File Formats Needed</label>
-                            <textarea id="form-message" rows="4" placeholder="Mention part sizes, raw material, native formats (SLDPRT, STEP, DWG), and GD&T requirements..." required class="w-full bg-[#051126] border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-500 transition"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-white font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-amber-600/30 flex items-center justify-center gap-2">
-                            <span>Submit Specifications to Engineering Desk</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </button>
-                    </form>
+                <!-- 6. DAIRY & FOOD PROCESSING -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dairy Sector Logo">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M35 32H65L68 42V72C68 74.2 66.2 76 64 76H36C33.8 76 32 74.2 32 72V42L35 32Z" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                            <line x1="32" y1="42" x2="68" y2="42" stroke="#38bdf8" stroke-width="2.5"/>
+                            <path d="M50 48C50 48 42 57 42 62.5C42 66.9 45.6 70.5 50 70.5C54.4 70.5 58 66.9 58 62.5C58 57 50 48 50 48Z" fill="#f59e0b"/>
+                            <rect x="42" y="25" width="16" height="7" rx="2" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Dairy &amp; Food Lines</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Rotary cup/tub filling machines, cone denesters, CIP tanks, and food-grade stainless steel conveyors.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. FOOTER -->
+    <!-- 5. FOOTER (Cleaned up: Dead links & unreferenced IDs removed) -->
     <footer id="contact" class="bg-[#030914] text-slate-400 text-xs pt-20 pb-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-slate-800/80">
                 <div class="space-y-4">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-white font-bold text-sm">A</div>
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-white font-bold text-sm font-heading">A</div>
                         <span class="text-xl font-bold font-heading text-white">APEX<span class="text-amber-500">MECH</span></span>
                     </div>
                     <p class="text-slate-400 leading-relaxed text-[12px]">
-                        ApexMech Engineering Solutions delivers precision 3D CAD modeling, production shop-floor drafting, reverse engineering, and structural FEA to manufacturing units worldwide.
+                        ApexMech Engineering Solutions provides precision 3D CAD modelling, shop-floor production drafting, tool design, reverse engineering, and structural FEA support for manufacturing industries.
                     </p>
                 </div>
                 <div>
@@ -538,27 +502,26 @@
                         <li><a href="services.html" class="hover:text-amber-400 transition">Services Directory</a></li>
                         <li><a href="industries.html" class="hover:text-amber-400 transition">Industries Supported</a></li>
                         <li><a href="projects.html" class="hover:text-amber-400 transition">Project Portfolio</a></li>
-                        <li><a href="solutions.html" class="hover:text-amber-400 transition">Custom Engineering Solutions</a></li>
-                        <li><a href="training.html" class="hover:text-amber-400 transition">CAD Academy Programs</a></li>
-                        <li><a href="careers.html" class="hover:text-amber-400 transition">Careers at ApexMech</a></li>
+                        <li><a href="training.html" class="hover:text-amber-400 transition">CAD Academy Programmes</a></li>
+                        <li><a href="contact.html" class="hover:text-amber-400 transition">Contact Studio</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-white font-bold font-heading text-sm mb-4 uppercase tracking-wider">Design Studio Hub</h4>
                     <p class="leading-relaxed font-mono text-[12px] text-slate-400">
-                        Plot No. 6, 1-19, 2nd Floor,<br>
-                        Inorbit Mall Road, RBI Colony Phase 2,<br>
-                        Kavuri Hills, Madhapur, Hyderabad,<br>
-                        Telangana – 500081, India.
+                        ABCD Example Street,<br>
+                        Example Building, 2nd Floor,<br>
+                        Example Area, City – 000000,<br>
+                        Country.
                     </p>
-                    <p class="mt-3 font-mono text-[11px] text-amber-400">Mon – Fri: 8:00 AM – 8:00 PM IST</p>
+                    <p class="mt-3 font-mono text-[11px] text-amber-400">Mon – Fri: 9:00 AM – 6:30 PM IST</p>
                 </div>
                 <div>
                     <h4 class="text-white font-bold font-heading text-sm mb-4 uppercase tracking-wider">Direct Connect</h4>
                     <div class="space-y-3 font-mono text-[12px]">
                         <div>
                             <span class="text-slate-500 block text-[10px] uppercase">Phone:</span>
-                            <a href="tel:+918019785587" class="text-white hover:text-amber-400 transition font-semibold">+91 8019785587</a>
+                            <a href="tel:+910123456789" class="text-white hover:text-amber-400 transition font-semibold">+91 0123456789</a>
                         </div>
                         <div>
                             <span class="text-slate-500 block text-[10px] uppercase">Email:</span>
@@ -570,106 +533,113 @@
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-4">
                 <p>&copy; 2026 ApexMech Engineering Solutions. All rights reserved.</p>
                 <div class="flex items-center space-x-6">
-                    <a href="why-choose-us.html" class="hover:text-slate-400 transition">Quality Policy</a>
+                    <a href="about.html" class="hover:text-slate-400 transition">About Studio</a>
                     <a href="services.html" class="hover:text-slate-400 transition">Service Matrix</a>
-                    <a href="careers.html" class="hover:text-slate-400 transition">Careers</a>
-                    <a href="#inquiry" class="hover:text-slate-400 transition">Request Quote</a>
+                    <a href="contact.html" class="hover:text-slate-400 transition">Contact</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Three.js 3D Interactive Animation Script -->
+    <!-- Three.js Realistic Industrial Machine & Engineering Animations + Mobile Menu Handler -->
     <script>
         const SERVICES = [
             {
-                title: "New Product Design & R&D",
-                camPos: { x: 6.8, y: 4.2, z: 7.2 },
-                camTarget: { x: 0, y: 0, z: 0 }
+                title: "Concept to Reality & R&D",
+                subtitle: "Converting rough concept sketches and 3D CAD assemblies into shop-floor ready machined prototypes.",
+                camPos: { x: 7.6, y: 4.2, z: 8.2 },
+                camTarget: { x: 0, y: 0.1, z: 0 }
             },
             {
-                title: "Strength & Load Testing (Analysis)",
-                camPos: { x: 6.5, y: 3.8, z: 7.5 },
-                camTarget: { x: 0, y: 0, z: 0 }
+                title: "Tool Design & Press Die Engineering",
+                subtitle: "Industrial stamping press forming flat sheet-metal strips into U-channel brackets with guide pillars & stripper plates.",
+                camPos: { x: 7.4, y: 4.2, z: 8.0 },
+                camTarget: { x: 0, y: 0.1, z: 0 }
             },
             {
-                title: "CNC Machining & Parts Making",
-                camPos: { x: 7.0, y: 4.8, z: 6.0 },
-                camTarget: { x: 0, y: 0.2, z: 0 }
+                title: "3D Printing & Rapid Prototyping",
+                subtitle: "Enclosed CoreXY industrial 3D printer building precision toothed gear prototypes layer-by-layer.",
+                camPos: { x: 6.8, y: 4.4, z: 7.6 },
+                camTarget: { x: 0, y: 0.1, z: 0 }
             },
             {
                 title: "3D Scanning & Reverse Engineering",
-                camPos: { x: 6.2, y: 4.2, z: 6.8 },
-                camTarget: { x: 0, y: 0.4, z: 0 }
+                subtitle: "Blue-light optical laser scanning capturing physical component geometry into a live digital CAD mesh.",
+                camPos: { x: 7.6, y: 4.2, z: 7.8 },
+                camTarget: { x: 0, y: 0.1, z: 0 }
             },
             {
-                title: "Quality & CMM Inspection",
-                camPos: { x: 5.2, y: 3.5, z: 6.5 },
-                camTarget: { x: 0, y: 0.6, z: 0 }
+                title: "CNC Machining & Precision Parts",
+                subtitle: "3-axis vertical CNC milling centre cutting a precision pocketed billet with high-speed carbide endmill & coolant.",
+                camPos: { x: 7.2, y: 4.8, z: 7.2 },
+                camTarget: { x: 0, y: 0.0, z: 0 }
             },
             {
                 title: "2D Drafting & Machine Drawings",
-                camPos: { x: 0.0, y: 0.0, z: 8.8 },
+                subtitle: "Shop-floor fabrication drawings, sectional views, and IS 2102 / ASME GD&T detailing.",
+                camPos: { x: 0.0, y: 0.0, z: 9.2 },
                 camTarget: { x: 0, y: 0, z: 0 }
             },
             {
                 title: "3D Assembly & Exploded Views",
-                camPos: { x: 7.8, y: 4.0, z: 8.8 },
-                camTarget: { x: 0, y: 0, z: 0 }
+                subtitle: "Complete heavy-duty Industrial Spur Gearbox assembly exploding into housing, shafts, gears, bearings & bolts.",
+                camPos: { x: 8.6, y: 4.6, z: 9.4 },
+                camTarget: { x: 0, y: 0.1, z: 0 }
             }
         ];
 
         let scene, camera, renderer, controls;
         let clock = new THREE.Clock();
         let currentStageIndex = 0;
-        let autoCycleEnabled = true;
         let cycleDuration = 6.5;
         let cycleTime = 0;
 
+        // 7 Realistic Stage Groups
         const conceptGroup = new THREE.Group();
-        const feaGroup = new THREE.Group();
-        const manufacturingGroup = new THREE.Group();
+        const toolDesignGroup = new THREE.Group();
+        const printing3DGroup = new THREE.Group();
         const scanningGroup = new THREE.Group();
-        const cmmGroup = new THREE.Group();
+        const manufacturingGroup = new THREE.Group();
         const drafting2DGroup = new THREE.Group();
         const explodedAssemblyGroup = new THREE.Group();
 
-        let conceptLatticeMesh, conceptNodes = [];
-        let feaMeshes = [];
-        let cncToolHolder, cncWorkpiece, cncSparksParticleSys, cncSparkPositions, cncSparkVels;
-        let scanLaserPlane, scanPointCloud;
-        let cmmProbeArm, cmmRubySphere, cmmPulseRing;
+        // Stage Objects
+        let conceptWirePart, conceptMorphScanPlane, conceptSolidPart, conceptRealityBracket;
+        let dieUpperRam, dieStripperPlate, dieSprings = [], dieFlatBlank, dieBentBracket, diePressFlash;
+        let printerGantryY, printerPrintHead, printerSpool, printerGearSlices = [], printerLaserGlow;
+        let scannerArmGroup, scanLaserCone, scanLaserLine, scanPhysicalPart, scanDigitalMesh;
+        let cncSpindleHead, cncEndmillTool, cncViseTable, cncSparksParticleSys, cncSparkPositions, cncSparkVels;
         let draftingWireAssembly;
-        let assemblyParts = [];
+        let assemblyExplodeItems = [];
 
-        let metalMaster, darkSteel, brassMat, cyanGlowMat;
+        // Realistic Metallic PBR Materials
+        let brushedSteel, hardenedToolSteel, anodizedAluminum, brassAlloy, copperMat, cyanLaserMat, amberAccentMat, polymerAmberMat;
 
         function initHero3D() {
             const container = document.getElementById('hero-canvas-container');
             if (!container) return;
 
             scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x050811);
-            scene.fog = new THREE.FogExp2(0x050811, 0.028);
+            scene.fog = new THREE.FogExp2(0x050b18, 0.02);
 
-            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
             camera.position.set(SERVICES[0].camPos.x, SERVICES[0].camPos.y, SERVICES[0].camPos.z);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(container.clientWidth, container.clientHeight);
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.35;
+            renderer.toneMappingExposure = 1.45;
             container.appendChild(renderer.domElement);
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.05;
-            controls.maxDistance = 22;
-            controls.minDistance = 3.5;
-            controls.target.set(0, 0, 0);
+            controls.maxDistance = 24;
+            controls.minDistance = 4.0;
+            controls.target.set(0, 0.2, 0);
 
-            setupLighting();
+            setupStudioLighting();
             buildAllStages();
             initUI();
 
@@ -677,53 +647,72 @@
             animate();
         }
 
-        function setupLighting() {
-            const ambientLight = new THREE.AmbientLight(0x0e1c2e, 1.4);
+        function setupStudioLighting() {
+            const ambientLight = new THREE.AmbientLight(0x1e355c, 1.9);
             scene.add(ambientLight);
 
-            const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
-            keyLight.position.set(10, 16, 10);
+            const keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
+            keyLight.position.set(12, 18, 12);
             scene.add(keyLight);
 
-            const cyanRim = new THREE.DirectionalLight(0x00f0ff, 2.5);
-            cyanRim.position.set(-12, -4, -10);
+            const cyanRim = new THREE.DirectionalLight(0x38bdf8, 2.5);
+            cyanRim.position.set(-14, 6, -10);
             scene.add(cyanRim);
 
-            const warmFill = new THREE.DirectionalLight(0xff9944, 1.3);
-            warmFill.position.set(-8, 10, -5);
-            scene.add(warmFill);
+            const amberRim = new THREE.DirectionalLight(0xf59e0b, 2.1);
+            amberRim.position.set(10, -4, -12);
+            scene.add(amberRim);
 
-            const underGlow = new THREE.PointLight(0x0066ff, 2.2, 18);
-            underGlow.position.set(0, -3, 0);
-            scene.add(underGlow);
+            const tableBounce = new THREE.PointLight(0x0ea5e9, 2.0, 20);
+            tableBounce.position.set(0, -2.5, 2);
+            scene.add(tableBounce);
         }
 
         function buildAllStages() {
-            metalMaster = new THREE.MeshStandardMaterial({ color: 0xdde6f0, metalness: 0.94, roughness: 0.22 });
-            darkSteel = new THREE.MeshStandardMaterial({ color: 0x222a36, metalness: 0.88, roughness: 0.35 });
-            brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a034, metalness: 0.92, roughness: 0.25 });
-            cyanGlowMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.35 });
+            brushedSteel = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.22 });
+            hardenedToolSteel = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.88, roughness: 0.32 });
+            anodizedAluminum = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.82, roughness: 0.28 });
+            brassAlloy = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.92, roughness: 0.22 });
+            copperMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.9, roughness: 0.25 });
+            cyanLaserMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 });
+            amberAccentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.7, roughness: 0.3 });
+            polymerAmberMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.25, roughness: 0.35 });
 
-            const groundGrid = new THREE.GridHelper(26, 26, 0x00f0ff, 0x152238);
-            groundGrid.position.y = -3.2;
-            groundGrid.material.opacity = 0.25;
+            const baseTable = new THREE.Mesh(
+                new THREE.CylinderGeometry(5.8, 6.0, 0.35, 64),
+                new THREE.MeshStandardMaterial({ color: 0x0b1528, metalness: 0.75, roughness: 0.4 })
+            );
+            baseTable.position.y = -2.85;
+            scene.add(baseTable);
+
+            const tableRing = new THREE.Mesh(
+                new THREE.RingGeometry(5.75, 5.85, 64),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
+            );
+            tableRing.rotation.x = Math.PI / 2;
+            tableRing.position.y = -2.66;
+            scene.add(tableRing);
+
+            const groundGrid = new THREE.GridHelper(28, 28, 0x38bdf8, 0x0f2342);
+            groundGrid.position.y = -3.05;
+            groundGrid.material.opacity = 0.28;
             groundGrid.material.transparent = true;
             scene.add(groundGrid);
 
-            buildStage1_Concept();
+            buildStage1_ConceptToReality();
             scene.add(conceptGroup);
 
-            buildStage2_FEA();
-            scene.add(feaGroup);
+            buildStage2_ToolDesign();
+            scene.add(toolDesignGroup);
 
-            buildStage3_Manufacturing();
-            scene.add(manufacturingGroup);
+            buildStage3_3DPrinting();
+            scene.add(printing3DGroup);
 
             buildStage4_Scanning();
             scene.add(scanningGroup);
 
-            buildStage5_CMM();
-            scene.add(cmmGroup);
+            buildStage5_CNC();
+            scene.add(manufacturingGroup);
 
             buildStage6_Drafting2D();
             scene.add(drafting2DGroup);
@@ -734,346 +723,724 @@
             updateStageVisibility(0);
         }
 
-        function buildStage1_Concept() {
-            const topoGeo = new THREE.TorusKnotGeometry(1.5, 0.38, 120, 18, 2, 3);
-            const topoMat = new THREE.MeshStandardMaterial({
-                color: 0xa855f7,
+        function createToothedGear(outerRadius, innerRadius, thickness, numTeeth, material) {
+            const gearGroup = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(outerRadius * 0.86, outerRadius * 0.86, thickness, 36), material);
+            body.rotation.x = Math.PI / 2;
+            gearGroup.add(body);
+
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(innerRadius * 1.4, innerRadius * 1.4, thickness * 1.35, 24), material);
+            hub.rotation.x = Math.PI / 2;
+            gearGroup.add(hub);
+
+            const bore = new THREE.Mesh(new THREE.CylinderGeometry(innerRadius, innerRadius, thickness * 1.4, 24), hardenedToolSteel);
+            bore.rotation.x = Math.PI / 2;
+            gearGroup.add(bore);
+
+            const toothHeight = outerRadius * 0.16;
+            const toothWidth = (2 * Math.PI * outerRadius) / (numTeeth * 2.1);
+            for (let t = 0; t < numTeeth; t++) {
+                const angle = (t / numTeeth) * Math.PI * 2;
+                const tooth = new THREE.Mesh(new THREE.BoxGeometry(toothWidth, toothHeight, thickness * 0.94), material);
+                const rPos = outerRadius * 0.92;
+                tooth.position.set(Math.cos(angle) * rPos, Math.sin(angle) * rPos, 0);
+                tooth.rotation.z = angle - Math.PI / 2;
+                gearGroup.add(tooth);
+            }
+            return gearGroup;
+        }
+
+        function createIndustrialClevisAssembly(mainMat, accentMat, isWireframe = false) {
+            const group = new THREE.Group();
+
+            const basePlate = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.34, 2.0), mainMat);
+            basePlate.position.y = -0.9;
+            group.add(basePlate);
+
+            [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.7], [1.1, 0.7]].forEach(([bx, bz]) => {
+                const boltHead = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.18, 6), accentMat);
+                boltHead.position.set(bx, -0.66, bz);
+                group.add(boltHead);
+            });
+
+            const wallL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.5, 1.4), mainMat);
+            wallL.position.set(-0.75, 0.0, 0);
+            group.add(wallL);
+
+            const wallR = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.5, 1.4), mainMat);
+            wallR.position.set(0.75, 0.0, 0);
+            group.add(wallR);
+
+            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.9, 32), mainMat);
+            barrel.rotation.z = Math.PI / 2;
+            barrel.position.y = 0.65;
+            group.add(barrel);
+
+            const bushing = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 2.02, 28), accentMat);
+            bushing.rotation.z = Math.PI / 2;
+            bushing.position.y = 0.65;
+            group.add(bushing);
+
+            if (!isWireframe) {
+                const pinShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 2.55, 28), brushedSteel);
+                pinShaft.rotation.z = Math.PI / 2;
+                pinShaft.position.y = 0.65;
+                group.add(pinShaft);
+            }
+
+            return group;
+        }
+
+        // STAGE 1: CONCEPT TO REALITY & R&D
+        function buildStage1_ConceptToReality() {
+            const trackBar = new THREE.Mesh(
+                new THREE.BoxGeometry(6.8, 0.06, 0.25),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 })
+            );
+            trackBar.position.set(0, -2.55, 0);
+            conceptGroup.add(trackBar);
+
+            const step1Group = new THREE.Group();
+            step1Group.position.set(-2.9, -1.2, 0);
+
+            const padPedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.25, 36), hardenedToolSteel);
+            padPedestal.position.y = -1.35;
+            step1Group.add(padPedestal);
+
+            const sketchBoard = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.12, 1.5), anodizedAluminum);
+            sketchBoard.position.y = -0.55;
+            sketchBoard.rotation.set(0.35, 0.25, 0);
+            step1Group.add(sketchBoard);
+
+            const bpSheet = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.7, 1.3),
+                new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide })
+            );
+            bpSheet.rotation.set(-Math.PI / 2 + 0.35, 0.25, 0);
+            bpSheet.position.set(0, -0.48, 0.02);
+            step1Group.add(bpSheet);
+
+            const conceptSketchWire = createIndustrialClevisAssembly(
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.55 }),
+                new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true }),
+                true
+            );
+            conceptSketchWire.scale.set(0.55, 0.55, 0.55);
+            conceptSketchWire.position.set(0, 0.55, 0);
+            step1Group.add(conceptSketchWire);
+            conceptWirePart = conceptSketchWire;
+
+            conceptGroup.add(step1Group);
+
+            const arrow1 = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 16), amberAccentMat);
+            arrow1.rotation.z = -Math.PI / 2;
+            arrow1.position.set(-1.45, -1.1, 0);
+            conceptGroup.add(arrow1);
+
+            const step2Group = new THREE.Group();
+            step2Group.position.set(0, -1.0, 0);
+
+            const cadPedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.4, 0.25, 42), hardenedToolSteel);
+            cadPedestal.position.y = -1.55;
+            step2Group.add(cadPedestal);
+
+            const holoRing = new THREE.Mesh(
+                new THREE.RingGeometry(1.15, 1.32, 48),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide })
+            );
+            holoRing.rotation.x = Math.PI / 2;
+            holoRing.position.y = -1.41;
+            step2Group.add(holoRing);
+
+            const cadMat = new THREE.MeshStandardMaterial({
+                color: 0x0ea5e9,
+                transparent: true,
+                opacity: 0.58,
+                metalness: 0.4,
+                roughness: 0.2
+            });
+            conceptSolidPart = createIndustrialClevisAssembly(cadMat, amberAccentMat, false);
+            conceptSolidPart.scale.set(0.76, 0.76, 0.76);
+            conceptSolidPart.position.y = -0.25;
+            step2Group.add(conceptSolidPart);
+
+            conceptMorphScanPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(2.5, 2.2),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+            );
+            conceptMorphScanPlane.position.y = -0.2;
+            step2Group.add(conceptMorphScanPlane);
+
+            conceptGroup.add(step2Group);
+
+            const arrow2 = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 16), amberAccentMat);
+            arrow2.rotation.z = -Math.PI / 2;
+            arrow2.position.set(1.45, -1.1, 0);
+            conceptGroup.add(arrow2);
+
+            const step3Group = new THREE.Group();
+            step3Group.position.set(2.9, -1.0, 0);
+
+            const realPedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.45, 0.28, 48), hardenedToolSteel);
+            realPedestal.position.y = -1.55;
+            step3Group.add(realPedestal);
+
+            const goldRing = new THREE.Mesh(
+                new THREE.RingGeometry(1.25, 1.38, 48),
+                new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+            );
+            goldRing.rotation.x = Math.PI / 2;
+            goldRing.position.y = -1.40;
+            step3Group.add(goldRing);
+
+            conceptRealityBracket = createIndustrialClevisAssembly(brushedSteel, brassAlloy, false);
+            conceptRealityBracket.scale.set(0.84, 0.84, 0.84);
+            conceptRealityBracket.position.y = -0.2;
+            step3Group.add(conceptRealityBracket);
+
+            conceptGroup.add(step3Group);
+        }
+
+        // STAGE 2: TOOL DESIGN & PRESS DIE ENGINEERING
+        function buildStage2_ToolDesign() {
+            const bottomBolster = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.55, 3.6), hardenedToolSteel);
+            bottomBolster.position.y = -2.35;
+            toolDesignGroup.add(bottomBolster);
+
+            const lowerDieLeft = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.85, 2.2), brushedSteel);
+            lowerDieLeft.position.set(-1.35, -1.65, 0);
+            toolDesignGroup.add(lowerDieLeft);
+
+            const lowerDieRight = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.85, 2.2), brushedSteel);
+            lowerDieRight.position.set(1.35, -1.65, 0);
+            toolDesignGroup.add(lowerDieRight);
+
+            const lowerDieBed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.35, 2.2), hardenedToolSteel);
+            lowerDieBed.position.set(0, -1.9, 0);
+            toolDesignGroup.add(lowerDieBed);
+
+            dieFlatBlank = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.1, 1.5), brassAlloy);
+            dieFlatBlank.position.set(0, -1.16, 0);
+            toolDesignGroup.add(dieFlatBlank);
+
+            dieBentBracket = new THREE.Group();
+            dieBentBracket.position.set(0, -1.66, 0);
+            const web = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 1.5), brassAlloy);
+            dieBentBracket.add(web);
+            const flangeL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.65, 1.5), brassAlloy);
+            flangeL.position.set(-0.7, 0.3, 0);
+            dieBentBracket.add(flangeL);
+            const flangeR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.65, 1.5), brassAlloy);
+            flangeR.position.set(0.7, 0.3, 0);
+            dieBentBracket.add(flangeR);
+            dieBentBracket.visible = false;
+            toolDesignGroup.add(dieBentBracket);
+
+            const pillarCoords = [[-2.15, -1.35], [2.15, -1.35], [-2.15, 1.35], [2.15, 1.35]];
+            dieSprings = [];
+            pillarCoords.forEach(([px, pz]) => {
+                const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.8, 24), brushedSteel);
+                pillar.position.set(px, -0.35, pz);
+                toolDesignGroup.add(pillar);
+
+                const bushing = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.5, 24), brassAlloy);
+                bushing.position.set(px, 0.65, pz);
+                toolDesignGroup.add(bushing);
+
+                const springGroup = new THREE.Group();
+                springGroup.position.set(px, -1.35, pz);
+                for (let c = 0; c < 6; c++) {
+                    const coil = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 10, 24), amberAccentMat);
+                    coil.rotation.x = Math.PI / 2;
+                    coil.position.y = (c - 2.5) * 0.18;
+                    springGroup.add(coil);
+                }
+                toolDesignGroup.add(springGroup);
+                dieSprings.push(springGroup);
+            });
+
+            dieStripperPlate = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.24, 2.2), anodizedAluminum);
+            dieStripperPlate.position.set(0, -0.35, 0);
+            toolDesignGroup.add(dieStripperPlate);
+
+            dieUpperRam = new THREE.Group();
+            dieUpperRam.position.y = 0.85;
+
+            const topShoe = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.55, 3.6), hardenedToolSteel);
+            topShoe.position.y = 0.65;
+            dieUpperRam.add(topShoe);
+
+            const pressShank = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 1.0, 28), brushedSteel);
+            pressShank.position.y = 1.4;
+            dieUpperRam.add(pressShank);
+
+            const punchHolder = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 1.8), anodizedAluminum);
+            punchHolder.position.y = 0.15;
+            dieUpperRam.add(punchHolder);
+
+            const formingPunch = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.15, 1.48), copperMat);
+            formingPunch.position.y = -0.55;
+            dieUpperRam.add(formingPunch);
+
+            diePressFlash = new THREE.Mesh(
+                new THREE.RingGeometry(1.1, 1.45, 32),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.0 })
+            );
+            diePressFlash.rotation.x = Math.PI / 2;
+            diePressFlash.position.y = -1.25;
+            toolDesignGroup.add(diePressFlash);
+
+            toolDesignGroup.add(dieUpperRam);
+        }
+
+        // STAGE 3: 3D PRINTING & RAPID PROTOTYPING
+        function buildStage3_3DPrinting() {
+            const frameW = 4.4, frameH = 4.6, frameD = 4.4;
+            const postCoords = [[-2.1, -2.1], [2.1, -2.1], [-2.1, 2.1], [2.1, 2.1]];
+            postCoords.forEach(([x, z]) => {
+                const post = new THREE.Mesh(new THREE.BoxGeometry(0.22, frameH, 0.22), anodizedAluminum);
+                post.position.set(x, -0.25, z);
+                printing3DGroup.add(post);
+            });
+
+            const baseFrame = new THREE.Mesh(new THREE.BoxGeometry(frameW + 0.3, 0.32, frameD + 0.3), hardenedToolSteel);
+            baseFrame.position.y = -2.45;
+            printing3DGroup.add(baseFrame);
+
+            const topFrame = new THREE.Mesh(new THREE.BoxGeometry(frameW + 0.2, 0.22, frameD + 0.2), hardenedToolSteel);
+            topFrame.position.y = 2.05;
+            printing3DGroup.add(topFrame);
+
+            printerSpool = new THREE.Group();
+            printerSpool.position.set(-2.55, 0.6, 0);
+            const spoolFlangeL = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.08, 32), hardenedToolSteel);
+            spoolFlangeL.rotation.z = Math.PI / 2;
+            spoolFlangeL.position.x = -0.25;
+            printerSpool.add(spoolFlangeL);
+
+            const spoolFlangeR = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.08, 32), hardenedToolSteel);
+            spoolFlangeR.rotation.z = Math.PI / 2;
+            spoolFlangeR.position.x = 0.25;
+            printerSpool.add(spoolFlangeR);
+
+            const filamentCore = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.44, 32), polymerAmberMat);
+            filamentCore.rotation.z = Math.PI / 2;
+            printerSpool.add(filamentCore);
+            printing3DGroup.add(printerSpool);
+
+            const printBed = new THREE.Mesh(
+                new THREE.BoxGeometry(3.8, 0.14, 3.8),
+                new THREE.MeshStandardMaterial({ color: 0x0f294a, metalness: 0.6, roughness: 0.25 })
+            );
+            printBed.position.y = -2.22;
+            printing3DGroup.add(printBed);
+
+            const bedBorder = new THREE.Mesh(
+                new THREE.RingGeometry(1.75, 1.85, 48),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide })
+            );
+            bedBorder.rotation.x = Math.PI / 2;
+            bedBorder.position.y = -2.14;
+            printing3DGroup.add(bedBorder);
+
+            printerGantryY = new THREE.Group();
+            printerGantryY.position.y = -1.8;
+
+            const linearRail = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.18, 0.22), brushedSteel);
+            printerGantryY.add(linearRail);
+
+            printerPrintHead = new THREE.Group();
+            const extruderBlock = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), hardenedToolSteel);
+            extruderBlock.position.y = 0.15;
+            printerPrintHead.add(extruderBlock);
+
+            const coolingFan = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.1, 24), amberAccentMat);
+            coolingFan.rotation.x = Math.PI / 2;
+            coolingFan.position.set(0, 0.15, 0.35);
+            printerPrintHead.add(coolingFan);
+
+            const brassNozzle = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.36, 20), brassAlloy);
+            brassNozzle.rotation.x = Math.PI;
+            brassNozzle.position.y = -0.35;
+            printerPrintHead.add(brassNozzle);
+
+            printerLaserGlow = new THREE.PointLight(0xffaa00, 3.0, 4.5);
+            printerLaserGlow.position.y = -0.52;
+            printerPrintHead.add(printerLaserGlow);
+
+            printerGantryY.add(printerPrintHead);
+            printing3DGroup.add(printerGantryY);
+
+            printerGearSlices = [];
+            const numSlices = 14;
+            for (let i = 0; i < numSlices; i++) {
+                const sliceGear = createToothedGear(1.35, 0.42, 0.12, 16, i % 2 === 0 ? polymerAmberMat : brassAlloy);
+                sliceGear.rotation.x = Math.PI / 2;
+                sliceGear.position.y = -2.06 + i * 0.13;
+                printing3DGroup.add(sliceGear);
+                printerGearSlices.push(sliceGear);
+            }
+        }
+
+        function createMechanicalImpellerGroup(material, addBlades = true) {
+            const part = new THREE.Group();
+
+            const flange = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, 0.35, 36), material);
+            flange.position.y = -1.2;
+            part.add(flange);
+
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 1.05, 2.4, 36), material);
+            hub.position.y = 0.0;
+            part.add(hub);
+
+            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.6, 32), material);
+            collar.position.y = 1.4;
+            part.add(collar);
+
+            if (addBlades) {
+                for (let b = 0; b < 8; b++) {
+                    const ang = (b / 8) * Math.PI * 2;
+                    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.45, 0.72), material);
+                    blade.position.set(Math.cos(ang) * 1.15, -0.3, Math.sin(ang) * 1.15);
+                    blade.rotation.y = -ang;
+                    part.add(blade);
+                }
+            }
+            return part;
+        }
+
+        // STAGE 4: 3D SCANNING & REVERSE ENGINEERING
+        function buildStage4_Scanning() {
+            const leftStation = new THREE.Group();
+            leftStation.position.set(-1.95, 0, 0);
+
+            const rotaryPlatter = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.2, 0.32, 48), hardenedToolSteel);
+            rotaryPlatter.position.y = -2.45;
+            leftStation.add(rotaryPlatter);
+
+            const degreeRing = new THREE.Mesh(
+                new THREE.RingGeometry(1.9, 2.04, 48),
+                new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+            );
+            degreeRing.rotation.x = Math.PI / 2;
+            degreeRing.position.y = -2.28;
+            leftStation.add(degreeRing);
+
+            scanPhysicalPart = createMechanicalImpellerGroup(brushedSteel, true);
+            scanPhysicalPart.scale.set(0.88, 0.88, 0.88);
+            scanPhysicalPart.position.y = -0.95;
+            leftStation.add(scanPhysicalPart);
+
+            scanningGroup.add(leftStation);
+
+            scannerArmGroup = new THREE.Group();
+            scannerArmGroup.position.set(-1.95, 2.35, 1.65);
+            scannerArmGroup.rotation.x = 0.48;
+
+            const scannerBody = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.42, 0.65), hardenedToolSteel);
+            scannerArmGroup.add(scannerBody);
+
+            const amberStripe = new THREE.Mesh(new THREE.BoxGeometry(2.54, 0.08, 0.68), amberAccentMat);
+            amberStripe.position.y = 0.12;
+            scannerArmGroup.add(amberStripe);
+
+            const camL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.15, 24), brushedSteel);
+            camL.rotation.x = Math.PI / 2;
+            camL.position.set(-0.95, 0, 0.32);
+            scannerArmGroup.add(camL);
+
+            const camR = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.15, 24), brushedSteel);
+            camR.rotation.x = Math.PI / 2;
+            camR.position.set(0.95, 0, 0.32);
+            scannerArmGroup.add(camR);
+
+            const laserEmitter = new THREE.Mesh(
+                new THREE.BoxGeometry(0.45, 0.18, 0.18),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+            );
+            laserEmitter.position.set(0, -0.1, 0.32);
+            scannerArmGroup.add(laserEmitter);
+
+            const laserFanGeo = new THREE.PlaneGeometry(3.4, 3.8);
+            scanLaserCone = new THREE.Mesh(laserFanGeo, new THREE.MeshBasicMaterial({
+                color: 0x00f0ff,
+                transparent: true,
+                opacity: 0.28,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending
+            }));
+            scanLaserCone.position.set(0, -1.9, 0.32);
+            scannerArmGroup.add(scanLaserCone);
+
+            scanningGroup.add(scannerArmGroup);
+
+            scanLaserLine = new THREE.Mesh(
+                new THREE.BoxGeometry(3.6, 0.045, 3.6),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.85 })
+            );
+            scanLaserLine.position.set(-1.95, -0.95, 0);
+            scanningGroup.add(scanLaserLine);
+
+            const rightStation = new THREE.Group();
+            rightStation.position.set(2.05, 0, 0);
+
+            const holoPad = new THREE.Mesh(
+                new THREE.RingGeometry(1.4, 1.95, 48),
+                new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+            );
+            holoPad.rotation.x = Math.PI / 2;
+            holoPad.position.y = -2.45;
+            rightStation.add(holoPad);
+
+            const cadWireMat = new THREE.MeshBasicMaterial({
+                color: 0x00f0ff,
                 wireframe: true,
-                emissive: 0x581c87,
-                emissiveIntensity: 0.45
+                transparent: true,
+                opacity: 0.82
             });
-            conceptLatticeMesh = new THREE.Mesh(topoGeo, topoMat);
-            conceptGroup.add(conceptLatticeMesh);
+            scanDigitalMesh = createMechanicalImpellerGroup(cadWireMat, true);
+            scanDigitalMesh.scale.set(0.88, 0.88, 0.88);
+            scanDigitalMesh.position.y = -0.95;
+            rightStation.add(scanDigitalMesh);
 
-            const positions = [
-                new THREE.Vector3(1.8, 1.2, 0),
-                new THREE.Vector3(-1.8, -1.0, 1.2),
-                new THREE.Vector3(0, 2.1, -1.2),
-                new THREE.Vector3(-1.2, 1.4, -1.0)
-            ];
-            positions.forEach((pos) => {
-                const node = new THREE.Group();
-                node.position.copy(pos);
-                const sphere = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.12, 16, 16),
-                    new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-                );
-                node.add(sphere);
-                const halo = new THREE.Mesh(
-                    new THREE.RingGeometry(0.18, 0.22, 24),
-                    new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide })
-                );
-                node.add(halo);
-                conceptGroup.add(node);
-                conceptNodes.push({ group: node, basePos: pos.clone() });
-            });
+            const streamCount = 120;
+            const streamGeo = new THREE.BufferGeometry();
+            const streamPos = new Float32Array(streamCount * 3);
+            for (let i = 0; i < streamCount; i++) {
+                streamPos[i * 3] = -1.8 + Math.random() * 3.6;
+                streamPos[i * 3 + 1] = -1.8 + Math.random() * 2.4;
+                streamPos[i * 3 + 2] = (Math.random() - 0.5) * 1.4;
+            }
+            streamGeo.setAttribute('position', new THREE.BufferAttribute(streamPos, 3));
+            const streamPoints = new THREE.Points(streamGeo, new THREE.PointsMaterial({
+                color: 0x38bdf8,
+                size: 0.06,
+                transparent: true,
+                opacity: 0.85
+            }));
+            scanningGroup.add(streamPoints);
 
-            const ring1 = new THREE.Mesh(new THREE.RingGeometry(2.8, 2.84, 64), cyanGlowMat);
-            conceptGroup.add(ring1);
+            scanningGroup.add(rightStation);
         }
 
-        function buildStage2_FEA() {
-            const segmentsR = 36;
-            const segmentsH = 36;
-            const feaGeo = new THREE.CylinderGeometry(1.7, 1.7, 5.5, segmentsR, segmentsH);
-            feaGeo.rotateX(Math.PI / 2);
+        // STAGE 5: 3-AXIS VERTICAL CNC MILLING CENTER
+        function buildStage5_CNC() {
+            cncViseTable = new THREE.Group();
+            cncViseTable.position.y = -1.45;
 
-            const pos = feaGeo.attributes.position;
-            const count = pos.count;
-            const colors = new Float32Array(count * 3);
+            const worktable = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.45, 3.6), hardenedToolSteel);
+            worktable.position.y = -0.8;
+            cncViseTable.add(worktable);
 
-            for (let i = 0; i < count; i++) {
-                const y = pos.getY(i);
-                const z = pos.getZ(i);
-
-                let stress = Math.sin((z + 2.75) / 5.5 * Math.PI) * 0.75 + (y * 0.15);
-                stress = Math.max(0, Math.min(1, stress));
-
-                const color = new THREE.Color();
-                color.setHSL((1.0 - stress) * 0.68, 1.0, 0.5);
-
-                colors[i * 3] = color.r;
-                colors[i * 3 + 1] = color.g;
-                colors[i * 3 + 2] = color.b;
+            for (let zOff = -1.2; zOff <= 1.2; zOff += 0.8) {
+                const slot = new THREE.Mesh(new THREE.BoxGeometry(5.62, 0.06, 0.12), brushedSteel);
+                slot.position.set(0, -0.56, zOff);
+                cncViseTable.add(slot);
             }
-            feaGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-            const feaMat = new THREE.MeshStandardMaterial({
-                vertexColors: true,
-                roughness: 0.35,
-                metalness: 0.2
-            });
-            const feaMesh = new THREE.Mesh(feaGeo, feaMat);
-            feaGroup.add(feaMesh);
-            feaMeshes.push(feaMesh);
+            const viseBase = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.42, 2.2), anodizedAluminum);
+            viseBase.position.y = -0.36;
+            cncViseTable.add(viseBase);
 
-            for (let a = 0; a < 4; a++) {
-                const ang = (a / 4) * Math.PI * 2;
-                const arrow = new THREE.ArrowHelper(
-                    new THREE.Vector3(-Math.sin(ang), Math.cos(ang), 0),
-                    new THREE.Vector3(Math.cos(ang) * 2.3, Math.sin(ang) * 2.3, 2.0),
-                    0.85,
-                    0xef4444,
-                    0.2,
-                    0.15
-                );
-                feaGroup.add(arrow);
+            const fixedJaw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.75, 2.2), hardenedToolSteel);
+            fixedJaw.position.set(-1.35, 0.22, 0);
+            cncViseTable.add(fixedJaw);
+
+            const movableJaw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.75, 2.2), hardenedToolSteel);
+            movableJaw.position.set(1.35, 0.22, 0);
+            cncViseTable.add(movableJaw);
+
+            const billetBase = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.65, 1.9), brushedSteel);
+            billetBase.position.y = 0.18;
+            cncViseTable.add(billetBase);
+
+            const milledPocket = new THREE.Mesh(
+                new THREE.BoxGeometry(1.65, 0.12, 1.3),
+                new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.85, roughness: 0.15 })
+            );
+            milledPocket.position.y = 0.48;
+            cncViseTable.add(milledPocket);
+
+            manufacturingGroup.add(cncViseTable);
+
+            cncSpindleHead = new THREE.Group();
+            cncSpindleHead.position.set(0, 1.15, 0);
+
+            const spindleCasting = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.65, 1.8, 36), hardenedToolSteel);
+            spindleCasting.position.y = 1.1;
+            cncSpindleHead.add(spindleCasting);
+
+            const amberCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.18, 36), amberAccentMat);
+            amberCollar.position.y = 0.25;
+            cncSpindleHead.add(amberCollar);
+
+            const toolHolder = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.55, 28), brushedSteel);
+            toolHolder.position.y = -0.12;
+            cncSpindleHead.add(toolHolder);
+
+            cncEndmillTool = new THREE.Group();
+            cncEndmillTool.position.y = -0.82;
+            const cutterBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.9, 20), brassAlloy);
+            cncEndmillTool.add(cutterBody);
+            for (let f = -0.3; f <= 0.3; f += 0.2) {
+                const flute = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.02, 8, 16), hardenedToolSteel);
+                flute.rotation.x = Math.PI / 2.5;
+                flute.position.y = f;
+                cncEndmillTool.add(flute);
             }
-        }
+            cncSpindleHead.add(cncEndmillTool);
 
-        function buildStage3_Manufacturing() {
-            const wpGroup = new THREE.Group();
-            const rawCylGeo = new THREE.CylinderGeometry(1.5, 1.5, 6.2, 48);
-            rawCylGeo.rotateX(Math.PI / 2);
-            cncWorkpiece = new THREE.Mesh(rawCylGeo, metalMaster);
-            wpGroup.add(cncWorkpiece);
+            const nozzleL = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.6, 12), cyanLaserMat);
+            nozzleL.position.set(-0.45, -0.35, 0);
+            nozzleL.rotation.z = -0.55;
+            cncSpindleHead.add(nozzleL);
 
-            const chuckGeo = new THREE.CylinderGeometry(2.3, 2.3, 1.0, 36);
-            chuckGeo.rotateX(Math.PI / 2);
-            const chuck = new THREE.Mesh(chuckGeo, darkSteel);
-            chuck.position.z = -3.4;
-            wpGroup.add(chuck);
+            const nozzleR = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.6, 12), cyanLaserMat);
+            nozzleR.position.set(0.45, -0.35, 0);
+            nozzleR.rotation.z = 0.55;
+            cncSpindleHead.add(nozzleR);
 
-            manufacturingGroup.add(wpGroup);
+            manufacturingGroup.add(cncSpindleHead);
 
-            cncToolHolder = new THREE.Group();
-            cncToolHolder.position.set(1.55, 0, 0.5);
-
-            const shank = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.4, 0.4), darkSteel);
-            shank.position.x = 0.6;
-            cncToolHolder.add(shank);
-
-            const insertGeo = new THREE.ConeGeometry(0.18, 0.3, 3);
-            insertGeo.rotateZ(Math.PI / 2);
-            const insert = new THREE.Mesh(insertGeo, brassMat);
-            cncToolHolder.add(insert);
-
-            manufacturingGroup.add(cncToolHolder);
-
-            const sparkCount = 70;
+            const sparkCount = 90;
             const sparkGeo = new THREE.BufferGeometry();
             cncSparkPositions = new Float32Array(sparkCount * 3);
             cncSparkVels = [];
 
             for (let s = 0; s < sparkCount; s++) {
-                cncSparkPositions[s * 3] = 1.55;
-                cncSparkPositions[s * 3 + 1] = 0;
-                cncSparkPositions[s * 3 + 2] = 0.5;
+                cncSparkPositions[s * 3] = 0;
+                cncSparkPositions[s * 3 + 1] = -0.9;
+                cncSparkPositions[s * 3 + 2] = 0;
                 cncSparkVels.push({
-                    x: 0.5 + Math.random() * 1.5,
-                    y: (Math.random() - 0.5) * 1.5,
-                    z: (Math.random() - 0.5) * 1.2
+                    x: (Math.random() - 0.5) * 2.4,
+                    y: 0.4 + Math.random() * 1.4,
+                    z: (Math.random() - 0.5) * 2.4
                 });
             }
             sparkGeo.setAttribute('position', new THREE.BufferAttribute(cncSparkPositions, 3));
 
             const sparkMat = new THREE.PointsMaterial({
-                color: 0xffaa22,
+                color: 0xffbb33,
                 size: 0.08,
                 transparent: true,
-                opacity: 0.9,
+                opacity: 0.95,
                 blending: THREE.AdditiveBlending
             });
             cncSparksParticleSys = new THREE.Points(sparkGeo, sparkMat);
             manufacturingGroup.add(cncSparksParticleSys);
         }
 
-        function buildStage4_Scanning() {
-            const particleCount = 28000;
-            const geometry = new THREE.BufferGeometry();
-            const positions = new Float32Array(particleCount * 3);
-            const colors = new Float32Array(particleCount * 3);
-
-            const colorInside = new THREE.Color(0x00f0ff);
-            const colorScanEdge = new THREE.Color(0x10b981);
-
-            let idx = 0;
-            for (let i = 0; i < particleCount; i++) {
-                const theta = Math.random() * Math.PI * 2;
-                const z = (Math.random() - 0.5) * 6.5;
-                let r = 1.0 + Math.sin(z * 2.5) * 0.5;
-                if (Math.abs(z) < 1.0) r += 0.8;
-                r += (Math.random() - 0.5) * 0.08;
-
-                positions[idx] = Math.cos(theta) * r;
-                positions[idx + 1] = Math.sin(theta) * r;
-                positions[idx + 2] = z;
-
-                const mixedColor = colorInside.clone().lerp(colorScanEdge, Math.random() * 0.6);
-                colors[idx] = mixedColor.r;
-                colors[idx + 1] = mixedColor.g;
-                colors[idx + 2] = mixedColor.b;
-                idx += 3;
-            }
-            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-            scanPointCloud = new THREE.Points(geometry, new THREE.PointsMaterial({
-                size: 0.038,
-                vertexColors: true,
-                transparent: true,
-                opacity: 0.85,
-                blending: THREE.AdditiveBlending
-            }));
-            scanningGroup.add(scanPointCloud);
-
-            const laserGeo = new THREE.PlaneGeometry(5.5, 5.5);
-            scanLaserPlane = new THREE.Mesh(laserGeo, new THREE.MeshBasicMaterial({
-                color: 0x00f0ff,
-                transparent: true,
-                opacity: 0.38,
-                side: THREE.DoubleSide
-            }));
-            scanLaserPlane.rotation.y = Math.PI / 2;
-            scanningGroup.add(scanLaserPlane);
-        }
-
-        function buildStage5_CMM() {
-            const inspectedPart = new THREE.Group();
-            const body = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 3.5, 48), metalMaster);
-            body.rotation.x = Math.PI / 2;
-            inspectedPart.add(body);
-
-            const step = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.6, 48), darkSteel);
-            step.rotation.x = Math.PI / 2;
-            step.position.z = 0.5;
-            inspectedPart.add(step);
-            cmmGroup.add(inspectedPart);
-
-            cmmProbeArm = new THREE.Group();
-            cmmProbeArm.position.set(0, 3.2, 0.5);
-
-            const quill = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 2.5, 24), darkSteel);
-            cmmProbeArm.add(quill);
-
-            const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 16), metalMaster);
-            stem.position.y = -1.5;
-            cmmProbeArm.add(stem);
-
-            const rubyGeo = new THREE.SphereGeometry(0.18, 32, 32);
-            cmmRubySphere = new THREE.Mesh(rubyGeo, new THREE.MeshStandardMaterial({
-                color: 0xef4444,
-                roughness: 0.1,
-                metalness: 0.1,
-                emissive: 0xaa1111,
-                emissiveIntensity: 0.4
-            }));
-            cmmRubySphere.position.y = -2.1;
-            cmmProbeArm.add(cmmRubySphere);
-
-            cmmGroup.add(cmmProbeArm);
-
-            const ringGeo = new THREE.RingGeometry(0.2, 0.35, 32);
-            cmmPulseRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
-                color: 0xef4444,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.85
-            }));
-            cmmPulseRing.rotation.x = Math.PI / 2;
-            cmmPulseRing.position.set(0, 2.3, 0.5);
-            cmmGroup.add(cmmPulseRing);
-
-            const granite = new THREE.Mesh(
-                new THREE.BoxGeometry(7, 0.3, 7),
-                new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.4 })
-            );
-            granite.position.y = -2.6;
-            cmmGroup.add(granite);
-        }
-
+        // STAGE 6: 2D DRAFTING & MACHINE DRAWINGS
         function buildStage6_Drafting2D() {
             draftingWireAssembly = new THREE.Group();
-
-            const wireThickMat = new THREE.MeshBasicMaterial({
-                color: 0x00f0ff,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.8
-            });
-
-            const shaftWire = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 4.8, 36, 12), wireThickMat);
-            shaftWire.rotation.z = Math.PI / 2;
-            shaftWire.position.set(-1.8, 0, 0);
-            draftingWireAssembly.add(shaftWire);
-
-            const collarWire = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1.2, 36, 6), wireThickMat);
-            collarWire.rotation.z = Math.PI / 2;
-            collarWire.position.set(-1.8, 0, 0);
-            draftingWireAssembly.add(collarWire);
-
-            const endViewWire = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.2, 36, 2), wireThickMat);
-            endViewWire.rotation.z = Math.PI / 2;
-            endViewWire.position.set(2.2, 0, 0);
-            draftingWireAssembly.add(endViewWire);
-
-            const sheetGrid = new THREE.GridHelper(10, 20, 0x00f0ff, 0x0a2a44);
+            const sheetGrid = new THREE.GridHelper(12, 24, 0x00f0ff, 0x0a2a44);
             sheetGrid.rotation.x = Math.PI / 2;
-            sheetGrid.position.set(0, 0, -1.2);
+            sheetGrid.position.set(0, 0, -2.5);
+            sheetGrid.material.opacity = 0.2;
+            sheetGrid.material.transparent = true;
             drafting2DGroup.add(sheetGrid);
-
             drafting2DGroup.add(draftingWireAssembly);
         }
 
+        // STAGE 7: 3D ASSEMBLY & EXPLODED VIEWS
         function buildStage7_ExplodedAssembly() {
-            const shaft = new THREE.Group();
-            const mainAxleGeo = new THREE.CylinderGeometry(0.32, 0.32, 7.5, 48);
-            mainAxleGeo.rotateX(Math.PI / 2);
-            shaft.add(new THREE.Mesh(mainAxleGeo, metalMaster));
-            registerAssemblyPart(shaft, 0, 1.0);
+            assemblyExplodeItems = [];
 
-            const frontFlange = new THREE.Group();
-            frontFlange.position.z = 2.8;
-            const flangeGeo = new THREE.CylinderGeometry(2.1, 2.1, 0.3, 64);
-            flangeGeo.rotateX(Math.PI / 2);
-            frontFlange.add(new THREE.Mesh(flangeGeo, metalMaster));
-            registerAssemblyPart(frontFlange, 3.8, 1.0);
+            const housingGroup = new THREE.Group();
+            const mainCasing = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 3.4, 1.5),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.35 })
+            );
+            housingGroup.add(mainCasing);
 
-            const bearingGroup = new THREE.Group();
-            bearingGroup.position.z = 1.9;
-            const oRace = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.35, 48, 1, true), darkSteel);
-            oRace.rotation.x = Math.PI / 2;
-            bearingGroup.add(oRace);
-            for (let i = 0; i < 12; i++) {
-                const a = (i / 12) * Math.PI * 2;
-                const ball = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), metalMaster);
-                ball.position.set(Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0);
-                bearingGroup.add(ball);
-            }
-            registerAssemblyPart(bearingGroup, 2.4, -1.2);
+            const baseFoot = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.32, 1.9), hardenedToolSteel);
+            baseFoot.position.y = -1.75;
+            housingGroup.add(baseFoot);
 
-            const gearGroup = new THREE.Group();
-            gearGroup.position.z = 0.9;
-            const gearGeo = new THREE.CylinderGeometry(2.3, 2.3, 0.7, 64);
-            gearGeo.rotateX(Math.PI / 2);
-            gearGroup.add(new THREE.Mesh(gearGeo, metalMaster));
-            registerAssemblyPart(gearGroup, 1.2, 1.4);
+            const boreTop = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.54, 32), brushedSteel);
+            boreTop.rotation.x = Math.PI / 2;
+            boreTop.position.y = 0.72;
+            housingGroup.add(boreTop);
 
-            const rearGroup = new THREE.Group();
-            rearGroup.position.z = -2.5;
-            const bellGeo = new THREE.CylinderGeometry(2.2, 1.5, 0.8, 64);
-            bellGeo.rotateX(Math.PI / 2);
-            rearGroup.add(new THREE.Mesh(bellGeo, metalMaster));
-            registerAssemblyPart(rearGroup, -3.2, 1.0);
-        }
+            const boreBot = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.54, 32), brushedSteel);
+            boreBot.rotation.x = Math.PI / 2;
+            boreBot.position.y = -0.68;
+            housingGroup.add(boreBot);
 
-        function registerAssemblyPart(group, axisOffset, rotSpeed) {
-            explodedAssemblyGroup.add(group);
-            assemblyParts.push({
-                group: group,
-                baseZ: group.position.z,
-                axisOffset: axisOffset,
-                rotSpeed: rotSpeed
+            explodedAssemblyGroup.add(housingGroup);
+            assemblyExplodeItems.push({ obj: housingGroup, basePos: new THREE.Vector3(0, 0, 0), offset: new THREE.Vector3(0, 0, 0), spinY: 0, spinZ: 0 });
+
+            const topCoverGroup = new THREE.Group();
+            topCoverGroup.position.set(0, 1.75, 0);
+            const coverPlate = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.22, 1.35), anodizedAluminum);
+            topCoverGroup.add(coverPlate);
+            [[-0.95, -0.45], [0.95, -0.45], [-0.95, 0.45], [0.95, 0.45]].forEach(([bx, bz]) => {
+                const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.35, 6), brassAlloy);
+                bolt.position.set(bx, 0.25, bz);
+                topCoverGroup.add(bolt);
             });
+            explodedAssemblyGroup.add(topCoverGroup);
+            assemblyExplodeItems.push({ obj: topCoverGroup, basePos: topCoverGroup.position.clone(), offset: new THREE.Vector3(0, 1.55, 0), spinY: 0, spinZ: 0 });
+
+            const inputShaftGroup = new THREE.Group();
+            inputShaftGroup.position.set(0, 0.72, 0.4);
+            const inputShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 3.6, 32), brushedSteel);
+            inputShaft.rotation.x = Math.PI / 2;
+            inputShaft.position.z = 0.6;
+            inputShaftGroup.add(inputShaft);
+
+            const pinionGear = createToothedGear(0.85, 0.28, 0.55, 14, brassAlloy);
+            pinionGear.position.z = 0.0;
+            inputShaftGroup.add(pinionGear);
+            explodedAssemblyGroup.add(inputShaftGroup);
+            assemblyExplodeItems.push({ obj: inputShaftGroup, basePos: inputShaftGroup.position.clone(), offset: new THREE.Vector3(0, 0, 2.2), spinY: 0, spinZ: 0.03 });
+
+            const frontCapGroup = new THREE.Group();
+            frontCapGroup.position.set(0, 0.72, 0.95);
+            const frontBearing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.14, 16, 32), brushedSteel);
+            frontCapGroup.add(frontBearing);
+
+            const frontCap = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.22, 32), anodizedAluminum);
+            frontCap.rotation.x = Math.PI / 2;
+            frontCap.position.z = 0.45;
+            frontCapGroup.add(frontCap);
+            explodedAssemblyGroup.add(frontCapGroup);
+            assemblyExplodeItems.push({ obj: frontCapGroup, basePos: frontCapGroup.position.clone(), offset: new THREE.Vector3(0, 0, 3.8), spinY: 0, spinZ: -0.02 });
+
+            const outputGearGroup = new THREE.Group();
+            outputGearGroup.position.set(0, -0.68, -0.35);
+            const outputShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 3.6, 32), brushedSteel);
+            outputShaft.rotation.x = Math.PI / 2;
+            outputShaft.position.z = -0.6;
+            outputGearGroup.add(outputShaft);
+
+            const bullGear = createToothedGear(1.35, 0.36, 0.62, 22, brassAlloy);
+            bullGear.position.z = 0.0;
+            outputGearGroup.add(bullGear);
+            explodedAssemblyGroup.add(outputGearGroup);
+            assemblyExplodeItems.push({ obj: outputGearGroup, basePos: outputGearGroup.position.clone(), offset: new THREE.Vector3(0, 0, -2.2), spinY: 0, spinZ: -0.02 });
+
+            const rearFlangeGroup = new THREE.Group();
+            rearFlangeGroup.position.set(0, -0.68, -1.05);
+            const rearCap = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.24, 36), anodizedAluminum);
+            rearCap.rotation.x = Math.PI / 2;
+            rearFlangeGroup.add(rearCap);
+
+            const couplingHub = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.45, 32), brushedSteel);
+            couplingHub.rotation.x = Math.PI / 2;
+            couplingHub.position.z = -0.45;
+            rearFlangeGroup.add(couplingHub);
+            explodedAssemblyGroup.add(rearFlangeGroup);
+            assemblyExplodeItems.push({ obj: rearFlangeGroup, basePos: rearFlangeGroup.position.clone(), offset: new THREE.Vector3(0, 0, -3.7), spinY: 0, spinZ: 0.02 });
         }
 
         function updateStageVisibility(stageIdx) {
             const groups = [
                 conceptGroup,
-                feaGroup,
-                manufacturingGroup,
+                toolDesignGroup,
+                printing3DGroup,
                 scanningGroup,
-                cmmGroup,
+                manufacturingGroup,
                 drafting2DGroup,
                 explodedAssemblyGroup
             ];
@@ -1081,10 +1448,10 @@
             groups.forEach((grp, idx) => {
                 if (idx === stageIdx) {
                     grp.visible = true;
-                    gsap.to(grp.scale, { x: 1, y: 1, z: 1, duration: 0.6, ease: "power2.out" });
+                    gsap.to(grp.scale, { x: 1, y: 1, z: 1, duration: 0.65, ease: "power2.out" });
                 } else {
                     grp.visible = false;
-                    grp.scale.set(0.8, 0.8, 0.8);
+                    grp.scale.set(0.82, 0.82, 0.82);
                 }
             });
 
@@ -1124,11 +1491,15 @@
             });
 
             const titleEl = document.getElementById('serviceTitle');
-            if (titleEl) {
+            const subEl = document.getElementById('serviceSubtitle');
+            if (titleEl && subEl) {
                 titleEl.classList.add('opacity-0');
+                subEl.classList.add('opacity-0');
                 setTimeout(() => {
                     titleEl.textContent = SERVICES[stageIdx].title;
+                    subEl.textContent = SERVICES[stageIdx].subtitle;
                     titleEl.classList.remove('opacity-0');
+                    subEl.classList.remove('opacity-0');
                 }, 250);
             }
 
@@ -1147,28 +1518,12 @@
             dotsContainer.innerHTML = '';
             SERVICES.forEach((_, idx) => {
                 const dot = document.createElement('button');
-                dot.title = `Go to ${SERVICES[idx].title}`;
+                dot.title = `${SERVICES[idx].title}`;
                 dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${
-                    idx === 0 ? 'bg-cyan-400 w-6' : 'bg-slate-600 hover:bg-slate-400'
+                    idx === 0 ? 'bg-amber-400 w-7' : 'bg-slate-600 hover:bg-slate-400'
                 }`;
                 dot.addEventListener('click', () => switchStage(idx));
                 dotsContainer.appendChild(dot);
-            });
-
-            document.getElementById('prevBtn')?.addEventListener('click', () => switchStage(currentStageIndex - 1));
-            document.getElementById('nextBtn')?.addEventListener('click', () => switchStage(currentStageIndex + 1));
-
-            document.getElementById('togglePlayBtn')?.addEventListener('click', () => {
-                autoCycleEnabled = !autoCycleEnabled;
-                const icon = document.getElementById('playIcon');
-                const label = document.getElementById('playLabel');
-                if (autoCycleEnabled) {
-                    if (icon) icon.className = 'fa-solid fa-pause text-[11px]';
-                    if (label) label.textContent = 'Auto Cycle';
-                } else {
-                    if (icon) icon.className = 'fa-solid fa-play text-[11px]';
-                    if (label) label.textContent = 'Paused';
-                }
             });
         }
 
@@ -1178,17 +1533,11 @@
             const dots = container.children;
             for (let i = 0; i < dots.length; i++) {
                 if (i === currentStageIndex) {
-                    dots[i].className = 'w-6 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50 transition-all duration-300';
+                    dots[i].className = 'w-7 h-2 rounded-full bg-amber-400 shadow-sm shadow-amber-400/60 transition-all duration-300';
                 } else {
                     dots[i].className = 'w-2 h-2 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-300';
                 }
             }
-        }
-
-        function applyAssemblyExplosion(factor) {
-            assemblyParts.forEach(p => {
-                p.group.position.z = p.baseZ + (p.axisOffset * factor);
-            });
         }
 
         function onHeroWindowResize() {
@@ -1205,69 +1554,92 @@
             const delta = clock.getDelta();
             const elapsed = clock.getElapsedTime();
 
-            if (autoCycleEnabled) {
-                cycleTime += delta;
-                if (cycleTime >= cycleDuration) {
-                    switchStage(currentStageIndex + 1);
-                }
+            cycleTime += delta;
+            if (cycleTime >= cycleDuration) {
+                switchStage(currentStageIndex + 1);
             }
 
             switch (currentStageIndex) {
-                case 0: // New Product Design & R&D
-                    if (conceptLatticeMesh) {
-                        conceptLatticeMesh.rotation.y += 0.01;
-                        conceptLatticeMesh.rotation.z = Math.sin(elapsed * 0.5) * 0.2;
+                case 0: // Concept to Reality & R&D
+                    if (conceptWirePart) conceptWirePart.rotation.y += 0.015;
+                    if (conceptSolidPart) conceptSolidPart.rotation.y += 0.012;
+                    if (conceptRealityBracket) conceptRealityBracket.rotation.y += 0.012;
+                    if (conceptMorphScanPlane) {
+                        conceptMorphScanPlane.position.z = Math.sin(elapsed * 2.4) * 1.1;
                     }
-                    conceptNodes.forEach((node, i) => {
-                        node.group.position.y = node.basePos.y + Math.sin(elapsed * 3.0 + i) * 0.1;
-                    });
                     break;
 
-                case 1: // Strength & Load Testing (Analysis)
-                    const stressPulse = 1.0 + Math.sin(elapsed * 2.8) * 0.07;
-                    feaMeshes.forEach(m => {
-                        m.scale.set(stressPulse, stressPulse, 1.0);
-                        m.rotation.z += 0.005;
+                case 1: // Tool Design & Press Die Engineering
+                    const cyclePhase = (Math.sin(elapsed * 2.4) + 1) / 2;
+                    if (dieUpperRam) dieUpperRam.position.y = -0.35 + cyclePhase * 1.45;
+                    if (dieStripperPlate) dieStripperPlate.position.y = Math.min(-0.35, -0.95 + cyclePhase * 0.9);
+
+                    dieSprings.forEach(s => {
+                        s.scale.y = 0.52 + cyclePhase * 0.58;
                     });
+
+                    const isFormed = cyclePhase < 0.35;
+                    if (dieFlatBlank) dieFlatBlank.visible = !isFormed;
+                    if (dieBentBracket) dieBentBracket.visible = isFormed;
+                    if (diePressFlash) {
+                        diePressFlash.material.opacity = cyclePhase < 0.12 ? 0.85 : 0.0;
+                        diePressFlash.scale.setScalar(1.0 + (0.12 - Math.min(cyclePhase, 0.12)) * 4.0);
+                    }
                     break;
 
-                case 2: // CNC Machining & Parts Making
-                    if (cncWorkpiece) cncWorkpiece.rotation.z += 0.08;
-                    if (cncToolHolder) cncToolHolder.position.z = Math.sin(elapsed * 1.5) * 2.2;
-
-                    if (cncSparksParticleSys) {
-                        const p = cncSparkPositions;
-                        for (let s = 0; s < 70; s++) {
-                            p[s * 3] += cncSparkVels[s].x * 0.04;
-                            p[s * 3 + 1] += cncSparkVels[s].y * 0.04;
-                            p[s * 3 + 2] += cncSparkVels[s].z * 0.04;
-                            cncSparkVels[s].y -= 0.02;
-
-                            if (p[s * 3] > 3.0 || p[s * 3 + 1] < -2.0) {
-                                p[s * 3] = cncToolHolder.position.x;
-                                p[s * 3 + 1] = cncToolHolder.position.y;
-                                p[s * 3 + 2] = cncToolHolder.position.z;
-                                cncSparkVels[s].y = (Math.random() - 0.2) * 1.8;
-                                cncSparkVels[s].x = 0.5 + Math.random() * 1.8;
-                                cncSparkVels[s].z = (Math.random() - 0.5) * 1.2;
-                            }
-                        }
-                        cncSparksParticleSys.geometry.attributes.position.needsUpdate = true;
+                case 2: // 3D Printing & Rapid Prototyping
+                    const buildProgress = (elapsed * 0.28) % 1;
+                    const activeSliceIdx = Math.floor(buildProgress * printerGearSlices.length);
+                    printerGearSlices.forEach((slice, idx) => {
+                        slice.visible = idx <= activeSliceIdx;
+                    });
+                    if (printerSpool) printerSpool.rotation.x -= 0.025;
+                    if (printerGantryY && printerPrintHead) {
+                        const currentY = -1.9 + activeSliceIdx * 0.13;
+                        printerGantryY.position.y = currentY;
+                        printerGantryY.position.z = Math.sin(elapsed * 5.0) * 0.9;
+                        printerPrintHead.position.x = Math.cos(elapsed * 5.0) * 0.9;
                     }
                     break;
 
                 case 3: // 3D Scanning & Reverse Engineering
-                    if (scanLaserPlane) scanLaserPlane.position.z = Math.sin(elapsed * 2.0) * 3.0;
-                    if (scanPointCloud) scanPointCloud.rotation.z += 0.006;
+                    if (scanPhysicalPart) scanPhysicalPart.rotation.y += 0.018;
+                    if (scanDigitalMesh) scanDigitalMesh.rotation.y += 0.018;
+                    if (scanLaserLine) {
+                        scanLaserLine.position.y = -0.95 + Math.sin(elapsed * 2.6) * 1.35;
+                    }
+                    if (scannerArmGroup) {
+                        scannerArmGroup.rotation.x = 0.45 + Math.sin(elapsed * 2.6) * 0.18;
+                    }
                     break;
 
-                case 4: // Quality & CMM Inspection
-                    const probeCycle = Math.sin(elapsed * 3.6);
-                    if (cmmProbeArm) cmmProbeArm.position.y = 2.4 + probeCycle * 0.45;
-                    if (cmmPulseRing) {
-                        const isTouching = probeCycle < -0.8;
-                        cmmPulseRing.scale.setScalar(isTouching ? 1.0 + Math.sin(elapsed * 16) * 0.3 : 0.01);
-                        cmmPulseRing.material.opacity = isTouching ? 0.9 : 0.0;
+                case 4: // CNC Machining & Precision Parts
+                    if (cncEndmillTool) cncEndmillTool.rotation.y += 0.35;
+                    if (cncSpindleHead) {
+                        const toolX = Math.sin(elapsed * 2.2) * 0.65;
+                        const toolZ = Math.cos(elapsed * 1.6) * 0.48;
+                        cncSpindleHead.position.x = toolX;
+                        cncSpindleHead.position.z = toolZ;
+
+                        if (cncSparksParticleSys) {
+                            const p = cncSparkPositions;
+                            for (let s = 0; s < 90; s++) {
+                                p[s * 3] += cncSparkVels[s].x * 0.04;
+                                p[s * 3 + 1] += cncSparkVels[s].y * 0.04;
+                                p[s * 3 + 2] += cncSparkVels[s].z * 0.04;
+                                cncSparkVels[s].y -= 0.03;
+
+                                if (p[s * 3 + 1] < -1.5) {
+                                    p[s * 3] = toolX;
+                                    p[s * 3 + 1] = -0.92;
+                                    p[s * 3 + 2] = toolZ;
+                                    cncSparkVels[s].x = (Math.random() - 0.5) * 2.5;
+                                    cncSparkVels[s].y = 0.5 + Math.random() * 1.4;
+                                    cncSparkVels[s].z = (Math.random() - 0.5) * 2.5;
+                                }
+                            }
+                            cncSparksParticleSys.geometry.attributes.position.needsUpdate = true;
+                        }
                     }
                     break;
 
@@ -1278,11 +1650,12 @@
                     break;
 
                 case 6: // 3D Assembly & Exploded Views
-                    const sinFactor = (Math.sin(elapsed * 1.2) + 1) / 2;
-                    applyAssemblyExplosion(sinFactor);
-                    assemblyParts.forEach(p => {
-                        p.group.rotation.z += 0.012 * p.rotSpeed;
+                    const explodeFactor = (Math.sin(elapsed * 1.15) + 1) / 2;
+                    assemblyExplodeItems.forEach(item => {
+                        item.obj.position.copy(item.basePos).addScaledVector(item.offset, explodeFactor);
+                        if (item.spinZ !== 0) item.obj.rotation.z += item.spinZ;
                     });
+                    explodedAssemblyGroup.rotation.y = Math.sin(elapsed * 0.5) * 0.25;
                     break;
             }
 
@@ -1290,8 +1663,17 @@
             if (renderer && scene && camera) renderer.render(scene, camera);
         }
 
+        // Initialize 3D Hero & Self-Contained Mobile Drawer Toggle
         window.addEventListener('DOMContentLoaded', () => {
             initHero3D();
+
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
         });
     </script>
     <script src="script.js"></script>
