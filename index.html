@@ -130,7 +130,7 @@
 <body class="bg-[#fcfdfd] text-slate-800 antialiased selection:bg-amber-600 selection:text-white">
 
     <!-- Header Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary/90 shadow-lg">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary/90 shadow-lg">
         <div class="max-w-[1480px] mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base shadow-md font-heading">A</div>
@@ -156,21 +156,28 @@
                     <span>Request Quote</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
-                <button id="menu-btn" class="lg:hidden text-slate-200 hover:text-white p-2.5 rounded-xl bg-navySecondary border border-slate-700" aria-label="Toggle navigation menu">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <button type="button" id="mobile-menu-toggle" class="lg:hidden relative z-50 text-slate-200 hover:text-white active:scale-95 p-2.5 rounded-xl bg-navySecondary border border-slate-700 cursor-pointer" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-navyPrimary border-b border-navySecondary px-6 py-5 space-y-2 max-h-[85vh] overflow-y-auto">
-            <a href="index.html" class="block text-amber-400 font-semibold py-2">Home</a>
-            <a href="about.html" class="block text-slate-200 hover:text-white py-2">About Us</a>
-            <a href="services.html" class="block text-slate-200 hover:text-white py-2">Services</a>
-            <a href="industries.html" class="block text-slate-200 hover:text-white py-2">Industries</a>
-            <a href="projects.html" class="block text-slate-200 hover:text-white py-2">Projects</a>
-            <a href="training.html" class="block text-amber-300 font-medium py-2">CAD Academy</a>
-            <a href="contact.html" class="block text-slate-200 hover:text-white py-2">Contact Us</a>
+        <div id="mobile-drawer" class="hidden lg:hidden bg-[#071630] border-b border-slate-700/80 px-6 py-5 space-y-1.5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <a href="index.html" class="block px-3 py-2.5 rounded-lg bg-white/5 text-amber-400 font-semibold">Home</a>
+            <a href="about.html" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-white transition">About Us</a>
+            <a href="services.html" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-white transition">Services</a>
+            <a href="industries.html" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-white transition">Industries</a>
+            <a href="projects.html" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-white transition">Projects</a>
+            <a href="training.html" class="block px-3 py-2.5 rounded-lg text-amber-300 hover:bg-white/5 font-medium transition">CAD Academy</a>
+            <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-white transition">Contact Us</a>
+            <div class="pt-3 border-t border-slate-800">
+                <a href="contact.html" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold">
+                    <span>Request Engineering Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -221,7 +228,7 @@
                                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                                 <span id="festival-tag">Festival Greetings</span>
                             </span>
-                            <button onclick="dismissFestivalCard()" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded" title="Close greeting">&times;</button>
+                            <button type="button" onclick="dismissFestivalCard()" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded" title="Close greeting">&times;</button>
                         </div>
                         <h2 id="festival-title" class="text-base sm:text-lg font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 mt-0.5 leading-snug">
                             Happy Diwali!
@@ -440,7 +447,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Workflow Tile 1 -->
                 <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-amber-500/15 hover:to-slate-900/90 border border-white/10 hover:border-amber-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 text-left">
-                    <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
                         <i class="fa-solid fa-cube"></i>
                     </div>
                     <h3 class="text-lg font-bold font-heading text-white group-hover:text-amber-300 transition">
@@ -1925,6 +1932,7 @@
             dotsContainer.innerHTML = '';
             SERVICES.forEach((_, idx) => {
                 const dot = document.createElement('button');
+                dot.type = 'button';
                 dot.title = `${SERVICES[idx].title}`;
                 dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${
                     idx === 0 ? 'bg-amber-400 w-7' : 'bg-slate-600 hover:bg-slate-400'
@@ -2083,11 +2091,31 @@
             initFestivalWishes();
             initHero3D();
 
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
+            const menuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            if (menuToggle && mobileDrawer) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isHidden = mobileDrawer.classList.toggle('hidden');
+                    menuToggle.setAttribute('aria-expanded', String(!isHidden));
+                    if (iconOpen && iconClose) {
+                        iconOpen.classList.toggle('hidden', !isHidden);
+                        iconClose.classList.toggle('hidden', isHidden);
+                    }
+                });
+
+                mobileDrawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileDrawer.classList.add('hidden');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        if (iconOpen && iconClose) {
+                            iconOpen.classList.remove('hidden');
+                            iconClose.classList.add('hidden');
+                        }
+                    });
                 });
             }
         });
