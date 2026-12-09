@@ -58,6 +58,12 @@
                 linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
         }
+        .light-blueprint-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        }
         .hero-radial-backdrop {
             background: radial-gradient(circle at 65% 44%, #0f264d 0%, #060e1f 55%, #02050b 100%);
             transition: background 0.9s ease;
@@ -327,165 +333,198 @@
         </div>
     </section>
 
-    <!-- 2. ENGINEERING OVERVIEW & TECHNICAL BENCHMARKS -->
-    <section id="overview" class="py-20 bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-8 space-y-5 text-left">
-                <div>
-                    <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Engineering Delivery Approach</span>
-                    <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 leading-tight mt-1.5">
+    <!-- 2. ENGINEERING OVERVIEW & TECHNICAL BENCHMARKS PANEL -->
+    <section id="overview" class="py-24 bg-white light-blueprint-grid border-b border-slate-200/90 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <!-- Left Executive Narrative Card -->
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-left">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-[11px] font-mono font-semibold uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        <span>Engineering Delivery Approach</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[40px] font-bold font-heading text-slate-900 leading-[1.15]">
                         Precision Mechanical Drafting &amp; <span class="text-amber-600">Product Development</span>
                     </h2>
-                    <p class="text-base text-slate-700 font-medium mt-2.5 leading-snug">
+                </div>
+
+                <!-- Highlighted Engineering Callout -->
+                <div class="border-l-4 border-amber-500 bg-slate-50/90 rounded-r-xl px-5 py-3.5 shadow-xs">
+                    <p class="text-sm sm:text-base text-slate-800 font-semibold leading-snug">
                         Validating part geometry, tooling feasibility, and raw material selection before machining begins.
                     </p>
                 </div>
-                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                    ApexMech functions as an extended mechanical design studio for manufacturing units, Special Purpose Machine (SPM) builders, sheet-metal fabricators, and OEM suppliers across India and overseas markets. Our engineers handle complete mechanical assignments—taking initial hand sketches, legacy 2D drawings, or physical sample parts directly into verified SolidWorks and Autodesk Inventor 3D assemblies.
-                </p>
-                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                    By applying practical Design for Manufacturing and Assembly (DFM/DFA) checks at the modelling stage, we prevent shop-floor fitment issues, apply accurate sheet-metal bend allowances, and release clear GD&amp;T production drawings ready for CNC machining and fabrication.
-                </p>
+
+                <div class="space-y-4 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    <p>
+                        ApexMech functions as an extended mechanical design studio for manufacturing units, Special Purpose Machine (SPM) builders, sheet-metal fabricators, and OEM suppliers across India and overseas markets. Our engineers handle complete mechanical assignments—taking initial hand sketches, legacy 2D drawings, or physical sample parts directly into verified SolidWorks and Autodesk Inventor 3D assemblies.
+                    </p>
+                    <p>
+                        By applying practical Design for Manufacturing and Assembly (DFM/DFA) checks at the modelling stage, we prevent shop-floor fitment issues, apply accurate sheet-metal bend allowances, and release clear GD&amp;T production drawings ready for CNC machining and fabrication.
+                    </p>
+                </div>
             </div>
 
-            <!-- Authentic Engineering Standards Matrix -->
-            <div class="lg:col-span-4 bg-surfaceMuted border border-slate-200 rounded-2xl p-6 shadow-sm">
-                <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
-                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">Technical Benchmarks</span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-                <div class="grid grid-cols-2 gap-4 text-center">
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
-                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">IS 2102 / ISO</div>
-                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Tolerance Standards</div>
+            <!-- Right Dark-Navy Technical Benchmarks Console -->
+            <div class="lg:col-span-5 flex">
+                <div class="w-full rounded-3xl bg-gradient-to-br from-[#071630] via-[#0b1f42] to-[#050e21] text-white p-7 sm:p-8 shadow-2xl border border-slate-800/90 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+                    <div class="absolute -left-12 -bottom-12 w-44 h-44 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between border-b border-slate-700/70 pb-4 mb-6 relative z-10">
+                        <div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 block">Quality Assurance</span>
+                            <h3 class="text-lg font-bold font-heading text-white mt-0.5">Technical Benchmarks</h3>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            VERIFIED
+                        </span>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
-                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">DFM / DFA</div>
-                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Shop-Floor Checked</div>
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
-                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">3D to 2D</div>
-                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Full BOM &amp; Detailing</div>
-                    </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
-                        <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">100% NDA</div>
-                        <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">IP &amp; Data Security</div>
+
+                    <div class="grid grid-cols-2 gap-4 relative z-10">
+                        <div class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 p-4 sm:p-5 transition duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xs mb-3">
+                                <i class="fa-solid fa-ruler-combined"></i>
+                            </div>
+                            <div class="text-lg sm:text-xl font-bold text-white font-heading">IS 2102 / ISO</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-1 uppercase tracking-wide">Tolerance Standards</div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-400/50 p-4 sm:p-5 transition duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 text-xs mb-3">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div class="text-lg sm:text-xl font-bold text-white font-heading">DFM / DFA</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-1 uppercase tracking-wide">Shop-Floor Checked</div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-400/50 p-4 sm:p-5 transition duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-xs mb-3">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div class="text-lg sm:text-xl font-bold text-white font-heading">3D to 2D</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-1 uppercase tracking-wide">Full BOM &amp; Detailing</div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-emerald-400/50 p-4 sm:p-5 transition duration-300">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xs mb-3">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="text-lg sm:text-xl font-bold text-white font-heading">100% NDA</div>
+                            <div class="text-[11px] font-mono text-slate-400 mt-1 uppercase tracking-wide">IP &amp; Data Security</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. OUR PRIMARY ENGINEERING WORKFLOWS (Clean, Modern Icon-Card Grid Matching Key Sectors) -->
-    <section class="py-24 bg-[#f8fafc]">
-        <div class="max-w-7xl mx-auto px-6">
+    <!-- 3. OUR PRIMARY ENGINEERING WORKFLOWS (Interactive Blueprint Dark Showcase — No Numbering) -->
+    <section class="py-24 bg-[#061126] text-white border-b border-slate-800 relative overflow-hidden">
+        <div class="absolute inset-0 cad-grid pointer-events-none opacity-80"></div>
+        <div class="absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-1/4 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Core Disciplines</span>
-                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-1.5">
-                    Our Primary <span class="text-amber-600">Engineering Workflows</span>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-mono font-semibold uppercase tracking-widest">
+                    Core Capabilities
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-white mt-3">
+                    Our Primary <span class="text-amber-400">Engineering Workflows</span>
                 </h2>
             </div>
 
+            <!-- Glassmorphic Dark Engineering Tiles (No Numbering, Visually Distinct from Light Key Sectors) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Workflow 01 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D CAD Modelling and Assemblies">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <polygon points="50,20 78,35 78,65 50,80 22,65 22,35" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
-                            <polyline points="22,35 50,50 78,35" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
-                            <line x1="50" y1="50" x2="50" y2="80" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
+                <!-- Workflow Tile 1 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-amber-500/15 hover:to-slate-900/90 border border-white/10 hover:border-amber-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 text-left">
+                    <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-cube"></i>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">SolidWorks &bull; Inventor</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D CAD &amp; Assemblies</h3>
-                    </div>
-                </div>
-
-                <!-- Workflow 02 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2D Production Detailing and GD&T">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <rect x="26" y="28" width="48" height="44" rx="4" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3"/>
-                            <line x1="34" y1="44" x2="66" y2="44" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="34" y1="56" x2="54" y2="56" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-                            <rect x="52" y="58" width="16" height="9" fill="#071224" stroke="#f59e0b" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">IS 2102 &bull; ISO GD&amp;T</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">2D Production Detailing</h3>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-amber-300 transition">
+                        3D CAD &amp; Assemblies
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">SolidWorks</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Inventor</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Sheet Metal</span>
                     </div>
                 </div>
 
-                <!-- Workflow 03 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tool Design and Press Die Engineering">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <rect x="26" y="26" width="48" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                            <rect x="42" y="36" width="16" height="16" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
-                            <path d="M34 54V64H66V54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="26" y="66" width="48" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                        </svg>
+                <!-- Workflow Tile 2 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-cyan-500/15 hover:to-slate-900/90 border border-white/10 hover:border-cyan-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-cyan-500/10 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-xl shadow-lg shadow-sky-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-compass-drafting"></i>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Jigs &bull; Fixtures &bull; Dies</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Tool &amp; Die Engineering</h3>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-cyan-300 transition">
+                        2D Production Detailing
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">IS 2102</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">GD&amp;T</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">BOM &amp; Exploded</span>
                     </div>
                 </div>
 
-                <!-- Workflow 04 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Scanning and Reverse Engineering">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <rect x="32" y="24" width="36" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                            <polygon points="50,34 26,68 74,68" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
-                            <circle cx="50" cy="60" r="13" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3"/>
-                            <circle cx="50" cy="60" r="4" fill="#38bdf8"/>
-                        </svg>
+                <!-- Workflow Tile 3 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-amber-500/15 hover:to-slate-900/90 border border-white/10 hover:border-amber-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Mesh-to-CAD</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D Scanning &amp; Reverse Engg.</h3>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-amber-300 transition">
+                        Tool &amp; Die Engineering
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Press Tools</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Welding Jigs</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Fixtures</span>
                     </div>
                 </div>
 
-                <!-- Workflow 05 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Printing and Rapid Prototyping">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <polygon points="44,24 56,24 53,38 47,38" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
-                            <line x1="50" y1="38" x2="50" y2="48" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="2 2"/>
-                            <rect x="32" y="48" width="36" height="8" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                            <rect x="28" y="56" width="44" height="8" rx="2" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
-                            <line x1="24" y1="68" x2="76" y2="68" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
+                <!-- Workflow Tile 4 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-cyan-500/15 hover:to-slate-900/90 border border-white/10 hover:border-cyan-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-cyan-500/10 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-teal-700 flex items-center justify-center text-white text-xl shadow-lg shadow-cyan-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-barcode"></i>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Functional Models</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D Printing &amp; Prototyping</h3>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-cyan-300 transition">
+                        3D Scanning &amp; Reverse Engg.
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Laser Scan</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Mesh-to-CAD</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Legacy Spares</span>
                     </div>
                 </div>
 
-                <!-- Workflow 06 -->
-                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC Machining and Dedicated CAD Support">
-                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <rect x="38" y="22" width="24" height="14" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                            <rect x="46" y="36" width="8" height="20" fill="#f59e0b"/>
-                            <rect x="28" y="56" width="44" height="12" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
-                            <line x1="24" y1="72" x2="76" y2="72" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-                        </svg>
+                <!-- Workflow Tile 5 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-amber-500/15 hover:to-slate-900/90 border border-white/10 hover:border-amber-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl shadow-lg shadow-amber-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-layer-group"></i>
                     </div>
-                    <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">DFM &bull; CAM Ready</span>
-                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">CNC &amp; Dedicated CAD Desk</h3>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-amber-300 transition">
+                        3D Printing &amp; Prototyping
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">FDM / SLA</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">Fitment Trials</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">R&amp;D Parts</span>
+                    </div>
+                </div>
+
+                <!-- Workflow Tile 6 -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:from-emerald-500/15 hover:to-slate-900/90 border border-white/10 hover:border-emerald-400/60 p-7 transition-all duration-300 shadow-lg hover:shadow-emerald-500/10 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-xl shadow-lg shadow-emerald-600/30 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-heading text-white group-hover:text-emerald-300 transition">
+                        CNC &amp; Dedicated CAD Desk
+                    </h3>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">STEP / DXF</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">DFM Verified</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-slate-300 font-mono text-[11px]">CAD Outsourcing</span>
                     </div>
                 </div>
             </div>
@@ -493,7 +532,7 @@
     </section>
 
     <!-- 4. KEY SECTORS WE SUPPORT -->
-    <section id="sectors" class="py-24 bg-white border-t border-slate-200/80">
+    <section id="sectors" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Domain Versatility</span>
@@ -512,7 +551,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 01</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Industrial Automation</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Manufacturing &amp; SPM</h3>
                     </div>
                 </div>
@@ -528,7 +567,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 02</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">High-Tolerance Parts</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Aerospace &amp; Precision</h3>
                     </div>
                 </div>
@@ -545,7 +584,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 03</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">BIW &amp; Powertrain</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Automobile &amp; EV</h3>
                     </div>
                 </div>
@@ -562,7 +601,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 04</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Piping &amp; Process Skids</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Oil &amp; Gas</h3>
                     </div>
                 </div>
@@ -577,7 +616,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 05</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Cleanroom &amp; Filling</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Pharma &amp; Packaging</h3>
                     </div>
                 </div>
@@ -594,7 +633,7 @@
                         </svg>
                     </div>
                     <div class="text-left">
-                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 06</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Hygienic SS316 Systems</span>
                         <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Dairy &amp; Food Lines</h3>
                     </div>
                 </div>
