@@ -53,14 +53,36 @@
             font-family: 'IBM Plex Mono', monospace;
         }
         .cad-grid {
-            background-size: 44px 44px;
+            background-size: 48px 48px;
             background-image: 
                 linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
         }
         .hero-radial-backdrop {
-            background: radial-gradient(circle at 60% 45%, #0c1c38 0%, #060d1c 55%, #03060d 100%);
+            background: radial-gradient(circle at 65% 44%, #0f264d 0%, #060e1f 55%, #02050b 100%);
+            transition: background 0.9s ease;
         }
+
+        /* Automatic Festival Hero Themes */
+        .hero-theme-diwali {
+            background: radial-gradient(circle at 72% 35%, #5c2408 0%, #2b1024 45%, #080714 100%) !important;
+        }
+        .hero-theme-sankranti {
+            background: radial-gradient(circle at 75% 30%, #0e4d68 0%, #1d2b4f 48%, #060b19 100%) !important;
+        }
+        .hero-theme-patriotic {
+            background: linear-gradient(135deg, rgba(234, 88, 12, 0.38) 0%, #081838 48%, rgba(5, 122, 85, 0.42) 100%) !important;
+        }
+        .hero-theme-ugadi {
+            background: radial-gradient(circle at 70% 35%, #134e31 0%, #0d2b3e 48%, #050b16 100%) !important;
+        }
+        .hero-theme-christmas {
+            background: radial-gradient(circle at 72% 35%, #581324 0%, #0d2b26 50%, #040914 100%) !important;
+        }
+        .hero-theme-newyear {
+            background: radial-gradient(circle at 72% 35%, #3b1963 0%, #101e47 50%, #040814 100%) !important;
+        }
+
         #hero-canvas-container,
         #hero-canvas-container canvas {
             touch-action: pan-y !important;
@@ -70,15 +92,40 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: radial-gradient(circle at 55% 50%, transparent 48%, rgba(3, 6, 13, 0.88) 100%);
+            background: radial-gradient(circle at 60% 50%, transparent 48%, rgba(2, 5, 11, 0.85) 100%);
+        }
+
+        @keyframes spinVerySlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.94; }
+            50% { transform: scale(1.02); opacity: 1; }
+        }
+        @keyframes shimmerBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-spin-veryslow {
+            animation: spinVerySlow 36s linear infinite;
+        }
+        .festival-card-glow {
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+        .festive-gradient-border {
+            background: linear-gradient(120deg, #f59e0b, #fb7185, #38bdf8, #f59e0b);
+            background-size: 250% 250%;
+            animation: shimmerBorder 5s ease infinite;
         }
     </style>
 </head>
 <body class="bg-[#fcfdfd] text-slate-800 antialiased selection:bg-amber-600 selection:text-white">
 
     <!-- Header Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary shadow-md">
-        <div class="max-w-[1540px] mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-3">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-navyPrimary/95 backdrop-blur-md border-b border-navySecondary/90 shadow-lg">
+        <div class="max-w-[1480px] mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base shadow-md font-heading">A</div>
                 <div class="flex flex-col">
@@ -88,46 +135,98 @@
             </a>
 
             <!-- Desktop Nav Menu -->
-            <nav class="hidden lg:flex items-center space-x-2 xl:space-x-4 text-[13px] font-medium text-slate-200">
-                <a href="index.html" class="px-3 py-2 text-amber-400 font-semibold">Home</a>
-                <a href="about.html" class="px-3 py-2 hover:text-amber-400 transition">About Us</a>
-                <a href="services.html" class="px-3 py-2 hover:text-amber-400 transition">Services</a>
-                <a href="industries.html" class="px-3 py-2 hover:text-amber-400 transition">Industries</a>
-                <a href="projects.html" class="px-3 py-2 hover:text-amber-400 transition">Projects</a>
-                <a href="training.html" class="px-3 py-2 text-amber-300 hover:text-amber-200 transition">CAD Academy</a>
-                <a href="contact.html" class="px-3 py-2 hover:text-amber-400 transition">Contact</a>
+            <nav class="hidden lg:flex items-center space-x-1 xl:space-x-3 text-[13px] font-medium text-slate-200">
+                <a href="index.html" class="px-3.5 py-2 rounded-lg bg-white/5 text-amber-400 font-semibold">Home</a>
+                <a href="about.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 hover:text-amber-400 transition">About Us</a>
+                <a href="services.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 hover:text-amber-400 transition">Services</a>
+                <a href="industries.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 hover:text-amber-400 transition">Industries</a>
+                <a href="projects.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 hover:text-amber-400 transition">Projects</a>
+                <a href="training.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 text-amber-300 hover:text-amber-200 transition">CAD Academy</a>
+                <a href="contact.html" class="px-3.5 py-2 rounded-lg hover:bg-white/5 hover:text-amber-400 transition">Contact</a>
             </nav>
 
             <div class="flex items-center gap-3">
-                <button id="menu-btn" class="lg:hidden text-slate-200 hover:text-white p-2 rounded-lg bg-navySecondary border border-slate-700" aria-label="Toggle navigation menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white text-xs font-semibold transition shadow-md shadow-amber-600/20">
+                    <span>Request Quote</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+                <button id="menu-btn" class="lg:hidden text-slate-200 hover:text-white p-2.5 rounded-xl bg-navySecondary border border-slate-700" aria-label="Toggle navigation menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-navyPrimary border-b border-navySecondary px-6 py-5 space-y-2 max-h-[85vh] overflow-y-auto">
-            <a href="index.html" class="block text-amber-400 font-medium py-1.5">Home</a>
-            <a href="about.html" class="block text-slate-200 hover:text-white py-1.5">About Us</a>
-            <a href="services.html" class="block text-slate-200 hover:text-white py-1.5">Services</a>
-            <a href="industries.html" class="block text-slate-200 hover:text-white py-1.5">Industries</a>
-            <a href="projects.html" class="block text-slate-200 hover:text-white py-1.5">Projects</a>
-            <a href="training.html" class="block text-amber-300 font-medium py-1.5">CAD Academy</a>
-            <a href="contact.html" class="block text-slate-200 hover:text-white py-1.5">Contact Us</a>
+            <a href="index.html" class="block text-amber-400 font-semibold py-2">Home</a>
+            <a href="about.html" class="block text-slate-200 hover:text-white py-2">About Us</a>
+            <a href="services.html" class="block text-slate-200 hover:text-white py-2">Services</a>
+            <a href="industries.html" class="block text-slate-200 hover:text-white py-2">Industries</a>
+            <a href="projects.html" class="block text-slate-200 hover:text-white py-2">Projects</a>
+            <a href="training.html" class="block text-amber-300 font-medium py-2">CAD Academy</a>
+            <a href="contact.html" class="block text-slate-200 hover:text-white py-2">Contact Us</a>
         </div>
     </header>
 
-    <!-- 1. HERO SECTION: REALISTIC 3D INDUSTRIAL MACHINES & SERVICES SEQUENCE -->
-    <section class="relative w-full h-[72vh] min-h-[500px] lg:h-[92vh] lg:min-h-[640px] pt-20 hero-radial-backdrop text-white overflow-hidden select-none flex flex-col justify-between">
+    <!-- 1. HERO SECTION: REALISTIC 3D INDUSTRIAL MACHINES & AUTOMATIC FESTIVAL GREETING -->
+    <section id="hero-section" class="relative w-full h-[76vh] min-h-[540px] lg:h-[92vh] lg:min-h-[650px] pt-20 hero-radial-backdrop text-white overflow-hidden select-none flex flex-col justify-between">
         <div class="absolute inset-0 cad-grid pointer-events-none z-0"></div>
-        <div class="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
-        <div class="absolute bottom-1/4 left-1/3 w-[420px] h-[420px] rounded-full bg-amber-500/10 blur-[110px] pointer-events-none z-0"></div>
+        <div id="hero-glow-1" class="absolute top-1/4 right-1/4 w-[520px] h-[520px] rounded-full bg-cyan-500/12 blur-[120px] pointer-events-none z-0"></div>
+        <div id="hero-glow-2" class="absolute bottom-1/4 left-1/3 w-[460px] h-[460px] rounded-full bg-amber-500/12 blur-[110px] pointer-events-none z-0"></div>
+
+        <!-- Automatic Festival Background Decorative Artwork Layer -->
+        <div id="festival-bg-art" class="hidden absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+            <svg class="animate-spin-veryslow absolute -right-24 -top-20 w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] opacity-25" viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="190" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="8 6"/>
+                <circle cx="200" cy="200" r="160" stroke="#f97316" stroke-width="2" stroke-dasharray="14 8"/>
+                <circle cx="200" cy="200" r="125" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <circle cx="200" cy="200" r="90" stroke="#fbbf24" stroke-width="2"/>
+                <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="#fbbf24" stroke-width="1.4" fill="none"/>
+                <polygon points="65,65 200,145 335,65 255,200 335,335 200,255 65,335 145,200" stroke="#f97316" stroke-width="1.4" fill="none"/>
+            </svg>
+            <svg class="w-full h-16 opacity-80" viewBox="0 0 1440 70" preserveAspectRatio="none" fill="none">
+                <path d="M0,6 Q180,55 360,6 Q540,55 720,6 Q900,55 1080,6 Q1260,55 1440,6" stroke="#fbbf24" stroke-width="2" fill="none"/>
+                <circle cx="180" cy="31" r="6" fill="#fbbf24"/>
+                <circle cx="360" cy="6" r="5" fill="#f97316"/>
+                <circle cx="540" cy="31" r="6" fill="#38bdf8"/>
+                <circle cx="720" cy="6" r="5" fill="#fbbf24"/>
+                <circle cx="900" cy="31" r="6" fill="#fb7185"/>
+                <circle cx="1080" cy="6" r="5" fill="#fbbf24"/>
+                <circle cx="1260" cy="31" r="6" fill="#34d399"/>
+            </svg>
+        </div>
+
+        <!-- Festive Floating Sparks Canvas -->
+        <canvas id="festival-particles-canvas" class="absolute inset-0 z-[2] pointer-events-none hidden"></canvas>
 
         <!-- 3D Canvas -->
-        <div id="hero-canvas-container" class="absolute inset-0 z-0 lg:cursor-grab lg:active:cursor-grabbing"></div>
+        <div id="hero-canvas-container" class="absolute inset-0 z-[3] lg:cursor-grab lg:active:cursor-grabbing"></div>
 
-        <!-- Top Spacer -->
-        <div class="relative z-20 w-full px-6 sm:px-10 pt-4 pointer-events-none"></div>
+        <!-- Top Area: Automatic Festival Wishes Card -->
+        <div class="relative z-20 max-w-[1480px] mx-auto w-full px-5 lg:px-8 pt-5 flex justify-end pointer-events-none">
+            <div id="festival-card" class="hidden pointer-events-auto festival-card-glow p-[1.5px] rounded-2xl festive-gradient-border shadow-[0_14px_45px_rgba(245,158,11,0.38)] max-w-md w-full sm:w-auto">
+                <div class="rounded-[15px] bg-[#071329]/95 backdrop-blur-xl px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-4">
+                    <div id="festival-icon" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 flex items-center justify-center text-2xl sm:text-3xl shadow-lg shadow-amber-500/40">
+                        🪔
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                <span id="festival-tag">Festival Greetings</span>
+                            </span>
+                            <button onclick="dismissFestivalCard()" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded" title="Close greeting">&times;</button>
+                        </div>
+                        <h2 id="festival-title" class="text-base sm:text-lg font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 mt-0.5 leading-snug">
+                            Happy Diwali!
+                        </h2>
+                        <p id="festival-message" class="text-[11px] sm:text-xs text-slate-200/90 mt-0.5 leading-relaxed">
+                            Wishing you and your team bright prosperity and golden success.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Precision 2D Orthographic Engineering Drawing Sheet (Stage 6: 2D Drafting) -->
         <div id="blueprint2DOverlay" class="absolute inset-0 z-10 pointer-events-none flex items-center justify-center hidden opacity-0 transition-opacity duration-700 pt-16">
@@ -207,8 +306,8 @@
         </div>
 
         <!-- Dynamic "Our Services" Headline -->
-        <main class="relative z-20 w-full px-6 sm:px-12 pointer-events-none flex flex-col items-start justify-center">
-            <div id="serviceBadge" class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-300 text-xs font-mono font-semibold tracking-wider uppercase mb-3.5 backdrop-blur-md shadow-lg">
+        <main class="relative z-20 max-w-[1480px] mx-auto w-full px-5 lg:px-8 pointer-events-none flex flex-col items-start justify-center">
+            <div id="serviceBadge" class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/40 text-cyan-300 text-xs font-mono font-semibold tracking-wider uppercase mb-3.5 backdrop-blur-md shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                 <span>Our Services</span>
             </div>
@@ -216,28 +315,28 @@
             <h1 id="serviceTitle" class="text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-3xl transition-opacity duration-500 font-heading">
                 Concept to Reality &amp; R&amp;D
             </h1>
-            <p id="serviceSubtitle" class="text-xs sm:text-base text-slate-300/90 mt-2.5 sm:mt-3 max-w-xl font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] transition-opacity duration-500">
+            <p id="serviceSubtitle" class="text-xs sm:text-base text-slate-300/95 mt-2.5 sm:mt-3 max-w-xl font-normal leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] transition-opacity duration-500">
                 Converting rough concept sketches and 3D CAD assemblies into shop-floor ready machined prototypes.
             </p>
         </main>
 
         <!-- Bottom Navigation: Clean Indicator Dots Only -->
-        <div class="relative z-20 w-full px-6 sm:px-12 py-5 sm:py-7 flex items-center justify-start pointer-events-none">
-            <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/65 backdrop-blur-md px-4 py-2.5 rounded-full border border-slate-700/70 shadow-lg" id="dotsContainer">
+        <div class="relative z-20 max-w-[1480px] mx-auto w-full px-5 lg:px-8 py-5 sm:py-7 flex items-center justify-start pointer-events-none">
+            <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/75 backdrop-blur-md px-4 py-2.5 rounded-full border border-slate-700/80 shadow-xl" id="dotsContainer">
             </div>
         </div>
     </section>
 
     <!-- 2. ENGINEERING OVERVIEW & TECHNICAL BENCHMARKS -->
-    <section id="overview" class="py-20 bg-white border-b border-slate-200">
+    <section id="overview" class="py-20 bg-white border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-8 space-y-5">
+            <div class="lg:col-span-8 space-y-5 text-left">
                 <div>
                     <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Engineering Delivery Approach</span>
                     <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 leading-tight mt-1.5">
                         Precision Mechanical Drafting &amp; <span class="text-amber-600">Product Development</span>
                     </h2>
-                    <p class="text-base text-slate-700 font-medium mt-2">
+                    <p class="text-base text-slate-700 font-medium mt-2.5 leading-snug">
                         Validating part geometry, tooling feasibility, and raw material selection before machining begins.
                     </p>
                 </div>
@@ -256,19 +355,19 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 </div>
                 <div class="grid grid-cols-2 gap-4 text-center">
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
                         <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">IS 2102 / ISO</div>
                         <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Tolerance Standards</div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
                         <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">DFM / DFA</div>
                         <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Shop-Floor Checked</div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
                         <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">3D to 2D</div>
                         <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">Full BOM &amp; Detailing</div>
                     </div>
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-4">
+                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 hover:border-amber-300 transition">
                         <div class="text-lg sm:text-xl font-bold text-navyPrimary font-heading">100% NDA</div>
                         <div class="text-[11px] font-medium text-slate-500 mt-1 uppercase">IP &amp; Data Security</div>
                     </div>
@@ -277,151 +376,167 @@
         </div>
     </section>
 
-    <!-- 3. CORE DESIGN CAPABILITIES -->
+    <!-- 3. OUR PRIMARY ENGINEERING WORKFLOWS (Clean, Modern Icon-Card Grid Matching Key Sectors) -->
     <section class="py-24 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <p class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest">Core Disciplines</p>
-                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-2">
+                <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Core Disciplines</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-1.5">
                     Our Primary <span class="text-amber-600">Engineering Workflows</span>
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
-                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parametric 3D CAD Model and 2D Orthographic Production Drawing">
-                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
-                            <rect x="24" y="34" width="130" height="112" rx="4" fill="#0b1f3f" stroke="#38bdf8" stroke-width="1.5"/>
-                            <line x1="36" y1="90" x2="142" y2="90" stroke="#f59e0b" stroke-width="1" stroke-dasharray="8 3 2 3"/>
-                            <rect x="46" y="68" width="38" height="44" fill="#0ea5e9" fill-opacity="0.15" stroke="#00f0ff" stroke-width="1.6"/>
-                            <rect x="84" y="54" width="44" height="72" fill="#0ea5e9" fill-opacity="0.22" stroke="#00f0ff" stroke-width="1.6"/>
-                            <line x1="46" y1="126" x2="128" y2="126" stroke="#f59e0b" stroke-width="1.2"/>
-                            <text x="87" y="138" fill="#f59e0b" font-family="monospace" font-size="9" text-anchor="middle">Ø82.0 ±0.02</text>
-                            <path d="M166 90H194M188 84L194 90L188 96" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <polygon points="220,126 275,148 334,122 279,100" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
-                            <polygon points="220,112 275,134 334,108 279,86" fill="#0f294e" stroke="#00f0ff" stroke-width="1.8"/>
-                            <polygon points="220,112 220,126 275,148 275,134" fill="#0a1c38" stroke="#38bdf8" stroke-width="1.5"/>
-                            <polygon points="275,134 275,148 334,122 334,108" fill="#132f57" stroke="#38bdf8" stroke-width="1.5"/>
-                            <ellipse cx="277" cy="70" rx="22" ry="12" fill="#0d2249" stroke="#f59e0b" stroke-width="2"/>
-                            <path d="M255 70V104C255 111 299 111 299 104V70" fill="#153563" fill-opacity="0.85" stroke="#00f0ff" stroke-width="1.8"/>
-                            <ellipse cx="277" cy="70" rx="10" ry="5.5" fill="#071630" stroke="#f59e0b" stroke-width="1.5"/>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Workflow 01 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D CAD Modelling and Assemblies">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <polygon points="50,20 78,35 78,65 50,80 22,65 22,35" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                            <polyline points="22,35 50,50 78,35" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+                            <line x1="50" y1="50" x2="50" y2="80" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
                         </svg>
-                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-amber-400 text-[10px] font-mono px-2.5 py-1 rounded border border-amber-500/40">2D/3D CAD &amp; GD&amp;T</span>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Parametric CAD &amp; Production Detailing</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Clean feature-tree 3D models, shop-floor fabrication drawings, exploded assembly views, and complete Bills of Materials (BOM) formatted to IS 2102 and ISO drafting standards.
-                    </p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">SolidWorks &bull; Inventor</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D CAD &amp; Assemblies</h3>
+                    </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
-                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Press Tool Die Design, 3D Laser Scanning and Rapid Prototyping">
-                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
-                            <rect x="26" y="34" width="110" height="16" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
-                            <rect x="64" y="50" width="34" height="32" fill="#d97706" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.6"/>
-                            <line x1="38" y1="50" x2="38" y2="128" stroke="#e2e8f0" stroke-width="3"/>
-                            <line x1="124" y1="50" x2="124" y2="128" stroke="#e2e8f0" stroke-width="3"/>
-                            <path d="M56 84V104H106V84" stroke="#f59e0b" stroke-width="2.5"/>
-                            <rect x="26" y="128" width="110" height="18" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
-                            <rect x="210" y="28" width="90" height="16" rx="3" fill="#0f294e" stroke="#38bdf8" stroke-width="1.6"/>
-                            <polygon points="255,44 205,126 305,126" fill="url(#scanGrad)" opacity="0.35"/>
-                            <defs>
-                                <linearGradient id="scanGrad" x1="255" y1="44" x2="255" y2="126" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#00f0ff"/>
-                                    <stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="255" cy="112" r="26" fill="#0d2249" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
-                            <circle cx="255" cy="112" r="10" fill="#071630" stroke="#00f0ff" stroke-width="1.8"/>
-                            <line x1="196" y1="138" x2="314" y2="138" stroke="#38bdf8" stroke-width="2"/>
+                <!-- Workflow 02 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2D Production Detailing and GD&T">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <rect x="26" y="28" width="48" height="44" rx="4" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3"/>
+                            <line x1="34" y1="44" x2="66" y2="44" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="34" y1="56" x2="54" y2="56" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="52" y="58" width="16" height="9" fill="#071224" stroke="#f59e0b" stroke-width="2"/>
                         </svg>
-                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-cyan-400 text-[10px] font-mono px-2.5 py-1 rounded border border-cyan-500/40">TOOLING, SCAN &amp; 3D PRINT</span>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">Tool Design, 3D Scanning &amp; Printing</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Custom jigs, welding fixtures, press tools, laser scan-to-CAD conversion of worn spares, and 3D printed functional prototypes verified against dimensional tolerances.
-                    </p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">IS 2102 &bull; ISO GD&amp;T</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">2D Production Detailing</h3>
+                    </div>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:border-amber-400 transition duration-300">
-                    <div class="w-full h-48 rounded-xl overflow-hidden mb-6 shadow-inner bg-[#071630] border border-slate-800 relative flex items-center justify-center">
-                        <svg class="w-full h-full p-4" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC Milling Spindle and Dedicated Mechanical CAD Engineering Support">
-                            <path d="M0 30H360M0 60H360M0 90H360M0 120H360M0 150H360M45 0V180M90 0V180M135 0V180M180 0V180M225 0V180M270 0V180M315 0V180" stroke="#1e3a6a" stroke-width="0.7" opacity="0.5"/>
-                            <rect x="148" y="20" width="64" height="34" rx="4" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.8"/>
-                            <polygon points="164,54 196,54 190,74 170,74" fill="#64748b" stroke="#e2e8f0" stroke-width="1.4"/>
-                            <rect x="174" y="74" width="12" height="34" fill="#f59e0b" stroke="#fef08a" stroke-width="1.2"/>
-                            <line x1="174" y1="82" x2="186" y2="88" stroke="#071630" stroke-width="1.5"/>
-                            <line x1="174" y1="92" x2="186" y2="98" stroke="#071630" stroke-width="1.5"/>
-                            <circle cx="164" cy="106" r="2" fill="#f59e0b"/>
-                            <circle cx="196" cy="104" r="2" fill="#38bdf8"/>
-                            <circle cx="158" cy="98" r="1.5" fill="#fef08a"/>
-                            <rect x="115" y="108" width="130" height="22" rx="2" fill="#0f294e" stroke="#00f0ff" stroke-width="1.8"/>
-                            <rect x="140" y="108" width="80" height="7" fill="#38bdf8" fill-opacity="0.35"/>
-                            <rect x="92" y="130" width="176" height="16" rx="2" fill="#1e3a6a" stroke="#38bdf8" stroke-width="1.6"/>
-                            <text x="180" y="162" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">G01 X120.0 Y45.0 F850 // DFM OK</text>
+                <!-- Workflow 03 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tool Design and Press Die Engineering">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <rect x="26" y="26" width="48" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
+                            <rect x="42" y="36" width="16" height="16" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
+                            <path d="M34 54V64H66V54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="26" y="66" width="48" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
                         </svg>
-                        <span class="absolute bottom-2.5 left-2.5 bg-navyPrimary/95 text-emerald-400 text-[10px] font-mono px-2.5 py-1 rounded border border-emerald-500/40">CNC &amp; DEDICATED CAD</span>
                     </div>
-                    <h3 class="text-xl font-bold font-heading text-slate-900 mb-2">CNC Support &amp; Dedicated CAD Desk</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Extend your in-house engineering bandwidth with our experienced CAD designers to clear drawing backlogs smoothly during new machine development and plant expansions.
-                    </p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Jigs &bull; Fixtures &bull; Dies</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Tool &amp; Die Engineering</h3>
+                    </div>
+                </div>
+
+                <!-- Workflow 04 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Scanning and Reverse Engineering">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <rect x="32" y="24" width="36" height="10" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
+                            <polygon points="50,34 26,68 74,68" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
+                            <circle cx="50" cy="60" r="13" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3"/>
+                            <circle cx="50" cy="60" r="4" fill="#38bdf8"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Mesh-to-CAD</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D Scanning &amp; Reverse Engg.</h3>
+                    </div>
+                </div>
+
+                <!-- Workflow 05 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Printing and Rapid Prototyping">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <polygon points="44,24 56,24 53,38 47,38" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
+                            <line x1="50" y1="38" x2="50" y2="48" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="2 2"/>
+                            <rect x="32" y="48" width="36" height="8" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
+                            <rect x="28" y="56" width="44" height="8" rx="2" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
+                            <line x1="24" y1="68" x2="76" y2="68" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Functional Models</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">3D Printing &amp; Prototyping</h3>
+                    </div>
+                </div>
+
+                <!-- Workflow 06 -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNC Machining and Dedicated CAD Support">
+                            <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
+                            <rect x="38" y="22" width="24" height="14" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
+                            <rect x="46" y="36" width="8" height="20" fill="#f59e0b"/>
+                            <rect x="28" y="56" width="44" height="12" rx="2" fill="#0d1f3d" stroke="#38bdf8" stroke-width="2.5"/>
+                            <line x1="24" y1="72" x2="76" y2="72" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">DFM &bull; CAM Ready</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">CNC &amp; Dedicated CAD Desk</h3>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 4. KEY SECTORS WE SUPPORT -->
-    <section id="sectors" class="py-24 bg-white border-t border-b border-slate-200">
+    <section id="sectors" class="py-24 bg-white border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-xs font-mono font-semibold text-amber-600 uppercase tracking-widest block">Domain Versatility</span>
-                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-1">Key Sectors <span class="text-amber-600">We Support</span></h2>
-                <p class="text-sm text-slate-500 mt-2">Specialised mechanical CAD modelling, SPM design, and production detailing tailored to core industrial requirements.</p>
+                <h2 class="text-3xl sm:text-4xl font-bold font-heading text-slate-900 mt-1.5">Key Sectors <span class="text-amber-600">We Support</span></h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- 1. MANUFACTURING & SPM -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manufacturing Sector Logo">
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manufacturing and SPM">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <path d="M50 20V26M50 74V80M20 50H26M74 50H80M28.8 28.8L33 33M67 67L71.2 71.2M71.2 28.8L67 33M33 67L28.8 71.2" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M50 18V25M50 75V82M18 50H25M75 50H82M27.5 27.5L32.5 32.5M67.5 67.5L72.5 72.5M72.5 27.5L67.5 32.5M32.5 67.5L27.5 72.5" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
                             <circle cx="50" cy="50" r="22" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3"/>
                             <circle cx="50" cy="50" r="9" fill="#071224" stroke="#f59e0b" stroke-width="3"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Manufacturing &amp; SPM</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Special Purpose Machines, conveyor lines, heavy weldment frames, and shop-floor fabrication drawings.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 01</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Manufacturing &amp; SPM</h3>
                     </div>
                 </div>
 
-                <!-- 2. AEROSPACE & DEFENCE -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aerospace Sector Logo">
+                <!-- 2. AEROSPACE & PRECISION -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aerospace and Precision">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
-                            <path d="M22 65C32 36 68 36 78 65" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M22 66C32 36 68 36 78 66" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
                             <polygon points="50,18 68,68 50,58 32,68" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
                             <line x1="50" y1="22" x2="50" y2="58" stroke="#38bdf8" stroke-width="2"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Aerospace &amp; Defence</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">High-tolerance precision machined components, ground support fixtures, and ISO/ASME GD&amp;T detailing.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 02</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Aerospace &amp; Precision</h3>
                     </div>
                 </div>
 
                 <!-- 3. AUTOMOBILE & EV -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automobile Sector Logo">
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automobile and EV">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
                             <path d="M20 56H80L73 41C71 37 67 35 62 35H38C33 35 29 37 27 41L20 56Z" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
                             <circle cx="33" cy="60" r="8" fill="#071224" stroke="#f59e0b" stroke-width="3"/>
@@ -429,16 +544,16 @@
                             <line x1="41" y1="60" x2="59" y2="60" stroke="#38bdf8" stroke-width="2.5"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Automobile &amp; EV</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">BIW welding jigs, inspection gauges, press tools, sheet-metal brackets, and powertrain sub-assemblies.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 03</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Automobile &amp; EV</h3>
                     </div>
                 </div>
 
-                <!-- 4. OIL AND GAS -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oil and Gas Sector Logo">
+                <!-- 4. OIL & GAS -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oil and Gas">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
                             <path d="M50 22C50 22 34 41 34 52C34 60.8 41.2 68 50 68C58.8 68 66 60.8 66 52C66 41 50 22 50 22Z" fill="#0d1f3d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
                             <path d="M24 75H76" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
@@ -446,31 +561,31 @@
                             <rect x="64" y="70" width="6" height="10" rx="1" fill="#38bdf8"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Oil &amp; Gas</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Process piping skids, pressure vessel nozzles, industrial valves, flanges, and structural steel supports.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 04</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Oil &amp; Gas</h3>
                     </div>
                 </div>
 
                 <!-- 5. PHARMA & PACKAGING -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pharma Sector Logo">
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pharma and Packaging">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
                             <polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
                             <path d="M50 36V64M36 50H64" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Pharma &amp; Packaging</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Automated bottle filling, capping, labelling lines, SS316 hygienic enclosures, and cleanroom machinery.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 05</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Pharma &amp; Packaging</h3>
                     </div>
                 </div>
 
-                <!-- 6. DAIRY & FOOD PROCESSING -->
-                <div class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
-                    <div class="w-24 h-24 shrink-0 rounded-xl bg-[#071224] flex items-center justify-center p-3 border border-slate-800">
-                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dairy Sector Logo">
+                <!-- 6. DAIRY & FOOD LINES -->
+                <div class="group rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 border border-slate-200 bg-white flex items-center gap-5 p-5">
+                    <div class="w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-[#071630] to-[#0f2952] flex items-center justify-center p-3.5 border border-slate-800 shadow-inner">
+                        <svg class="w-full h-full group-hover:scale-110 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dairy and Food Lines">
                             <circle cx="50" cy="50" r="42" stroke="#1e3a6a" stroke-width="2" stroke-dasharray="4 4"/>
                             <path d="M35 32H65L68 42V72C68 74.2 66.2 76 64 76H36C33.8 76 32 74.2 32 72V42L35 32Z" fill="#0d1f3d" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
                             <line x1="32" y1="42" x2="68" y2="42" stroke="#38bdf8" stroke-width="2.5"/>
@@ -478,75 +593,294 @@
                             <rect x="42" y="25" width="16" height="7" rx="2" fill="#0d1f3d" stroke="#f59e0b" stroke-width="2.5"/>
                         </svg>
                     </div>
-                    <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 font-mono">Dairy &amp; Food Lines</h4>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Rotary cup/tub filling machines, cone denesters, CIP tanks, and food-grade stainless steel conveyors.</p>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-600 font-semibold block">Sector 06</span>
+                        <h3 class="text-base font-bold font-heading text-slate-900 mt-0.5">Dairy &amp; Food Lines</h3>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. FOOTER -->
-    <footer id="contact" class="bg-[#030914] text-slate-400 text-xs pt-20 pb-12 border-t border-slate-800">
+    <!-- 5. UPGRADED FOOTER -->
+    <footer id="contact" class="bg-[#030914] text-slate-400 text-xs pt-14 pb-10 border-t border-slate-800/90">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-slate-800/80">
-                <div class="space-y-4">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-white font-bold text-sm font-heading">A</div>
-                        <span class="text-xl font-bold font-heading text-white">APEX<span class="text-amber-500">MECH</span></span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-slate-800/80 items-start">
+                <!-- Brand Statement -->
+                <div class="lg:col-span-5 space-y-4 text-left">
+                    <a href="index.html" class="inline-flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-bold text-base font-heading shadow-md">A</div>
+                        <div class="flex flex-col">
+                            <span class="text-xl font-bold font-heading text-white tracking-tight">APEX<span class="text-amber-500">MECH</span></span>
+                            <span class="text-[9px] uppercase tracking-widest text-slate-400 font-mono">Engineering Design Studio</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 leading-relaxed text-[13px] max-w-md">
+                        Dedicated mechanical CAD modelling, shop-floor production drafting, tool engineering, 3D laser scanning, and SPM development studio serving Indian and global manufacturers.
+                    </p>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-4 grid grid-cols-2 gap-6 text-left">
+                    <div>
+                        <h4 class="text-white font-bold font-heading text-xs mb-4 uppercase tracking-widest">Studio</h4>
+                        <ul class="space-y-2.5 text-slate-400 text-[12px]">
+                            <li><a href="about.html" class="hover:text-amber-400 transition">About Us</a></li>
+                            <li><a href="services.html" class="hover:text-amber-400 transition">Services</a></li>
+                            <li><a href="industries.html" class="hover:text-amber-400 transition">Industries</a></li>
+                            <li><a href="projects.html" class="hover:text-amber-400 transition">Projects</a></li>
+                            <li><a href="training.html" class="hover:text-amber-400 transition">CAD Academy</a></li>
+                        </ul>
                     </div>
-                    <p class="text-slate-400 leading-relaxed text-[12px]">
-                        ApexMech Engineering Solutions provides precision 3D CAD modelling, shop-floor production drafting, tool design, reverse engineering, and structural FEA support for manufacturing industries.
-                    </p>
+                    <div>
+                        <h4 class="text-white font-bold font-heading text-xs mb-4 uppercase tracking-widest">Capabilities</h4>
+                        <ul class="space-y-2.5 text-slate-400 text-[12px]">
+                            <li><a href="services.html" class="hover:text-amber-400 transition">3D CAD &amp; Assemblies</a></li>
+                            <li><a href="services.html" class="hover:text-amber-400 transition">2D Detailing &amp; GD&amp;T</a></li>
+                            <li><a href="services.html" class="hover:text-amber-400 transition">Press Tools &amp; Fixtures</a></li>
+                            <li><a href="services.html" class="hover:text-amber-400 transition">3D Scan to CAD</a></li>
+                            <li><a href="services.html" class="hover:text-amber-400 transition">Rapid Prototyping</a></li>
+                        </ul>
+                    </div>
                 </div>
-                <div>
-                    <h4 class="text-white font-bold font-heading text-sm mb-4 uppercase tracking-wider">Navigation</h4>
-                    <ul class="space-y-2.5 text-slate-400 text-[12px]">
-                        <li><a href="services.html" class="hover:text-amber-400 transition">Services Directory</a></li>
-                        <li><a href="industries.html" class="hover:text-amber-400 transition">Industries Supported</a></li>
-                        <li><a href="projects.html" class="hover:text-amber-400 transition">Project Portfolio</a></li>
-                        <li><a href="training.html" class="hover:text-amber-400 transition">CAD Academy Programmes</a></li>
-                        <li><a href="contact.html" class="hover:text-amber-400 transition">Contact Studio</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold font-heading text-sm mb-4 uppercase tracking-wider">Design Studio Hub</h4>
-                    <p class="leading-relaxed font-mono text-[12px] text-slate-400">
-                        ABCD Example Street,<br>
-                        Example Building, 2nd Floor,<br>
-                        Example Area, City – 000000,<br>
-                        Country.
-                    </p>
-                    <p class="mt-3 font-mono text-[11px] text-amber-400">Mon – Fri: 9:00 AM – 6:30 PM IST</p>
-                </div>
-                <div>
-                    <h4 class="text-white font-bold font-heading text-sm mb-4 uppercase tracking-wider">Direct Connect</h4>
-                    <div class="space-y-3 font-mono text-[12px]">
-                        <div>
-                            <span class="text-slate-500 block text-[10px] uppercase">Phone:</span>
-                            <a href="tel:+910123456789" class="text-white hover:text-amber-400 transition font-semibold">+91 0123456789</a>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block text-[10px] uppercase">Email:</span>
-                            <a href="mailto:info@apexmech.dev" class="text-white hover:text-amber-400 transition font-semibold">info@apexmech.dev</a>
-                        </div>
+
+                <!-- Engineering Desk -->
+                <div class="lg:col-span-3 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3.5 text-left">
+                    <h4 class="text-white font-bold font-heading text-xs uppercase tracking-widest">Engineering Desk</h4>
+                    <div class="font-mono text-[12px]">
+                        <span class="text-slate-500 block text-[10px] uppercase mb-0.5">Email</span>
+                        <a href="mailto:info@apexmech.dev" class="text-amber-400 hover:text-amber-300 transition font-semibold">info@apexmech.dev</a>
+                    </div>
+                    <div class="font-mono text-[12px]">
+                        <span class="text-slate-500 block text-[10px] uppercase mb-0.5">Studio Hours</span>
+                        <span class="text-slate-300">Mon – Sat: 9:30 AM – 6:30 PM IST</span>
                     </div>
                 </div>
             </div>
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-4">
+
+            <!-- Bottom Bar -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-3">
                 <p>&copy; 2026 ApexMech Engineering Solutions. All rights reserved.</p>
-                <div class="flex items-center space-x-6">
-                    <a href="about.html" class="hover:text-slate-400 transition">About Studio</a>
-                    <a href="services.html" class="hover:text-slate-400 transition">Service Matrix</a>
-                    <a href="contact.html" class="hover:text-slate-400 transition">Contact</a>
+                <div class="flex items-center space-x-5">
+                    <a href="contact.html" class="hover:text-slate-300 transition">Contact Us</a>
+                    <span>&bull;</span>
+                    <span>100% NDA Protected</span>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Three.js Realistic Industrial Machine & Engineering Animations + Mobile Menu Handler -->
+    <!-- Three.js Realistic Industrial Machine & Engineering Animations + Automatic Festival Theme Engine + Mobile Menu -->
     <script>
+        const FESTIVAL_CATALOG = [
+            {
+                name: "New Year",
+                dates: ["2026-01-01", "2027-01-01"],
+                theme: "hero-theme-newyear",
+                icon: "✨",
+                tag: "Season's Greetings",
+                title: "Happy New Year!",
+                msg: "Wishing you a year of precision engineering and industrial growth.",
+                colors: ["#fbbf24", "#38bdf8", "#c084fc"]
+            },
+            {
+                name: "Makar Sankranti / Pongal",
+                dates: ["2026-01-14", "2027-01-14"],
+                theme: "hero-theme-sankranti",
+                icon: "🪁",
+                tag: "Harvest Festival Wishes",
+                title: "Happy Makar Sankranti & Pongal!",
+                msg: "May your projects soar high with prosperity and success.",
+                colors: ["#fbbf24", "#38bdf8", "#fb923c"]
+            },
+            {
+                name: "Republic Day",
+                dates: ["2026-01-26", "2027-01-26"],
+                theme: "hero-theme-patriotic",
+                icon: "🇮🇳",
+                tag: "Republic Day Wishes",
+                title: "Happy Republic Day!",
+                msg: "Proudly powering Make-in-India manufacturing & design excellence.",
+                colors: ["#f97316", "#ffffff", "#10b981"]
+            },
+            {
+                name: "Ugadi / Gudi Padwa",
+                dates: ["2026-03-19", "2027-04-07"],
+                theme: "hero-theme-ugadi",
+                icon: "🌿",
+                tag: "Telugu & Marathi New Year",
+                title: "Happy Ugadi & Gudi Padwa!",
+                msg: "Wishing you fresh beginnings, innovation, and prosperity.",
+                colors: ["#34d399", "#fbbf24", "#fef08a"]
+            },
+            {
+                name: "Independence Day",
+                dates: ["2026-08-15", "2027-08-15"],
+                theme: "hero-theme-patriotic",
+                icon: "🇮🇳",
+                tag: "Independence Day Wishes",
+                title: "Happy Independence Day!",
+                msg: "Celebrating self-reliant Indian engineering & industrial innovation.",
+                colors: ["#f97316", "#ffffff", "#10b981"]
+            },
+            {
+                name: "Ganesh Chaturthi",
+                dates: ["2026-09-14", "2027-09-04"],
+                theme: "hero-theme-diwali",
+                icon: "🙏",
+                tag: "Festive Blessings",
+                title: "Happy Ganesh Chaturthi!",
+                msg: "May Lord Ganesha bless every design & build with smooth success.",
+                colors: ["#fbbf24", "#fb923c", "#fde047"]
+            },
+            {
+                name: "Dussehra / Vijayadashami",
+                dates: ["2026-10-20", "2027-10-10"],
+                theme: "hero-theme-diwali",
+                icon: "🏹",
+                tag: "Ayudha Puja & Vijayadashami",
+                title: "Happy Dussehra & Ayudha Puja!",
+                msg: "Honoring precision tools, machinery, and engineering craftsmanship.",
+                colors: ["#fbbf24", "#f87171", "#fde047"]
+            },
+            {
+                name: "Diwali",
+                dates: ["2026-11-08", "2027-10-29"],
+                theme: "hero-theme-diwali",
+                icon: "🪔",
+                tag: "Festival of Lights",
+                title: "Happy Diwali!",
+                msg: "Wishing you and your team bright prosperity and golden success.",
+                colors: ["#fbbf24", "#f97316", "#fef08a"]
+            },
+            {
+                name: "Christmas",
+                dates: ["2026-12-25", "2027-12-25"],
+                theme: "hero-theme-christmas",
+                icon: "🎄",
+                tag: "Holiday Greetings",
+                title: "Merry Christmas!",
+                msg: "Warm festive wishes from ApexMech Engineering Design Studio.",
+                colors: ["#f87171", "#34d399", "#fde047"]
+            }
+        ];
+
+        let particleAnimId = null;
+
+        function applyFestivalTheme(fest, isToday = false) {
+            const heroEl = document.getElementById('hero-section');
+            const bgArtEl = document.getElementById('festival-bg-art');
+            const cardEl = document.getElementById('festival-card');
+            const iconEl = document.getElementById('festival-icon');
+            const tagEl = document.getElementById('festival-tag');
+            const titleEl = document.getElementById('festival-title');
+            const msgEl = document.getElementById('festival-message');
+            const canvas = document.getElementById('festival-particles-canvas');
+
+            if (!heroEl) return;
+            heroEl.classList.remove(
+                'hero-theme-diwali',
+                'hero-theme-sankranti',
+                'hero-theme-patriotic',
+                'hero-theme-ugadi',
+                'hero-theme-christmas',
+                'hero-theme-newyear'
+            );
+
+            if (!fest) {
+                if (bgArtEl) bgArtEl.classList.add('hidden');
+                if (cardEl) cardEl.classList.add('hidden');
+                if (canvas) canvas.classList.add('hidden');
+                if (particleAnimId) cancelAnimationFrame(particleAnimId);
+                return;
+            }
+
+            heroEl.classList.add(fest.theme);
+            if (bgArtEl) bgArtEl.classList.remove('hidden');
+            if (cardEl && iconEl && tagEl && titleEl && msgEl) {
+                iconEl.textContent = fest.icon;
+                tagEl.textContent = isToday ? `Today • ${fest.tag}` : fest.tag;
+                titleEl.textContent = fest.title;
+                msgEl.textContent = fest.msg;
+                cardEl.classList.remove('hidden');
+            }
+            startFestivalParticles(fest.colors);
+        }
+
+        function dismissFestivalCard() {
+            const cardEl = document.getElementById('festival-card');
+            if (cardEl) cardEl.classList.add('hidden');
+        }
+
+        function initFestivalWishes() {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const msPerDay = 24 * 60 * 60 * 1000;
+
+            for (const fest of FESTIVAL_CATALOG) {
+                for (const dateStr of fest.dates) {
+                    const [y, m, d] = dateStr.split('-').map(Number);
+                    const festDate = new Date(y, m - 1, d);
+                    const diffDays = Math.round((festDate - today) / msPerDay);
+
+                    if (diffDays >= 0 && diffDays <= 7) {
+                        applyFestivalTheme(fest, diffDays === 0);
+                        return;
+                    }
+                }
+            }
+            applyFestivalTheme(null);
+        }
+
+        function startFestivalParticles(colors) {
+            const canvas = document.getElementById('festival-particles-canvas');
+            if (!canvas) return;
+            if (particleAnimId) cancelAnimationFrame(particleAnimId);
+
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const particles = Array.from({ length: 55 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 2 + Math.random() * 3.2,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: -0.45 - Math.random() * 0.85,
+                alpha: 0.45 + Math.random() * 0.55,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                particleAnimId = requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+        }
+
         const SERVICES = [
             {
                 title: "Concept to Reality & R&D",
@@ -597,6 +931,7 @@
         let currentStageIndex = 0;
         let cycleDuration = 6.5;
         let cycleTime = 0;
+        let outerHudRing;
 
         // 7 Realistic Stage Groups
         const conceptGroup = new THREE.Group();
@@ -624,7 +959,7 @@
             if (!container) return;
 
             scene = new THREE.Scene();
-            scene.fog = new THREE.FogExp2(0x050b18, 0.02);
+            scene.fog = new THREE.FogExp2(0x050b18, 0.018);
 
             camera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
             camera.position.set(SERVICES[0].camPos.x, SERVICES[0].camPos.y, SERVICES[0].camPos.z);
@@ -633,7 +968,7 @@
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(container.clientWidth, container.clientHeight);
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.45;
+            renderer.toneMappingExposure = 1.5;
             container.appendChild(renderer.domElement);
 
             const isMobile = window.innerWidth < 1024;
@@ -659,54 +994,76 @@
         }
 
         function setupStudioLighting() {
-            const ambientLight = new THREE.AmbientLight(0x1e355c, 1.9);
+            const ambientLight = new THREE.AmbientLight(0x1e355c, 2.0);
             scene.add(ambientLight);
 
-            const keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
+            const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
             keyLight.position.set(12, 18, 12);
             scene.add(keyLight);
 
-            const cyanRim = new THREE.DirectionalLight(0x38bdf8, 2.5);
+            const cyanRim = new THREE.DirectionalLight(0x38bdf8, 2.8);
             cyanRim.position.set(-14, 6, -10);
             scene.add(cyanRim);
 
-            const amberRim = new THREE.DirectionalLight(0xf59e0b, 2.1);
+            const amberRim = new THREE.DirectionalLight(0xf59e0b, 2.4);
             amberRim.position.set(10, -4, -12);
             scene.add(amberRim);
 
-            const tableBounce = new THREE.PointLight(0x0ea5e9, 2.0, 20);
+            const tableBounce = new THREE.PointLight(0x0ea5e9, 2.2, 22);
             tableBounce.position.set(0, -2.5, 2);
             scene.add(tableBounce);
         }
 
         function buildAllStages() {
-            brushedSteel = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.22 });
-            hardenedToolSteel = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.88, roughness: 0.32 });
-            anodizedAluminum = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.82, roughness: 0.28 });
-            brassAlloy = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.92, roughness: 0.22 });
-            copperMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.9, roughness: 0.25 });
-            cyanLaserMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.45 });
-            amberAccentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, metalness: 0.7, roughness: 0.3 });
+            brushedSteel = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.2 });
+            hardenedToolSteel = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.88, roughness: 0.3 });
+            anodizedAluminum = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.84, roughness: 0.26 });
+            brassAlloy = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.92, roughness: 0.2 });
+            copperMat = new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.9, roughness: 0.24 });
+            cyanLaserMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.48 });
+            amberAccentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.4, metalness: 0.72, roughness: 0.28 });
             polymerAmberMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.25, roughness: 0.35 });
 
             const baseTable = new THREE.Mesh(
                 new THREE.CylinderGeometry(5.8, 6.0, 0.35, 64),
-                new THREE.MeshStandardMaterial({ color: 0x0b1528, metalness: 0.75, roughness: 0.4 })
+                new THREE.MeshStandardMaterial({ color: 0x0b1528, metalness: 0.78, roughness: 0.38 })
             );
             baseTable.position.y = -2.85;
             scene.add(baseTable);
 
             const tableRing = new THREE.Mesh(
-                new THREE.RingGeometry(5.75, 5.85, 64),
-                new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
+                new THREE.RingGeometry(5.75, 5.88, 64),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
             );
             tableRing.rotation.x = Math.PI / 2;
             tableRing.position.y = -2.66;
             scene.add(tableRing);
 
-            const groundGrid = new THREE.GridHelper(28, 28, 0x38bdf8, 0x0f2342);
+            // Rotating Outer Precision Calibration Ring
+            outerHudRing = new THREE.Group();
+            outerHudRing.position.y = -2.65;
+            const dashedOrbit = new THREE.Mesh(
+                new THREE.RingGeometry(6.35, 6.42, 72),
+                new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0.4 })
+            );
+            dashedOrbit.rotation.x = Math.PI / 2;
+            outerHudRing.add(dashedOrbit);
+
+            for (let m = 0; m < 12; m++) {
+                const a = (m / 12) * Math.PI * 2;
+                const tick = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.08, 0.04, 0.32),
+                    new THREE.MeshBasicMaterial({ color: m % 3 === 0 ? 0xf59e0b : 0x38bdf8 })
+                );
+                tick.position.set(Math.cos(a) * 6.38, 0, Math.sin(a) * 6.38);
+                tick.rotation.y = -a;
+                outerHudRing.add(tick);
+            }
+            scene.add(outerHudRing);
+
+            const groundGrid = new THREE.GridHelper(30, 30, 0x38bdf8, 0x0f2342);
             groundGrid.position.y = -3.05;
-            groundGrid.material.opacity = 0.28;
+            groundGrid.material.opacity = 0.26;
             groundGrid.material.transparent = true;
             scene.add(groundGrid);
 
@@ -1569,6 +1926,10 @@
             const delta = clock.getDelta();
             const elapsed = clock.getElapsedTime();
 
+            if (outerHudRing) {
+                outerHudRing.rotation.y += 0.003;
+            }
+
             cycleTime += delta;
             if (cycleTime >= cycleDuration) {
                 switchStage(currentStageIndex + 1);
@@ -1678,8 +2039,9 @@
             if (renderer && scene && camera) renderer.render(scene, camera);
         }
 
-        // Initialize 3D Hero & Self-Contained Mobile Drawer Toggle
+        // Initialize 3D Hero, Automatic Festival Wishes & Mobile Drawer Toggle
         window.addEventListener('DOMContentLoaded', () => {
+            initFestivalWishes();
             initHero3D();
 
             const menuBtn = document.getElementById('menu-btn');
