@@ -61,6 +61,10 @@
         .hero-radial-backdrop {
             background: radial-gradient(circle at 60% 45%, #0c1c38 0%, #060d1c 55%, #03060d 100%);
         }
+        #hero-canvas-container,
+        #hero-canvas-container canvas {
+            touch-action: pan-y !important;
+        }
         #hero-canvas-container::after {
             content: "";
             position: absolute;
@@ -83,7 +87,7 @@
                 </div>
             </a>
 
-            <!-- Desktop Nav Menu (Clean, Consolidated Engineering Links) -->
+            <!-- Desktop Nav Menu -->
             <nav class="hidden lg:flex items-center space-x-2 xl:space-x-4 text-[13px] font-medium text-slate-200">
                 <a href="index.html" class="px-3 py-2 text-amber-400 font-semibold">Home</a>
                 <a href="about.html" class="px-3 py-2 hover:text-amber-400 transition">About Us</a>
@@ -101,7 +105,7 @@
             </div>
         </div>
 
-        <!-- Mobile Drawer (Working JS Toggle Included) -->
+        <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-navyPrimary border-b border-navySecondary px-6 py-5 space-y-2 max-h-[85vh] overflow-y-auto">
             <a href="index.html" class="block text-amber-400 font-medium py-1.5">Home</a>
             <a href="about.html" class="block text-slate-200 hover:text-white py-1.5">About Us</a>
@@ -114,13 +118,13 @@
     </header>
 
     <!-- 1. HERO SECTION: REALISTIC 3D INDUSTRIAL MACHINES & SERVICES SEQUENCE -->
-    <section class="relative w-full h-[92vh] min-h-[640px] pt-20 hero-radial-backdrop text-white overflow-hidden select-none flex flex-col justify-between">
+    <section class="relative w-full h-[72vh] min-h-[500px] lg:h-[92vh] lg:min-h-[640px] pt-20 hero-radial-backdrop text-white overflow-hidden select-none flex flex-col justify-between">
         <div class="absolute inset-0 cad-grid pointer-events-none z-0"></div>
         <div class="absolute top-1/4 right-1/4 w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none z-0"></div>
         <div class="absolute bottom-1/4 left-1/3 w-[420px] h-[420px] rounded-full bg-amber-500/10 blur-[110px] pointer-events-none z-0"></div>
 
         <!-- 3D Canvas -->
-        <div id="hero-canvas-container" class="absolute inset-0 z-0 cursor-grab active:cursor-grabbing"></div>
+        <div id="hero-canvas-container" class="absolute inset-0 z-0 lg:cursor-grab lg:active:cursor-grabbing"></div>
 
         <!-- Top Spacer -->
         <div class="relative z-20 w-full px-6 sm:px-10 pt-4 pointer-events-none"></div>
@@ -209,16 +213,16 @@
                 <span>Our Services</span>
             </div>
 
-            <h1 id="serviceTitle" class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-3xl transition-opacity duration-500 font-heading">
+            <h1 id="serviceTitle" class="text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] max-w-3xl transition-opacity duration-500 font-heading">
                 Concept to Reality &amp; R&amp;D
             </h1>
-            <p id="serviceSubtitle" class="text-sm sm:text-base text-slate-300/90 mt-3 max-w-xl font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] transition-opacity duration-500">
+            <p id="serviceSubtitle" class="text-xs sm:text-base text-slate-300/90 mt-2.5 sm:mt-3 max-w-xl font-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] transition-opacity duration-500">
                 Converting rough concept sketches and 3D CAD assemblies into shop-floor ready machined prototypes.
             </p>
         </main>
 
-        <!-- Bottom Navigation: Clean Indicator Dots Only (Arrows & Explode Buttons Removed) -->
-        <div class="relative z-20 w-full px-6 sm:px-12 py-7 flex items-center justify-start pointer-events-none">
+        <!-- Bottom Navigation: Clean Indicator Dots Only -->
+        <div class="relative z-20 w-full px-6 sm:px-12 py-5 sm:py-7 flex items-center justify-start pointer-events-none">
             <div class="pointer-events-auto flex items-center space-x-2.5 bg-slate-950/65 backdrop-blur-md px-4 py-2.5 rounded-full border border-slate-700/70 shadow-lg" id="dotsContainer">
             </div>
         </div>
@@ -273,7 +277,7 @@
         </div>
     </section>
 
-    <!-- 3. CORE DESIGN CAPABILITIES (Without Dead/Redundant CTA Buttons) -->
+    <!-- 3. CORE DESIGN CAPABILITIES -->
     <section class="py-24 bg-[#f8fafc]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -372,7 +376,7 @@
         </div>
     </section>
 
-    <!-- 4. KEY SECTORS WE SUPPORT (Upgraded with Detailed Engineering Applications & Copyright-Free Logos) -->
+    <!-- 4. KEY SECTORS WE SUPPORT -->
     <section id="sectors" class="py-24 bg-white border-t border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -483,7 +487,7 @@
         </div>
     </section>
 
-    <!-- 5. FOOTER (Cleaned up: Dead links & unreferenced IDs removed) -->
+    <!-- 5. FOOTER -->
     <footer id="contact" class="bg-[#030914] text-slate-400 text-xs pt-20 pb-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-slate-800/80">
@@ -632,12 +636,19 @@
             renderer.toneMappingExposure = 1.45;
             container.appendChild(renderer.domElement);
 
+            const isMobile = window.innerWidth < 1024;
+
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.05;
             controls.maxDistance = 24;
             controls.minDistance = 4.0;
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.enableRotate = !isMobile;
             controls.target.set(0, 0.2, 0);
+
+            renderer.domElement.style.touchAction = 'pan-y';
 
             setupStudioLighting();
             buildAllStages();
@@ -1546,6 +1557,10 @@
             camera.aspect = container.clientWidth / container.clientHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(container.clientWidth, container.clientHeight);
+
+            if (controls) {
+                controls.enableRotate = window.innerWidth >= 1024;
+            }
         }
 
         function animate() {
